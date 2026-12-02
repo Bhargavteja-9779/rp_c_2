@@ -1904,3 +1904,57 @@
 2026-12-02 22:35:27,660 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R2__main__12345 1469.5s
 2026-12-02 22:53:39,515 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R2g__main__12345 3256.6s
 2026-12-02 22:53:39,565 INFO kincp.run: skip LightGBM__barley__BaMMV__R1__main__1
+2026-12-02 23:02:12,438 INFO kincp.run: done GBLUP__maize__Plant_Height_cm__R2__main__12345 1604.7s
+2026-12-02 23:02:12,500 INFO kincp.run: skip LightGBM__barley__BaMMV__R2__main__1
+2026-12-02 23:02:12,500 INFO kincp.run: skip LightGBM__barley__BaYMV__R1__main__1
+2026-12-02 23:16:00,482 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R2g__main__12345 3918.5s
+2026-12-02 23:16:00,543 INFO kincp.run: skip LightGBM__barley__BaYMV__R2__main__1
+2026-12-02 23:16:00,543 INFO kincp.run: skip LightGBM__pig__PFAI__R1__main__1
+2026-12-02 23:29:12,272 INFO kincp.run: done LightGBM__barley__BaMMV__R2g__main__1 2132.7s
+2026-12-02 23:29:12,312 INFO kincp.run: skip LightGBM__pig__PFAI__R2__main__1
+2026-12-02 23:33:36,840 INFO kincp.run: done GBLUP__barley__BaMMV__R1__main__12345 264.5s
+2026-12-02 23:35:18,782 INFO kincp.run: done GBLUP__maize__Plant_Height_cm__R2g__main__12345 3782.5s
+2026-12-02 23:37:04,662 INFO kincp.run: done GBLUP__barley__BaMMV__R2__main__12345 105.8s
+2026-12-02 23:37:09,628 INFO kincp.run: done LightGBM__barley__BaYMV__R2g__main__1 2097.1s
+2026-12-02 23:37:38,991 INFO kincp.run: done GBLUP__barley__BaMMV__R2g__main__12345 242.1s
+2026-12-02 23:39:24,967 INFO kincp.run: done GBLUP__barley__BaYMV__R2__main__12345 105.9s
+2026-12-02 23:39:25,008 INFO kincp.run: skip LightGBM__pine__rootnum__R1__main__1
+2026-12-02 23:41:04,254 INFO kincp.run: done GBLUP__barley__BaYMV__R2g__main__12345 234.6s
+2026-12-02 23:41:04,295 INFO kincp.run: skip LightGBM__pine__rootnum__R2__main__1
+2026-12-02 23:41:04,295 INFO kincp.run: skip LightGBM__pine__rootnumbin__R1__main__1
+2026-12-02 23:41:13,730 INFO kincp.run: done GBLUP__barley__BaYMV__R1__main__12345 249.0s
+2026-12-02 23:41:13,771 INFO kincp.run: skip LightGBM__pine__rootnumbin__R2__main__1
+2026-12-02 23:41:13,771 INFO kincp.run: skip LightGBM__pine__c5c6__R1__main__1
+2026-12-02 23:41:13,932 INFO kincp.run: done LightGBM__pig__PFAI__R2g__main__1 1513.4s
+2026-12-02 23:41:13,976 INFO kincp.run: skip LightGBM__pine__c5c6__R2__main__1
+2026-12-02 23:42:59,912 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R3__main__12345 105.9s
+2026-12-02 23:44:09,973 INFO kincp.run: running 603 jobs (full) with 4 workers
+2026-12-02 23:44:11,760 INFO kincp.run: skip GBLUP__maize__Yield_Mg_ha__R2g__main__12345
+2026-12-02 23:44:11,760 INFO kincp.run: skip GBLUP__maize__Yield_Mg_ha__R2__main__12345
+2026-12-02 23:44:11,760 INFO kincp.run: skip GBLUP__maize__Yield_Mg_ha__R1__main__12345
+2026-12-02 23:44:11,760 INFO kincp.run: skip GBLUP__maize__Grain_Moisture__R1__main__12345
+2026-12-02 23:44:11,804 INFO kincp.run: skip GBLUP__maize__Grain_Moisture__R2g__main__12345
+2026-12-02 23:44:11,805 INFO kincp.run: skip GBLUP__maize__Grain_Moisture__R2__main__12345
+2026-12-02 23:44:11,805 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R1__main__12345
+2026-12-02 23:44:11,805 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R2g__main__12345
+2026-12-02 23:44:11,805 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R2__main__12345
+2026-12-02 23:44:11,805 INFO kincp.run: skip LightGBM__barley__BaMMV__R1__main__1
+2026-12-02 23:44:11,805 INFO kincp.run: skip LightGBM__barley__BaMMV__R2g__main__1
+2026-12-02 23:44:11,805 INFO kincp.run: skip LightGBM__barley__BaMMV__R2__main__1
+2026-12-02 23:44:11,818 INFO kincp.run: skip LightGBM__barley__BaYMV__R1__main__1
+2026-12-02 23:44:11,818 INFO kincp.run: skip LightGBM__barley__BaYMV__R2g__main__1
+2026-12-02 23:44:11,818 INFO kincp.run: skip LightGBM__barley__BaYMV__R2__main__1
+2026-12-02 23:44:11,818 INFO kincp.run: skip LightGBM__pig__PFAI__R1__main__1
+2026-12-02 23:44:11,818 INFO kincp.run: skip LightGBM__pig__PFAI__R2g__main__1
+2026-12-02 23:44:11,818 INFO kincp.run: skip LightGBM__pig__PFAI__R2__main__1
+2026-12-02 23:44:11,818 INFO kincp.run: skip GBLUP__barley__BaMMV__R1__main__12345
+2026-12-02 23:44:11,818 INFO kincp.run: skip GBLUP__barley__BaMMV__R2g__main__12345
+2026-12-02 23:44:11,818 INFO kincp.run: skip GBLUP__barley__BaMMV__R2__main__12345
+2026-12-02 23:44:11,818 INFO kincp.run: skip GBLUP__barley__BaYMV__R1__main__12345
+2026-12-02 23:44:11,818 INFO kincp.run: skip GBLUP__barley__BaYMV__R2g__main__12345
+2026-12-02 23:44:11,818 INFO kincp.run: skip GBLUP__barley__BaYMV__R2__main__12345
+2026-12-02 23:44:11,818 INFO kincp.run: skip LightGBM__pine__rootnum__R1__main__1
+2026-12-02 23:44:11,818 INFO kincp.run: skip LightGBM__pine__rootnum__R2__main__1
+2026-12-02 23:44:11,818 INFO kincp.run: skip LightGBM__pine__rootnumbin__R1__main__1
+2026-12-02 23:44:11,828 INFO kincp.run: skip LightGBM__pine__c5c6__R2__main__1
+2026-12-02 23:44:11,828 INFO kincp.run: skip GBLUP__maize__Yield_Mg_ha__R3__main__12345
