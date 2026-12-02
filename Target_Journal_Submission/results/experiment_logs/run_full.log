@@ -1900,3 +1900,7 @@
 2026-12-02 22:10:41,904 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R1__main__12345 678.9s
 2026-12-02 22:10:58,100 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R2__main__12345 695.1s
 2026-12-02 22:10:58,590 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R1__main__12345 695.7s
+2026-12-02 22:32:16,223 INFO kincp.run: done GBLUP__maize__Plant_Height_cm__R1__main__12345 1277.6s
+2026-12-02 22:35:27,660 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R2__main__12345 1469.5s
+2026-12-02 22:53:39,515 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R2g__main__12345 3256.6s
+2026-12-02 22:53:39,565 INFO kincp.run: skip LightGBM__barley__BaMMV__R1__main__1
