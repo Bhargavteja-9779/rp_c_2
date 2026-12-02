@@ -1894,3 +1894,5 @@
 2026-10-04 01:38:27,471 INFO kincp.run: done GBLUP__maize__Plant_Height_cm__R1__competitor__1 139.6s
 2026-10-04 01:38:27,849 INFO kincp.run: done GBLUP__maize__Plant_Height_cm__R2__competitor__1 137.5s
 2026-10-04 01:38:27,849 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R1__explore__1
+2026-12-02 21:08:44,603 INFO kincp.run: running 603 jobs (full) with 4 workers
+2026-12-02 21:16:04,049 INFO kincp.run: running 603 jobs (full) with 4 workers
