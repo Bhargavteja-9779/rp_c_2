@@ -22,15 +22,16 @@ from kincp.data.easygese import COMMON  # noqa: E402
 from kincp.utils import FIG_DIR, RESULTS_DIR  # noqa: E402
 
 # validated categorical palette (dataviz reference instance, light mode); fixed method -> colour mapping
-COL = {"KinCP": "#2a78d6", "Gauss-PEV": "#eb6834", "CalPred-style": "#1baf7a", "CV+": "#eda100",
+COL = {"KinCP": "#2a78d6", "Gauss-PEV": "#eb6834", "Bayes-GBLUP": "#7a4fa8", "KinCP-LCP": "#0e3f7a", "CalPred-style": "#1baf7a", "CV+": "#eda100",
        "SCP": "#e87ba4", "NormCP": "#008300", "Gauss-homosc": "#4a3aa7", "CalPred-style(rand)": "#e34948",
        "KinCP-ABC": "#e34948"}
-MRK = {"KinCP": "o", "Gauss-PEV": "s", "CalPred-style": "D", "CV+": "^", "SCP": "v", "NormCP": "P",
+MRK = {"KinCP": "o", "Gauss-PEV": "s", "Bayes-GBLUP": "h", "KinCP-LCP": "o", "CalPred-style": "D", "CV+": "^", "SCP": "v", "NormCP": "P",
        "Gauss-homosc": "X", "CalPred-style(rand)": "*", "KinCP-ABC": "*"}
-LABEL = {"KinCP-ABC": "OOF-quantile (PredInterval-like)", "CalPred-style": "CalPred-style (pool A)",
+LABEL = {"KinCP-ABC": "OOF-quantile (PredInterval-like)", "Bayes-GBLUP": "Bayesian GBLUP (BGLR)", "CalPred-style": "CalPred-style (pool A)",
          "CalPred-style(rand)": "CalPred-style (random pool)"}
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
-REG = {"R1": "R1 random CV", "R2": "R2 cluster-out", "R3": "R3 random CV, 50% training"}
+REG = {"R1": "R1 random cross-validation", "R2": "R2 leave-one-group-out", "R3": "R3 random CV, 50% training",
+       "R2k5": "R2, k = 5 clusters"}
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": INK2, "axes.labelcolor": INK,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
@@ -107,12 +108,12 @@ def fig2():
     rec = []
     import secondary_analyses as _sa
     for f in _sa.main_gblup_records():
-        p = f.name.split("__")
-        if p[3] not in ("R1", "R2"):
+        _, ds_, tr_, reg_ = _sa.parse(f)
+        if reg_ not in ("R1", "R2"):
             continue
         r = pd.read_parquet(f, columns=["method", "d", "rep", "fold", "idx"])
         r = r[(r.method == "KinCP")]
-        rec.append(pd.DataFrame(dict(dataset=p[1], trait=p[2], regime=p[3], d=r.d.values)))
+        rec.append(pd.DataFrame(dict(dataset=ds_, trait=tr_, regime=reg_, d=r.d.values)))
     d = pd.concat(rec)
     first_trait = d.groupby("dataset").trait.first()
     d = d[d.trait == d.dataset.map(first_trait)]
@@ -143,26 +144,26 @@ def fig2():
     axes[1].set_xlabel(r"$\log_{10} d$  (GBLUP PEV of candidates, $\sigma^2_g$ units)")
     axes[1].set_title("b  Relatedness covariate of test candidates", loc="left", fontsize=8, color=INK)
     from matplotlib.patches import Patch
-    axes[1].legend(handles=[Patch(fc=COL["KinCP"], label="R1 random CV"), Patch(fc=COL["Gauss-PEV"], label="R2 cluster-out")],
+    axes[1].legend(handles=[Patch(fc=COL["KinCP"], label="R1 random CV"), Patch(fc=COL["Gauss-PEV"], label="R2 leave-one-group-out")],
                    loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, fontsize=6.5)
     axes[0].grid(axis="y", visible=False)
     axes[1].grid(axis="y", visible=False)
     fig.tight_layout()
-    save(fig, "Fig2_data_relatedness")
+    save(fig, "Fig3_data_relatedness")
 
 
 # ---------------------------------------------------------------- Fig 3: conditional coverage
-def fig3(s):
-    meths = ["SCP", "CV+", "Gauss-PEV", "CalPred-style", "KinCP"]
+def fig3(s, regs=("R1", "R2"), name="Fig4_conditional_coverage"):
+    meths = ["SCP", "CV+", "Gauss-PEV", "Bayes-GBLUP", "CalPred-style", "KinCP"]
     g = s[(s.tag == "main") & (s.base == "GBLUP") & (s.alpha == 0.10) & s.method.isin(meths)]
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.6), sharey=True)
-    for ax, reg in zip(axes, ["R1", "R2", "R3"]):
+    fig, axes = plt.subplots(1, len(regs), figsize=(2.6 * len(regs) + 1.0, 2.8), sharey=True)
+    for ax, reg in zip(axes, regs):
         sub = g[g.regime == reg]
         for m in meths:
             mm = sub[sub.method == m]
             mu = [mm[f"cov_b{b}"].mean() for b in range(1, 6)]
             ci = np.array([boot_ci(mm[f"cov_b{b}"]) for b in range(1, 6)])
-            x = np.arange(1, 6) + (meths.index(m) - 2) * 0.06
+            x = np.arange(1, 6) + (meths.index(m) - 2.5) * 0.06
             ax.errorbar(x, mu, yerr=[np.array(mu) - ci[:, 0], ci[:, 1] - np.array(mu)], color=COL[m], marker=MRK[m],
                         ms=4, capsize=1.5, lw=1.4, elinewidth=0.8, label=lab(m))
         ax.axhline(0.9, color=INK2, lw=0.8, ls="--")
@@ -170,16 +171,17 @@ def fig3(s):
         ax.set_title(REG[reg], fontsize=8, color=INK, loc="left")
         ax.set_xlabel("Quintile of relatedness covariate d")
     axes[0].set_ylabel("Empirical coverage (target 0.90)")
-    axes[0].set_ylim(0.76, 0.96)
+    lo_ = min(0.76, float(np.nanmin([g[f"cov_b{b}"].groupby([g.regime, g.method]).mean().min() for b in range(1, 6)])) - 0.02)
+    axes[0].set_ylim(lo_, 0.96)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.08), fontsize=7)
+    fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.13), fontsize=7)
     fig.tight_layout()
-    save(fig, "Fig3_conditional_coverage")
+    save(fig, name)
 
 
 # ---------------------------------------------------------------- Fig 4: per-unit coverage
 def fig4(s):
-    meths = ["SCP", "CV+", "Gauss-PEV", "CalPred-style", "KinCP"]
+    meths = ["SCP", "CV+", "Gauss-PEV", "Bayes-GBLUP", "CalPred-style", "KinCP"]
     g = s[(s.tag == "main") & (s.base == "GBLUP") & (s.alpha == 0.10) & s.method.isin(meths)].copy()
     g["unit"] = g.dataset.map(COMMON) + " · " + g.trait.str.replace("_", " ")
     units = sorted(g.unit.unique())
@@ -188,7 +190,7 @@ def fig4(s):
         sub = g[g.regime == reg]
         for m in meths:
             mm = sub[sub.method == m].set_index("unit").reindex(units)
-            ax.scatter(mm.coverage, np.arange(len(units)) + (meths.index(m) - 2) * 0.12, s=10, color=COL[m],
+            ax.scatter(mm.coverage, np.arange(len(units)) + (meths.index(m) - 2.5) * 0.11, s=10, color=COL[m],
                        marker=MRK[m], label=lab(m), zorder=3, edgecolors="white", linewidths=0.3)
         ax.axvline(0.9, color=INK2, lw=0.8, ls="--")
         ax.set_title(REG[reg], fontsize=8, loc="left", color=INK)
@@ -196,9 +198,9 @@ def fig4(s):
     axes[0].set_yticks(range(len(units)), units, fontsize=6)
     axes[0].invert_yaxis()
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.03), fontsize=7)
+    fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.05), fontsize=7)
     fig.tight_layout()
-    save(fig, "Fig4_unit_coverage")
+    save(fig, "Fig5_unit_coverage")
 
 
 # ---------------------------------------------------------------- Fig 5: ablation
@@ -219,7 +221,7 @@ def fig5(s):
         ax.set_xlabel("Conditional coverage error (mean over units)")
     axes[0].invert_yaxis()
     fig.tight_layout()
-    save(fig, "Fig5_ablation")
+    save(fig, "Fig6_ablation")
 
 
 # ---------------------------------------------------------------- Fig 6: base predictors / robustness
@@ -248,12 +250,12 @@ def fig6(s):
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.07), fontsize=7)
     fig.tight_layout()
-    save(fig, "Fig6_base_predictors")
+    save(fig, "Fig7_base_predictors")
 
 
 # ---------------------------------------------------------------- Fig 7: simulation
 def fig7(s):
-    meths = ["SCP", "CV+", "Gauss-PEV", "CalPred-style", "KinCP"]
+    meths = ["SCP", "CV+", "Gauss-PEV", "Bayes-GBLUP", "CalPred-style", "KinCP"]
     g = s[(s.tag == "sim") & (s.alpha == 0.10) & s.method.isin(meths)]
     if g.empty:
         return
@@ -268,16 +270,16 @@ def fig7(s):
                 c = boot_ci(v)
                 lo.append(v.mean() - c[0])
                 hi.append(c[1] - v.mean())
-            x = np.arange(len(cats)) + (meths.index(m) - 2) * 0.08
+            x = np.arange(len(cats)) + (meths.index(m) - 2.5) * 0.08
             ax.errorbar(x, mu, yerr=[lo, hi], color=COL[m], marker=MRK[m], ms=4, lw=1.2, capsize=1.5, elinewidth=0.8, label=lab(m))
         ax.set_xticks(range(len(cats)), [f"{r}\nh²={h}" for r, h in cats], fontsize=6.5)
         if ep == "worst_bin_cov":
             ax.axhline(0.9, color=INK2, lw=0.8, ls="--")
         ax.set_title(ttl, fontsize=8, loc="left", color=INK)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.07), fontsize=7)
+    fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.12), fontsize=7)
     fig.tight_layout()
-    save(fig, "Fig7_simulation")
+    save(fig, "Fig8_simulation")
 
 
 # ---------------------------------------------------------------- Fig 8: efficiency
@@ -304,7 +306,7 @@ def fig8():
     axes[1].set_ylabel("Peak traced memory (MB)")
     axes[1].set_title("b  Memory (fit + pools + intervals)", fontsize=8, loc="left", color=INK)
     fig.tight_layout()
-    save(fig, "Fig8_runtime")
+    save(fig, "FigS2_runtime")
 
 
 # ---------------------------------------------------------------- Fig 9: sensitivity
@@ -332,7 +334,7 @@ def fig9(s):
     axes[1].set_title("b  Nominal level", fontsize=8, loc="left", color=INK)
     axes[1].legend(fontsize=6, ncol=2)
     fig.tight_layout()
-    save(fig, "Fig9_sensitivity")
+    save(fig, "FigS3_sensitivity")
 
 
 # ---------------------------------------------------------------- Fig 10: error analysis
@@ -351,7 +353,7 @@ def fig10():
         ax.set_ylabel("Marginal coverage, R2")
     axes[0].legend(fontsize=6.5)
     fig.tight_layout()
-    save(fig, "Fig10_error_analysis")
+    save(fig, "FigS4_error_analysis")
 
 
 # ---------------------------------------------------------------- Fig 11: decision analysis
@@ -386,16 +388,16 @@ def fig11():
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.07), fontsize=7)
     fig.tight_layout()
-    save(fig, "Fig11_selection")
+    save(fig, "FigS6_selection")
 
 
 # ---------------------------------------------------------------- Fig 12: forest plot of statistics
 def fig12():
     st = pd.read_csv(RESULTS_DIR / "statistics_table.csv")
     st = st[(st.base == "GBLUP") & (st.endpoint == "cond_err") & (st.family == "baseline")]
-    comps = ["Gauss-PEV", "Gauss-homosc", "SCP", "NormCP", "CV+", "CalPred-style", "CalPred-style(rand)"]
+    comps = ["Gauss-PEV", "Bayes-GBLUP", "Gauss-homosc", "SCP", "NormCP", "CV+", "CalPred-style", "CalPred-style(rand)"]
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.5), sharey=True)
-    for ax, reg in zip(axes, ["R1", "R2", "R3"]):
+    for ax, reg in zip(axes, ["R1", "R2", "R2k5"]):
         g = st[st.regime == reg].set_index("competitor").reindex(comps)
         y = np.arange(len(comps))
         ax.errorbar(g.median_diff, y, xerr=[g.median_diff - g.ci_low, g.ci_high - g.median_diff], fmt="o", color=COL["KinCP"],
@@ -410,12 +412,81 @@ def fig12():
     axes[0].invert_yaxis()
     fig.supxlabel("Median paired difference in conditional coverage error (competitor − KinCP); * Holm P < 0.05", fontsize=7.5)
     fig.tight_layout()
-    save(fig, "Fig12_statistics_forest")
+    save(fig, "FigS5_statistics_forest")
+
+
+# ---------------------------------------------------------------- Fig 2: validation workflow (revision)
+def fig_workflow():
+    fig, ax = plt.subplots(figsize=(7.2, 4.6))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 64)
+    ax.axis("off")
+
+    def box(x, y, w, h, text, fc="#f3f2ee", fs=6.3, bold=False):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.35,rounding_size=1.0", fc=fc, ec=INK2, lw=0.8))
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=INK,
+                fontweight="bold" if bold else "normal")
+
+    def arrow(x0, y0, x1, y1, ls="-"):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=8, color=INK2, lw=0.8, ls=ls))
+
+    ax.text(1, 62, "a  Outer validation (deployment regimes)", fontsize=7.5, color=INK, fontweight="bold")
+    box(1, 48, 19, 11, "24 dataset × trait units\n(10 species, EasyGeSe)\ngenotypes → G, PCs", fc="#f3f2ee", fs=6)
+    box(24, 52, 38, 7.5, "R1  random cross-validation\nEasyGeSe 5 × 5-fold assignments (25 outer folds)", fc="#e6effa", fs=6)
+    box(24, 42, 38, 8.5, "R2  leave-one-group-out (main)\ndataset-specific genomic groups (silhouette rule;\noyster: four F2 families); five seeds", fc="#fdf0e9", fs=6)
+    box(66, 44, 33, 15, "Supplementary regimes\nR2 with k = 5 (pre-specified), 3, 10\nR3: R1 with 50% of training set\nnear-duplicate removal\nsimulation on pine, pig, maize", fc="#f3f2ee", fs=5.8)
+    arrow(20, 55, 24, 55.5)
+    arrow(20, 51, 24, 46.5)
+    arrow(62, 50, 66, 51, ls="--")
+    ax.text(1, 38.5, "b  Inside each outer fold (training set T, candidates U); phenotypes of U are never used",
+            fontsize=7.5, color=INK, fontweight="bold")
+    box(1, 23, 18, 12, "Outer fit on T\nREML (GBLUP):\n$\\sigma^2_g$, $\\sigma^2_e$, $\\delta$;\nbase predictor $\\hat y$", fc="#f3f2ee")
+    box(23, 29, 23, 7, "random 5-fold cross-fitting\nin T → CV+, pool A", fc="#e6effa", fs=5.8)
+    box(23, 20.5, 23, 7, "genomic-cluster folds in T\n(k-means on PCs) → pool A", fc="#e6effa", fs=5.8)
+    box(23, 12, 23, 7, "random 80/20 split of T\n→ SCP, NormCP", fc="#e6effa", fs=5.8)
+    box(23, 3.5, 23, 7, "BGLR (MCMC) on T\n→ Bayesian GBLUP", fc="#ede6f5", fs=5.8)
+    box(50, 13, 22, 20, "Intervals for U\nGauss-PEV, Bayesian GBLUP,\nGauss-homosc, SCP, NormCP,\nCV+, CalPred-style,\nOOF-quantile,\nKinCP (+ LCP level),\nablations", fc="#dfeee5", fs=5.8)
+    box(77, 13, 22, 20, "Endpoints (pooled over\nfolds and repeats)\nmarginal coverage;\ncoverage by quintile of d\n(primary) and of max. G;\nper-group coverage;\nwidth; interval score", fc="#f3f2ee", fs=5.8)
+    for y in (32.5, 24, 15.5, 7):
+        arrow(19, 29, 23, y)
+    for y in (32.5, 24, 15.5, 7):
+        arrow(46, y, 50, 23)
+    arrow(72, 23, 77, 23)
+    save(fig, "Fig2_validation_workflow")
+
+
+def fig_groups():
+    """Supplementary: per-group coverage under R2 (dataset-specific groups)."""
+    p = RESULTS_DIR / "group_coverage.csv"
+    if not p.exists():
+        return
+    d = pd.read_csv(p)
+    meths = ["CV+", "Gauss-PEV", "Bayes-GBLUP", "CalPred-style", "KinCP"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.8))
+    for i, m in enumerate(meths):
+        v = d[d.method == m]
+        axes[0].boxplot(v.coverage, positions=[i], widths=0.55, showfliers=True, patch_artist=True,
+                        boxprops=dict(facecolor=COL[m], alpha=0.8), medianprops=dict(color=INK),
+                        flierprops=dict(marker=".", ms=3))
+    axes[0].set_xticks(range(len(meths)), [lab(m).replace(" (BGLR)", "") for m in meths], rotation=25, ha="right", fontsize=6.5)
+    axes[0].axhline(0.9, color=INK2, lw=0.8, ls="--")
+    axes[0].set_ylabel("Coverage within held-out group")
+    axes[0].set_title("a  Coverage per held-out group (R2)", fontsize=8, loc="left", color=INK)
+    for m in ["CV+", "Gauss-PEV", "KinCP"]:
+        v = d[d.method == m]
+        axes[1].scatter(v.abs_bias_sd, v.coverage, s=9, color=COL[m], marker=MRK[m], label=lab(m), edgecolors="white", linewidths=0.3)
+    axes[1].axhline(0.9, color=INK2, lw=0.8, ls="--")
+    axes[1].set_xlabel("|mean residual of group| (phenotypic SD units)")
+    axes[1].set_ylabel("Coverage within held-out group")
+    axes[1].set_title("b  Coverage and systematic bias of the group", fontsize=8, loc="left", color=INK)
+    axes[1].legend(fontsize=6.5)
+    fig.tight_layout()
+    save(fig, "FigS1_group_coverage")
 
 
 def main():
     s = load()
-    for f in (fig1, fig2, fig8, fig10, fig11, fig12):
+    for f in (fig1, fig_workflow, fig2, fig8, fig10, fig11, fig12, fig_groups):
         try:
             f()
         except Exception as e:  # keep going; report
@@ -425,6 +496,10 @@ def main():
             f(s)
         except Exception as e:
             print("figure failed", f.__name__, e)
+    try:
+        fig3(s, regs=("R3", "R2k5"), name="FigS7_conditional_coverage_supp")
+    except Exception as e:
+        print("figure failed supp", e)
 
 
 if __name__ == "__main__":

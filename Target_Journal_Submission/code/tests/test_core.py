@@ -155,3 +155,54 @@ def test_config_is_read():
     from kincp.training.runner import SEEDS
     assert tuple(STUDY["seeds"]) == SEEDS == (11, 22, 33, 44, 55)
     assert STUDY["kincp"]["mass_floor_n_min"] == 50
+
+
+# ---------------------------------------------------------------- revision: new methods
+def _exchangeable_fold(rng, n_pool=600, n_test=4000):
+    from kincp.conformal.methods import FoldData
+    x = rng.normal(size=n_pool + n_test)
+    d = np.exp(0.5 * x)
+    r = rng.normal(size=n_pool + n_test) * np.sqrt(0.5 * d + 0.5) * (1 + 0.3 * (x > 1))
+    pools = dict(rand=dict(res=r[:n_pool // 2], d=d[:n_pool // 2], fold=np.zeros(n_pool // 2, int)),
+                 clus=dict(res=r[n_pool // 2:n_pool], d=d[n_pool // 2:n_pool], fold=np.zeros(n_pool - n_pool // 2, int)))
+    fd = FoldData(yhat=np.zeros(n_test), d=d[n_pool:], s2g=0.5, s2e=0.5, pools=pools)
+    return fd, r[n_pool:]
+
+
+def test_lcp_and_rlcp_marginal_coverage():
+    from kincp.conformal.methods import kincp_lcp, kincp_rlcp
+    rng = np.random.default_rng(3)
+    covs = {"lcp": [], "lcp_fixed": [], "rlcp": []}
+    for rep in range(5):
+        fd, y = _exchangeable_fold(rng)
+        for name, (lo, hi) in [("lcp", kincp_lcp(fd, 0.1)), ("lcp_fixed", kincp_lcp(fd, 0.1, n_min=None)),
+                               ("rlcp", kincp_rlcp(fd, 0.1, seed=rep))]:
+            covs[name].append(np.mean((y >= lo) & (y <= hi)))
+    for name, c in covs.items():
+        assert np.mean(c) >= 0.885, (name, np.mean(c))
+
+
+def test_bayes_mixture_reduces_to_gaussian():
+    from scipy import stats
+    from kincp.conformal.methods import mixture_normal_quantiles
+    m = np.array([[1.0, -2.0]]).repeat(3, 0)
+    s = np.array([[2.0, 0.5]]).repeat(3, 0)
+    lo, hi = mixture_normal_quantiles(m, s, (0.05, 0.95))
+    assert np.allclose(hi, m[0] + stats.norm.ppf(0.95) * s[0], atol=1e-6)
+    assert np.allclose(lo, m[0] - stats.norm.ppf(0.95) * s[0], atol=1e-6)
+
+
+def test_bayes_predictive_matches_blup_and_pev():
+    from kincp.models.bayes import predictive_components
+    from kincp.models.kernel_blup import KernelBLUP
+    rng = np.random.default_rng(5)
+    X = rng.binomial(2, 0.4, size=(120, 400)).astype(float)
+    Z = X - X.mean(0)
+    G = Z @ Z.T / Z.var(0).sum() + 1e-3 * np.eye(120)
+    T, U = np.arange(90), np.arange(90, 120)
+    y = rng.normal(size=90)
+    pc = predictive_components(G, T, U, y, np.array([0.6]), np.array([0.4]))
+    m = KernelBLUP(G, 0.4 / 0.6).fit(T, y)
+    pred, d = m.predict(U, return_d=True)
+    assert np.allclose(pc["m"][0], pred, atol=1e-8)
+    assert np.allclose(pc["s"][0], np.sqrt(0.6 * d + 0.4), atol=1e-8)

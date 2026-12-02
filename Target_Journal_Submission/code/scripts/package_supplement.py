@@ -24,15 +24,67 @@ SUP = PKG_ROOT / "supplementary"
 MB = 2 ** 20
 
 
+SUPP_FIGS = [
+    ("Figure S1", "FigS1_group_coverage",
+     "Coverage of 90% intervals within held-out groups under leave-one-group-out validation (R2; GBLUP). Each point is "
+     "one held-out group of one dataset × trait unit, plotted against the group's mean residual (systematic "
+     "prediction bias, in phenotypic SD). Groups with larger absolute bias have lower coverage under every method."),
+    ("Figure S2", "FigS2_runtime",
+     "Computational cost of KinCP against training-set size (maize genotypes, simulated trait, one CPU thread, three "
+     "replicates; mean ± SD). (A) Wall time of one REML-based GBLUP fit, of the two calibration pools and of computing "
+     "KinCP intervals for 300 candidates. (B) Peak memory."),
+    ("Figure S3", "FigS3_sensitivity",
+     "Sensitivity analyses (GBLUP). (A) Relatedness-conditional coverage error of KinCP for bandwidth multipliers "
+     "0.25–2, without the mass floor and with floors n_min = 25 and 100. (B) Coverage minus nominal coverage at "
+     "1 − α = 0.80, 0.90 and 0.95."),
+    ("Figure S4", "FigS4_error_analysis",
+     "Error analysis under leave-one-group-out validation (GBLUP): marginal coverage of each unit against (A) the excess "
+     "kurtosis of the phenotype and (B) the predictive ability of GBLUP."),
+    ("Figure S5", "FigS5_statistics_forest",
+     "Paired comparison of the relatedness-conditional coverage error, alternative minus KinCP (GBLUP; positive values "
+     "favour KinCP), under R1, R2 and the pre-specified k = 5 cluster-out regime (R2k5). Median paired differences with "
+     "95% bootstrap confidence intervals; asterisks mark Holm-adjusted P < 0.05."),
+    ("Figure S6", "FigS6_selection",
+     "Interval validity among the top 10% of candidates selected by predicted value (GBLUP): (A) coverage and (B) share "
+     "of selected candidates below the lower bound."),
+    ("Figure S7", "FigS7_conditional_coverage_supp",
+     "Coverage by quintile of relatedness under the supplementary regimes: random cross-validation with the training set "
+     "halved (R3) and the pre-specified cluster-out regime with k = 5 clusters in every dataset (R2k5), GBLUP."),
+]
+
+
 def file_s1():
-    md = "# File S1. Pre-specified study design and log of deviations\n\n"
-    md += (SUP / "S0_preregistered_design.md").read_text().replace("# Pre-specified", "## Pre-specified", 1)
+    import base64
+    import io
+    from PIL import Image
+    from kincp.utils import FIG_DIR
+    import build_revision as br
+    nums = json.load(open(RESULTS_DIR / "key_numbers_rev.json"))
+    figs = []
+    for lab, f, leg in SUPP_FIGS:
+        im = Image.open(FIG_DIR / f"{f}.png").convert("RGB")
+        if im.width > 1800:
+            im = im.resize((1800, int(im.height * 1800 / im.width)), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=82, optimize=True)
+        uri = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        figs.append(f"<div style='page-break-inside:avoid'><img src='{uri}'/>\n\n**{lab}.** {leg}</div>")
+    supp = (SUP / "S_revision_supplement.md").read_text().replace("{{supp_figures}}", "\n\n".join(figs))
+    supp = br.fill(supp, nums)
+    md = ("# File S1. Supplementary methods, supplementary figures, pre-specified study design and log of deviations\n\n"
+          "P N Bhargav Teja and Divya Meena S, *Relatedness-aware calibration of genomic prediction intervals* (GENETICS).\n\n")
+    md += supp
+    md += "\n\n" + (SUP / "S0_preregistered_design.md").read_text().replace("# Pre-specified", "## Pre-specified", 1)
     md += "\n\n" + (SUP / "S9_deviations.md").read_text().replace("# Deviations", "## Deviations", 1)
-    (SUP / "File_S1_design_and_deviations.md").write_text(md)
+    (SUP / "File_S1_design_and_deviations.md").unlink(missing_ok=True)
+    (SUP / "File_S1_supplementary.md").write_text(md)
     html = SUP / "File_S1.html"
+    body = subprocess.run(["pandoc", "-f", "markdown+pipe_tables+superscript+subscript+raw_html", "-t", "html"],
+                          input=md, capture_output=True, text=True, check=True).stdout
     html.write_text(f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>"
-                    f"{markdown.markdown(md, extensions=['tables'])}</body></html>")
-    pdf = SUP / "File_S1_design_and_deviations.pdf"
+                    f"{body}</body></html>")
+    (SUP / "File_S1_design_and_deviations.pdf").unlink(missing_ok=True)
+    pdf = SUP / "File_S1.pdf"
     subprocess.run([chromium(), "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf}", html.as_uri()], check=True, capture_output=True, timeout=300)
     html.unlink()
@@ -40,45 +92,44 @@ def file_s1():
 
 
 def file_s2():
-    sheets = {
-        "README": pd.DataFrame({"sheet": [], "content": []}),
-        "S1_all_units": pd.read_csv(TAB_DIR / "TableS_all_units.csv"),
-        "S2_stats_GBLUP_all": pd.read_csv(TAB_DIR / "Table3_statistics_GBLUP.csv"),
-        "S3_stats_RKHS_LightGBM": pd.read_csv(TAB_DIR / "TableS_statistics_other_bases.csv"),
-        "S4_stats_species": pd.read_csv(RESULTS_DIR / "statistics_species.csv"),
-        "S5_maxkin_endpoint": pd.read_csv(RESULTS_DIR / "alt_relatedness_statistics.csv"),
-        "S6_oracle_rescaling": pd.read_csv(RESULTS_DIR / "oracle_inflation_statistics.csv"),
-        "S7_dedup": pd.read_csv(TAB_DIR / "TableS_dedup.csv"),
-        "S8_simulation": pd.read_csv(TAB_DIR / "Table6_simulation.csv"),
-        "S9_pev_calibration": pd.read_csv(RESULTS_DIR / "pev_calibration.csv"),
-        "S10_sensitivity": pd.read_csv(TAB_DIR / "Table8_sensitivity.csv"),
-        "S11_runtime": pd.read_csv(TAB_DIR / "Table7_runtime.csv"),
-        "S12_scaling": pd.read_csv(RESULTS_DIR / "scaling.csv"),
-        "S13_selection": pd.read_csv(TAB_DIR / "Table9_selection.csv"),
-        "S14_error_units": pd.read_csv(RESULTS_DIR / "error_analysis_units.csv"),
-    }
-    raw = pd.read_csv(RESULTS_DIR / "raw_results.csv")
-    keep = ["tag", "base", "regime", "dataset", "trait", "method", "alpha", "coverage", "cond_err", "worst_bin_cov", "width", "iscore"]
-    extra = raw[raw.tag.isin(["granularity", "families", "explore", "competitor"]) & (raw.alpha == 0.10)][keep]
-    sheets["S15_robustness_units"] = extra
-    sheets["README"] = pd.DataFrame({"sheet": list(sheets)[1:], "content": [
-        "Per dataset x trait unit: all methods, base predictors and regimes (alpha = 0.10)",
-        "Paired Wilcoxon tests, GBLUP, all endpoints and families (baselines, ablations)",
-        "Paired Wilcoxon tests, RKHS and LightGBM",
-        "Species-level paired tests (10 units)",
-        "Conditional coverage on quintiles of maximum genomic relationship (independent of d)",
-        "Oracle width-rescaling analysis (Reviewer 8)",
-        "Near-duplicate removal sensitivity",
-        "Simulation on real genotypes",
-        "Calibration of d for true genetic values (simulation)",
-        "Bandwidth, mass floor and nominal-level sensitivity",
-        "Per-fold runtime from main runs (contended)",
-        "Controlled single-thread scaling benchmark",
-        "Selection-conditional analysis",
-        "Error analysis per unit",
-        "Granularity (k=3,10), family-out, exploratory and group-CV+ runs, per unit"]})
+    def rd(p):
+        return pd.read_csv(p) if Path(p).exists() else pd.DataFrame()
+    spec = [
+        ("S1_all_units", TAB_DIR / "TableS_all_units.csv", "Per dataset × trait unit: all methods, base predictors and regimes (alpha = 0.10)"),
+        ("S2_groups", TAB_DIR / "TableS_groups.csv", "Deployment groups per dataset: rule, k, sizes, relatedness within/between groups, silhouette curve"),
+        ("S3_traits", TAB_DIR / "TableS_traits.csv", "Traits: records, REML and Bayesian heritability, GBLUP predictive ability"),
+        ("S4_calibration_full", TAB_DIR / "TableS_calibration_GBLUP_full.csv", "Calibration summary, GBLUP, all methods incl. units and coverage deviation"),
+        ("S5_stats_GBLUP", TAB_DIR / "TableS_statistics_GBLUP.csv", "Paired Wilcoxon tests, GBLUP, all endpoints, regimes and families"),
+        ("S6_stats_RKHS_LightGBM", TAB_DIR / "TableS_statistics_other_bases.csv", "Paired Wilcoxon tests, RKHS and LightGBM"),
+        ("S7_stats_species", RESULTS_DIR / "statistics_species.csv", "Species-level paired tests (10 units)"),
+        ("S8_ablation", TAB_DIR / "TableS_ablation.csv", "Ablation of KinCP components (Figure 6)"),
+        ("S9_base_predictors", TAB_DIR / "TableS_base_predictors.csv", "Calibration with RKHS and LightGBM (Figure 7)"),
+        ("S10_simulation", TAB_DIR / "TableS_simulation.csv", "Simulation on real genotypes (Figure 8)"),
+        ("S11_pev_calibration", RESULTS_DIR / "pev_calibration.csv", "Calibration of d for true genetic values (simulation)"),
+        ("S12_supp_regimes", TAB_DIR / "TableS_supplementary_regimes.csv", "R3, R2k5 (pre-specified k = 5), k = 3 and k = 10 regimes"),
+        ("S13_sensitivity", TAB_DIR / "TableS_sensitivity.csv", "Bandwidth, mass floor, nominal level and LCP/RLCP variants"),
+        ("S14_maxkin_endpoint", RESULTS_DIR / "alt_relatedness_statistics.csv", "Conditional coverage on quintiles of maximum genomic relationship"),
+        ("S15_oracle_rescaling", RESULTS_DIR / "oracle_inflation_statistics.csv", "Oracle width rescaling"),
+        ("S16_group_coverage", RESULTS_DIR / "group_coverage.csv", "Coverage and bias per held-out group (R2)"),
+        ("S17_group_summary", None, "Summary of within-group heterogeneity per method"),
+        ("S18_competitors", TAB_DIR / "TableS_competitors_exploratory.csv", "Group CV+ competitors and exploratory variants (KinCP-G, Mondrian)"),
+        ("S19_dedup", TAB_DIR / "TableS_dedup.csv", "Near-duplicate removal"),
+        ("S20_runtime", TAB_DIR / "TableS_runtime.csv", "Per-fold runtime in the main runs, including BGLR"),
+        ("S21_scaling", RESULTS_DIR / "scaling.csv", "Controlled single-thread scaling benchmark"),
+        ("S22_selection", TAB_DIR / "TableS_selection.csv", "Selection-conditional analysis (top 10%)"),
+        ("S23_error_units", RESULTS_DIR / "error_analysis_units.csv", "Error analysis per unit"),
+    ]
+    sheets = {}
+    for name, path, _ in spec:
+        if path is None:
+            gs = json.load(open(RESULTS_DIR / "group_summary.json"))
+            sheets[name] = pd.DataFrame([dict(method=k, **v) for k, v in gs.items()])
+        else:
+            sheets[name] = rd(path)
+    readme = pd.DataFrame({"sheet": [s[0] for s in spec], "content": [s[2] for s in spec]})
     out = SUP / "File_S2_supplementary_tables.xlsx"
     with pd.ExcelWriter(out) as xw:
+        readme.to_excel(xw, sheet_name="README", index=False)
         for name, df in sheets.items():
             df.to_excel(xw, sheet_name=name[:31], index=False)
     return out

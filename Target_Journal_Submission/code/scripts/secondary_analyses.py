@@ -15,10 +15,16 @@ from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from kincp.data.easygese import read_phenotypes  # noqa: E402
-from kincp.utils import RESULTS_DIR, dump_json  # noqa: E402
+from kincp.utils import RESULTS_DIR, dump_json, regime_display  # noqa: E402
 
 JOBS = RESULTS_DIR / "jobs"
-MAIN = ["Gauss-PEV", "SCP", "CV+", "CalPred-style", "KinCP", "KinCP-ABC"]
+MAIN = ["Gauss-PEV", "Bayes-GBLUP", "SCP", "CV+", "CalPred-style", "KinCP", "KinCP-LCP", "KinCP-ABC"]
+
+
+def parse(f):
+    """(base, dataset, trait, display regime) from a job file name."""
+    p = f.name.split("__")
+    return p[0], p[1], p[2], regime_display(p[3])
 
 
 def main_gblup_records():
@@ -72,8 +78,7 @@ def error_analysis():
 def decision_analysis():
     rows = []
     for f in main_gblup_records():
-        parts = f.name.split("__")
-        ds, tr, reg = parts[1], parts[2], parts[3]
+        _, ds, tr, reg = parse(f)
         if reg not in ("R1", "R2"):
             continue
         r = pd.read_parquet(f)
@@ -115,6 +120,7 @@ def pev_calibration():
     rows = []
     t = pd.read_csv(RESULTS_DIR / "timings.csv")
     t = t[t.alpha.isna() & (t.tag == "sim")][["dataset", "trait", "regime", "rep", "fold", "s2g"]]
+    t = t.assign(regime=t.regime.map(lambda x: {"R2": "R2g"}.get(x, x)))   # back to job ids for the merge
     for f in sorted(JOBS.glob("sim__*__records.parquet")):
         r = pd.read_parquet(f)
         r = r[r.method == "Gauss-PEV"].drop(columns=["base", "tag"], errors="ignore")
@@ -127,7 +133,7 @@ def pev_calibration():
         h2, nq = r.trait.iloc[0].split("_")[1:]
         for b, gb in r.groupby("bin"):
             rows.append(dict(genotypes=r.dataset.iloc[0], h2=float(h2[1:]), n_qtl=int(nq[1:]),
-                             regime=r.regime.iloc[0], rep=int(r.rep.iloc[0]), bin=int(b) + 1,
+                             regime=regime_display(r.regime.iloc[0]), rep=int(r.rep.iloc[0]), bin=int(b) + 1,
                              mse=float(gb.sq.mean()), mean_pev=float(gb.pev.mean())))
     d = pd.DataFrame(rows)
     d.to_csv(RESULTS_DIR / "pev_calibration.csv", index=False)
@@ -145,10 +151,10 @@ def alt_relatedness_endpoint():
     Paired Wilcoxon tests (KinCP vs competitors), Holm within regime family."""
     from kincp.statistics.tests import holm, paired_compare
     rows = []
-    meths = ["Gauss-PEV", "Gauss-homosc", "SCP", "NormCP", "CV+", "CalPred-style", "CalPred-style(rand)", "KinCP", "KinCP-ABC"]
+    meths = ["Gauss-PEV", "Bayes-GBLUP", "Gauss-homosc", "SCP", "NormCP", "CV+", "CalPred-style", "CalPred-style(rand)",
+             "KinCP", "KinCP-LCP", "KinCP-ABC"]
     for f in sorted(JOBS.glob("*__main__*__records.parquet")):
-        parts = f.name.split("__")
-        base, ds, tr, reg = parts[0], parts[1], parts[2], parts[3]
+        base, ds, tr, reg = parse(f)
         r = pd.read_parquet(f, columns=["method", "y", "lo", "hi", "maxkin", "rep", "fold", "idx"])
         r = r[r.method.isin(meths)]
         ref = r.drop_duplicates(["rep", "fold", "idx"])["maxkin"]
@@ -187,12 +193,11 @@ def oracle_inflation():
     not in average width."""
     rows = []
     for f in main_gblup_records():
-        parts = f.name.split("__")
-        ds, tr, reg = parts[1], parts[2], parts[3]
+        _, ds, tr, reg = parse(f)
         if reg not in ("R1", "R2"):
             continue
         r = pd.read_parquet(f, columns=["method", "y", "lo", "hi", "d", "rep", "fold", "idx"])
-        r = r[r.method.isin(["SCP", "CV+", "Gauss-PEV", "CalPred-style", "KinCP", "Gauss-homosc"])]
+        r = r[r.method.isin(["SCP", "CV+", "Gauss-PEV", "Bayes-GBLUP", "CalPred-style", "KinCP", "Gauss-homosc"])]
         ref = r.drop_duplicates(["rep", "fold", "idx"]).d
         edges = np.unique(np.quantile(ref, np.linspace(0, 1, 6)))[1:-1]
         for m, g in r.groupby("method"):
@@ -212,12 +217,70 @@ def oracle_inflation():
         return
     from kincp.statistics.tests import paired_compare
     st = pd.concat([paired_compare(d[d.regime == reg], ["dataset", "trait"], "method", "KinCP",
-                                   ["SCP", "CV+", "Gauss-PEV", "CalPred-style", "Gauss-homosc"], "cond_err_oracle", True).assign(regime=reg)
+                                   ["SCP", "CV+", "Gauss-PEV", "Bayes-GBLUP", "CalPred-style", "Gauss-homosc"], "cond_err_oracle", True).assign(regime=reg)
                     for reg in ["R1", "R2"]], ignore_index=True)
     st.to_csv(RESULTS_DIR / "oracle_inflation_statistics.csv", index=False)
 
 
+def group_analysis():
+    """Revision (Reviewer 1, point 3): candidates with the same relatedness covariate need not share an
+    error distribution. Under cluster-out deployment (R2, dataset-specific groups) we compute, per held-out
+    group: the mean prediction residual (systematic bias of the base predictor for that group), the
+    coverage of each method, and its coverage within tertiles of d. Heterogeneity of coverage across groups
+    at the same level of d measures how far the relatedness-conditional invariance assumption fails."""
+    rows, rows_t = [], []
+    meths = ["SCP", "CV+", "Gauss-PEV", "Bayes-GBLUP", "CalPred-style", "KinCP", "KinCP-LCP"]
+    for f in main_gblup_records():
+        _, ds, tr, reg = parse(f)
+        if reg != "R2":
+            continue
+        r = pd.read_parquet(f, columns=["method", "y", "yhat", "lo", "hi", "d", "rep", "fold", "idx"])
+        r = r[r.method.isin(meths)]
+        r["cov"] = (r.y >= r.lo) & (r.y <= r.hi)
+        r["res"] = r.y - r.yhat
+        ref = r.drop_duplicates(["rep", "fold", "idx"]).d
+        edges = np.unique(np.quantile(ref, [0, 1 / 3, 2 / 3, 1]))[1:-1]
+        r["tert"] = np.digitize(r.d, edges)
+        one = r[(r.method == "KinCP") & (r.rep == r.rep.min())]
+        tot_var = float(one.res.var())
+        grp_bias = one.groupby("fold").res.mean()
+        bias_share = float((one.groupby("fold").res.transform("mean") ** 2).mean() / one.res.pow(2).mean())
+        for (m, g_), gg in r.groupby(["method", "fold"]):
+            rows.append(dict(dataset=ds, trait=tr, method=m, group=int(g_), n=int(len(gg) / gg.rep.nunique()),
+                             coverage=float(gg["cov"].mean()), mean_d=float(gg.d.mean()),
+                             bias=float(grp_bias.loc[g_]), abs_bias_sd=float(abs(grp_bias.loc[g_]) / np.sqrt(tot_var)),
+                             bias_share_unit=bias_share))
+            for t_, gt in gg.groupby("tert"):
+                rows_t.append(dict(dataset=ds, trait=tr, method=m, group=int(g_), tertile=int(t_) + 1,
+                                   n=int(len(gt)), coverage=float(gt["cov"].mean())))
+    d = pd.DataFrame(rows)
+    d.to_csv(RESULTS_DIR / "group_coverage.csv", index=False)
+    dt = pd.DataFrame(rows_t)
+    dt.to_csv(RESULTS_DIR / "group_tertile_coverage.csv", index=False)
+    if d.empty:
+        return
+    out = {}
+    for m, g in d.groupby("method"):
+        per_unit = g.groupby(["dataset", "trait"]).coverage.agg(["std", "min"])
+        k = g[g.method == m]
+        rho, p = stats.spearmanr(k.abs_bias_sd, k.coverage)
+        out[m] = dict(mean_sd_across_groups=float(per_unit["std"].mean()),
+                      mean_min_group_coverage=float(per_unit["min"].mean()),
+                      share_groups_below_085=float((g.coverage < 0.85).mean()),
+                      n_groups=int(len(g)), spearman_absbias_coverage=float(rho), p_absbias_coverage=float(p))
+        gt = dt[dt.method == m]
+        # within the same d tertile, spread of coverage across groups (groups with >= 10 records)
+        gt = gt[gt.n >= 10]
+        out[m]["mean_sd_across_groups_within_tertile"] = float(gt.groupby(["dataset", "trait", "tertile"]).coverage.std().mean())
+    b = d[d.method == "KinCP"].drop_duplicates(["dataset", "trait", "group"])
+    out["bias"] = dict(median_abs_bias_sd=float(b.abs_bias_sd.median()), max_abs_bias_sd=float(b.abs_bias_sd.max()),
+                       median_bias_share=float(b.drop_duplicates(["dataset", "trait"]).bias_share_unit.median()),
+                       max_bias_share=float(b.drop_duplicates(["dataset", "trait"]).bias_share_unit.max()))
+    dump_json(out, RESULTS_DIR / "group_summary.json")
+
+
 if __name__ == "__main__":
+    group_analysis()
     oracle_inflation()
     alt_relatedness_endpoint()
     error_analysis()

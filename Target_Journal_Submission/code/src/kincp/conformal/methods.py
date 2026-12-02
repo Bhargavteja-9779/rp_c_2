@@ -242,8 +242,137 @@ def all_intervals(fd: FoldData, alpha: float, base: str, h_mults=(0.25, 1.0, 2.0
     if "cvplus_clus" in fd.extra:   # Reviewer 8 competitors
         out["CV+(cluster)"] = cv_plus(fd, alpha, "clus")
         out["CV+(rand+cluster)"] = cv_plus(fd, alpha, "both")
+    # revision: calibrated localisation (Guan 2023 LCP level; Hore and Barber 2025 RLCP) and Bayesian GBLUP
+    out["KinCP-LCP"] = kincp_lcp(fd, alpha)
+    out["KinCP-LCP(fixed-h)"] = kincp_lcp(fd, alpha, n_min=None)
+    out["KinCP-RLCP"] = kincp_rlcp(fd, alpha, seed=int(fd.extra.get("seed", 0)))
+    if "bayes" in fd.extra:
+        out["Bayes-GBLUP"] = bayes_gblup(fd, alpha)
     if h_mults:   # sensitivity: fixed bandwidth (no effective-sample-size floor) and other floors
         out["KinCP[fixed-h]"] = kincp(fd, alpha, n_min=None)
         out["KinCP[nmin=25]"] = kincp(fd, alpha, n_min=25)
         out["KinCP[nmin=100]"] = kincp(fd, alpha, n_min=100)
     return out
+
+
+# --------------------------------------------------------------------------- revision: calibrated localisation
+def _kernel(a: np.ndarray, b: np.ndarray, h: float) -> np.ndarray:
+    return np.exp(-0.5 * ((a[:, None] - b[None, :]) / h) ** 2)
+
+
+def _row_bandwidths(x_rows: np.ndarray, x_pool: np.ndarray, h0: float, n_min: float | None,
+                    grow: float = 1.25, max_iter: int = 60, chunk: int = 1024) -> np.ndarray:
+    """Per-row bandwidth: h0 widened (x1.25) until the row's pool weight sum reaches n_min (as in KinCP)."""
+    h = np.full(len(x_rows), h0, dtype=float)
+    if n_min is None:
+        return h
+    for a in range(0, len(x_rows), chunk):
+        diff = x_rows[a:a + chunk, None] - x_pool[None, :]
+        hh = h[a:a + chunk]
+        for _ in range(max_iter):
+            bad = np.exp(-0.5 * (diff / hh[:, None]) ** 2).sum(1) < n_min
+            if not bad.any():
+                break
+            hh[bad] *= grow
+        h[a:a + chunk] = hh
+    return h
+
+
+def kincp_lcp(fd: FoldData, alpha: float, h_mult: float = H_MULT_DEFAULT, which=("rand", "clus"),
+              n_min: float | None = N_MIN_DEFAULT, chunk: int = 512, return_q: bool = False):
+    """KinCP with the level calibration of localised conformal prediction (Guan 2023, Biometrika).
+
+    Localiser for pool member i: H_i(x') = exp(-(x_i - x')^2 / (2 h_i^2)) on x = log d. With n_min=None
+    every h_i equals h = h_mult * SD(log d_pool) (a fixed localiser; exact LCP). With the default mass
+    floor, h_i is widened as in KinCP (pool-based; the candidate changes a row's weight sum by at most 1,
+    so the construction is approximately symmetric). For i = 1..n+1 let F_i be the H_i-weighted
+    distribution of the n+1 scores. Guan's calibrated level tau is the smallest value with
+        sum_{i=1}^{n+1} 1{ s_i <= Q(tau; F_i) } >= (1 - alpha)(n + 1),
+    and the interval is {y : s_{n+1}(y) <= Q(tau; F_{n+1})}, which has marginal coverage >= 1 - alpha
+    under exchangeability of the n + 1 pairs (x, s). The candidate's score is unknown; we place it below
+    every pool score in F_i (i <= n) and drop the (n+1)-th indicator. Both choices can only raise tau, so
+    the interval contains the exact LCP interval. KinCP itself uses tau = 1 - alpha.
+    """
+    res, d = _pool(fd, which)
+    s = np.abs(res) / sigma_of_d(d, fd.s2g, fd.s2e)
+    x = np.log(d)
+    h0 = h_mult * (x.std() + 1e-12)
+    order = np.argsort(s, kind="stable")
+    s_sorted, x_sorted = s[order], x[order]
+    n = len(s)
+    h_pool = _row_bandwidths(x_sorted, x_sorted, h0, n_min)
+    B = np.empty(n)   # weight of pool scores strictly below s_i under H_i
+    S = np.empty(n)   # total pool weight under H_i
+    for a in range(0, n, chunk):
+        Hc = np.exp(-0.5 * ((x_sorted[a:a + chunk, None] - x_sorted[None, :]) / h_pool[a:a + chunk, None]) ** 2)
+        cs = np.cumsum(Hc, axis=1)
+        rows = np.arange(Hc.shape[0])
+        pos = a + rows
+        B[a:a + chunk] = np.where(pos > 0, cs[rows, np.maximum(pos - 1, 0)], 0.0)
+        S[a:a + chunk] = cs[:, -1]
+    K = int(np.ceil((1 - alpha) * (n + 1)))
+    xt = np.log(fd.d)
+    q = np.empty(len(xt))
+    tau_all = np.empty(len(xt))
+    for a in range(0, len(xt), chunk):
+        xa = xt[a:a + chunk]
+        Hin = np.exp(-0.5 * ((x_sorted[None, :] - xa[:, None]) / h_pool[None, :]) ** 2)   # H_i(x_{n+1})
+        c = (B[None, :] + Hin) / (S[None, :] + Hin)
+        tau = np.full(len(xa), np.inf) if K > n else np.partition(c, K - 1, axis=1)[:, K - 1]
+        Wt = localization_weights(xa[:, None] - x_sorted[None, :], h0, n_min)          # H_{n+1}(x_i)
+        cw = np.cumsum(Wt, axis=1) / (Wt.sum(1, keepdims=True) + 1.0)
+        ok = cw > tau[:, None]
+        idx = np.argmax(ok, axis=1)
+        has = ok[np.arange(len(idx)), idx]
+        q[a:a + chunk] = np.where(has, s_sorted[idx], np.inf)
+        tau_all[a:a + chunk] = tau
+    fd.extra.setdefault("lcp_tau", []).append(float(np.median(tau_all)))
+    scale = sigma_of_d(fd.d, fd.s2g, fd.s2e)
+    lo, hi = fd.yhat - q * scale, fd.yhat + q * scale
+    return (lo, hi, q) if return_q else (lo, hi)
+
+
+def kincp_rlcp(fd: FoldData, alpha: float, h_mult: float = H_MULT_DEFAULT, which=("rand", "clus"), seed: int = 0):
+    """KinCP with randomly-localised conformal prediction (RLCP; Hore and Barber 2025, JRSSB).
+
+    For candidate j, draw x~ = log d_j + h * eps (eps ~ N(0, 1)) and weight pool members and the
+    candidate by H(x~, .). The weighted (1 - alpha) quantile with the candidate's mass at +inf gives
+    finite-sample marginal coverage under exchangeability, with localisation in log d."""
+    res, d = _pool(fd, which)
+    s = np.abs(res) / sigma_of_d(d, fd.s2g, fd.s2e)
+    x = np.log(d)
+    h = h_mult * (x.std() + 1e-12)
+    rng = np.random.default_rng(seed)
+    xt = np.log(fd.d)
+    xr = xt + h * rng.standard_normal(len(xt))
+    W = _kernel(xr, x, h)
+    w_test = np.exp(-0.5 * ((xr - xt) / h) ** 2)
+    q = weighted_quantiles(s, W, alpha, w_test=w_test)
+    scale = sigma_of_d(fd.d, fd.s2g, fd.s2e)
+    return fd.yhat - q * scale, fd.yhat + q * scale
+
+
+# --------------------------------------------------------------------------- revision: Bayesian GBLUP (BGLR)
+def mixture_normal_quantiles(m: np.ndarray, s: np.ndarray, probs, iters: int = 60) -> list:
+    """Quantiles of equal-weight Gaussian mixtures. m, s: (n_draws, n_cand). Bisection per candidate."""
+    out = []
+    lo0 = (m - 8 * s).min(0)
+    hi0 = (m + 8 * s).max(0)
+    for p in probs:
+        lo, hi = lo0.copy(), hi0.copy()
+        for _ in range(iters):
+            mid = 0.5 * (lo + hi)
+            F = stats.norm.cdf((mid[None, :] - m) / s).mean(0)
+            big = F > p
+            hi = np.where(big, mid, hi)
+            lo = np.where(big, lo, mid)
+        out.append(0.5 * (lo + hi))
+    return out
+
+
+def bayes_gblup(fd: FoldData, alpha: float):
+    """Equal-tailed posterior predictive interval of fully Bayesian GBLUP (BGLR, RKHS model with K = G).
+    fd.extra['bayes'] holds per-draw conditional predictive means and SDs (n_draws, n_U)."""
+    b = fd.extra["bayes"]
+    lo, hi = mixture_normal_quantiles(b["m"], b["s"], (alpha / 2, 1 - alpha / 2))
+    return lo, hi

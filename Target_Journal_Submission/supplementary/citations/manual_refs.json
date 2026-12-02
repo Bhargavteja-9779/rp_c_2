@@ -4,7 +4,7 @@
   "authors": [
    "Tibshirani RJ",
    "Barber RF",
-   "Cand\u00e8s EJ",
+   "Candès EJ",
    "Ramdas A"
   ],
   "year": 2019,
@@ -41,7 +41,7 @@
   "status": "OK (arXiv:2210.01408; JMLR 24)",
   "authors": [
    "Jin Y",
-   "Cand\u00e8s EJ"
+   "Candès EJ"
   ],
   "year": 2023,
   "title": "Selection by prediction with conformal p-values",
@@ -79,5 +79,124 @@
   "pages": null,
   "doi": "10.5281/zenodo.22962591",
   "url": null
+ },
+ "perez2014": {
+  "authors": [
+   "Pérez P",
+   "de los Campos G"
+  ],
+  "year": 2014,
+  "title": "Genome-wide regression and prediction with the BGLR statistical package",
+  "journal": "Genetics",
+  "volume": "198",
+  "issue": "2",
+  "pages": "483-495",
+  "doi": "10.1534/genetics.114.164442",
+  "status": "OK-revision (entered from bibliographic knowledge; Crossref unreachable in the revision environment; verify DOI before acceptance)"
+ },
+ "delos2013": {
+  "authors": [
+   "de los Campos G",
+   "Hickey JM",
+   "Pong-Wong R",
+   "Daetwyler HD",
+   "Calus MPL"
+  ],
+  "year": 2013,
+  "title": "Whole-genome regression and prediction methods applied to plant and animal breeding",
+  "journal": "Genetics",
+  "volume": "193",
+  "issue": "2",
+  "pages": "327-345",
+  "doi": "10.1534/genetics.112.143313",
+  "status": "OK-revision (entered from bibliographic knowledge; Crossref unreachable in the revision environment; verify DOI before acceptance)"
+ },
+ "sorensen2002": {
+  "authors": [
+   "Sorensen D",
+   "Gianola D"
+  ],
+  "year": 2002,
+  "title": "Likelihood, Bayesian, and MCMC methods in quantitative genetics",
+  "journal": "Springer, New York",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "doi": "10.1007/b98952",
+  "status": "OK-revision (entered from bibliographic knowledge; Crossref unreachable in the revision environment; verify DOI before acceptance)"
+ },
+ "jarquin2014": {
+  "authors": [
+   "Jarquín D",
+   "Crossa J",
+   "Lacaze X",
+   "Du Cheyron P",
+   "Daucourt J",
+   "Lorgeou J",
+   "Piraux F",
+   "Guerreiro L",
+   "Pérez P",
+   "Calus M",
+   "Burgueño J",
+   "de los Campos G"
+  ],
+  "year": 2014,
+  "title": "A reaction norm model for genomic selection using high-dimensional genomic and environmental data",
+  "journal": "Theoretical and Applied Genetics",
+  "volume": "127",
+  "issue": "3",
+  "pages": "595-607",
+  "doi": "10.1007/s00122-013-2243-1",
+  "status": "OK-revision (entered from bibliographic knowledge; Crossref unreachable in the revision environment; verify DOI before acceptance)"
+ },
+ "burgueno2012": {
+  "authors": [
+   "Burgueño J",
+   "de los Campos G",
+   "Weigel K",
+   "Crossa J"
+  ],
+  "year": 2012,
+  "title": "Genomic prediction of breeding values when modeling genotype × environment interaction using pedigree and dense molecular markers",
+  "journal": "Crop Science",
+  "volume": "52",
+  "issue": "2",
+  "pages": "707-719",
+  "doi": "10.2135/cropsci2011.06.0299",
+  "status": "OK-revision (entered from bibliographic knowledge; Crossref unreachable in the revision environment; verify DOI before acceptance)"
+ },
+ "lopezcruz2015": {
+  "authors": [
+   "Lopez-Cruz M",
+   "Crossa J",
+   "Bonnett D",
+   "Dreisigacker S",
+   "Poland J",
+   "Jannink J-L",
+   "Singh RP",
+   "Autrique E",
+   "de los Campos G"
+  ],
+  "year": 2015,
+  "title": "Increased prediction accuracy in wheat breeding trials using a marker × environment interaction genomic model",
+  "journal": "G3: Genes, Genomes, Genetics",
+  "volume": "5",
+  "issue": "4",
+  "pages": "569-582",
+  "doi": "10.1534/g3.114.016097",
+  "status": "OK-revision (entered from bibliographic knowledge; Crossref unreachable in the revision environment; verify DOI before acceptance)"
+ },
+ "rousseeuw1987": {
+  "authors": [
+   "Rousseeuw PJ"
+  ],
+  "year": 1987,
+  "title": "Silhouettes: a graphical aid to the interpretation and validation of cluster analysis",
+  "journal": "Journal of Computational and Applied Mathematics",
+  "volume": "20",
+  "issue": null,
+  "pages": "53-65",
+  "doi": "10.1016/0377-0427(87)90125-7",
+  "status": "OK-revision (entered from bibliographic knowledge; Crossref unreachable in the revision environment; verify DOI before acceptance)"
  }
 }

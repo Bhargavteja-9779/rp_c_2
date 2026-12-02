@@ -14,10 +14,11 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from kincp.statistics.tests import holm, paired_compare  # noqa: E402
-from kincp.utils import RESULTS_DIR, dump_json  # noqa: E402
+from kincp.utils import RESULTS_DIR, dump_json, regime_display  # noqa: E402
 
 JOBS = RESULTS_DIR / "jobs"
-COMPETITORS = ["Gauss-PEV", "Gauss-homosc", "SCP", "NormCP", "CV+", "CalPred-style", "CalPred-style(rand)"]
+COMPETITORS = ["Gauss-PEV", "Bayes-GBLUP", "Gauss-homosc", "SCP", "NormCP", "CV+", "CalPred-style",
+               "CalPred-style(rand)", "KinCP-LCP"]
 ABLATIONS = ["KinCP-A", "KinCP-B", "KinCP-C", "KinCP-AB", "KinCP-AC", "KinCP-BC", "KinCP-ABC"]
 ENDPOINTS = [("cond_err", True), ("cov_dev", True), ("iscore", True)]
 
@@ -32,6 +33,8 @@ def load(mode: str = "full"):
     s = pd.concat([pd.read_csv(JOBS / f"{i}__summary.csv") for i in have], ignore_index=True)
     t = pd.concat([pd.read_csv(JOBS / f"{i}__timing.csv") for i in have], ignore_index=True)
     s["job_id"] = np.repeat(have, [len(pd.read_csv(JOBS / f"{i}__summary.csv")) for i in have])
+    s["regime"] = s["regime"].map(regime_display)
+    t["regime"] = t["regime"].map(regime_display)
     return s, t, missing
 
 
@@ -63,7 +66,7 @@ def main():
     units = ["dataset", "trait"]
     stats_rows = []
     for base in ["GBLUP", "RKHS", "LightGBM"]:
-        for reg in ["R1", "R2", "R3"]:
+        for reg in ["R1", "R2", "R3", "R2k5"]:
             sub = real[(real.base == base) & (real.regime == reg) & (real.alpha == 0.10)]
             if sub.empty:
                 continue
@@ -75,13 +78,14 @@ def main():
     # Holm correction within each (base, endpoint) family, separately for baselines and ablations
     st["family"] = np.where(st["competitor"].isin(ABLATIONS), "ablation", "baseline")
     st["p_holm"] = np.nan
-    for _, g in st.groupby(["base", "endpoint", "family"]):
+    st["regset"] = np.where(st["regime"].isin(["R1", "R2"]), "main", "supp")
+    for _, g in st.groupby(["base", "endpoint", "family", "regset"]):
         ok = g["p_value"].notna()
         st.loc[g.index[ok], "p_holm"] = holm(g.loc[ok, "p_value"].to_numpy())
     st.to_csv(RESULTS_DIR / "statistics_table.csv", index=False)
     # Reviewer 1, M2: species as the unit (traits averaged within species), GBLUP, baseline family
     sp_rows = []
-    for reg in ["R1", "R2", "R3"]:
+    for reg in ["R1", "R2"]:
         sub = real[(real.base == "GBLUP") & (real.regime == reg) & (real.alpha == 0.10)]
         sub = sub.groupby(["dataset", "method"], as_index=False)[["cond_err", "cov_dev", "iscore"]].mean()
         for ep, lib in ENDPOINTS:

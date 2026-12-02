@@ -103,3 +103,13 @@ def dump_json(obj, path: str | Path) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w") as fh:
         json.dump(obj, fh, indent=2, default=float)
+
+
+# Revision: regime ids in job files -> names used in results and text.
+# R2g (dataset-specific groups) is the main cluster-out regime "R2"; the pre-specified k = 5 regime
+# (job id "R2") is reported as the supplementary sensitivity "R2k5".
+REGIME_DISPLAY = {"R2g": "R2", "R2": "R2k5"}
+
+
+def regime_display(reg: str) -> str:
+    return REGIME_DISPLAY.get(reg, reg)

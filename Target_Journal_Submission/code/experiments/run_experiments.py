@@ -44,31 +44,38 @@ def job_specs(mode: str) -> list[dict]:
                 specs.append(dict(kind="real", dataset=ds, trait=t, regime="R1", base="RKHS", repeats=(1,), tag="main"))
         specs.append(dict(kind="sim", dataset="pine", h2=0.5, n_qtl=1000, rep=1, regime="R1", base="GBLUP"))
         return specs
+    # Revised design (GENETICS revision, December 2026). Main analyses: R1 (random CV) and R2g
+    # (leave-one-group-out with dataset-specific groups, kincp.data.groups). Supplementary: R3, the
+    # pre-specified k = 5 cluster-out regime (regime id "R2") and k = 3 / k = 10 variants.
+    # Fully Bayesian GBLUP (BGLR) intervals are computed in the GBLUP R1, R2g and R2 (k = 5) runs.
+    # BGLR is run in every repeat except on the three largest datasets (CPU budget, deviation D8).
+    BR = {"maize": (1,), "barley": (1, 2, 3), "pig": (1, 2, 3)}
     for ds in DATASETS:
         for t in eligible_traits(read_phenotypes(ds)):
-            specs.append(dict(kind="real", dataset=ds, trait=t, regime="R1", base="GBLUP", repeats=(1, 2, 3, 4, 5), tag="main"))
-            specs.append(dict(kind="real", dataset=ds, trait=t, regime="R2", base="GBLUP", repeats=(1, 2, 3, 4, 5), tag="main"))
-            specs.append(dict(kind="real", dataset=ds, trait=t, regime="R3", base="GBLUP", repeats=(1, 2, 3, 4, 5), tag="main"))
-            specs.append(dict(kind="real", dataset=ds, trait=t, regime="R1", base="RKHS", repeats=(1,), tag="main"))
-            specs.append(dict(kind="real", dataset=ds, trait=t, regime="R2", base="RKHS", repeats=(1, 2), tag="main"))
+            R = dict(kind="real", dataset=ds, trait=t)
+            B = dict(bayes=True, bayes_repeats=BR.get(ds, ()))
+            specs.append(dict(R, regime="R1", base="GBLUP", repeats=(1, 2, 3, 4, 5), tag="main", **B))
+            specs.append(dict(R, regime="R2g", base="GBLUP", repeats=(1, 2, 3, 4, 5), tag="main", **B))
+            specs.append(dict(R, regime="R2", base="GBLUP", repeats=(1, 2, 3, 4, 5), tag="main", **B))
+            specs.append(dict(R, regime="R3", base="GBLUP", repeats=(1, 2, 3, 4, 5), tag="main"))
+            specs.append(dict(R, regime="R1", base="RKHS", repeats=(1,), tag="main"))
+            specs.append(dict(R, regime="R2g", base="RKHS", repeats=(1, 2), tag="main"))
+            specs.append(dict(R, regime="R2", base="RKHS", repeats=(1, 2), tag="main"))
             if ds != "maize":   # deviation D5: LightGBM on maize (n = 4,421) exceeds the CPU budget
-                specs.append(dict(kind="real", dataset=ds, trait=t, regime="R1", base="LightGBM", repeats=(1,), tag="main"))
-                specs.append(dict(kind="real", dataset=ds, trait=t, regime="R2", base="LightGBM", repeats=(1,), tag="main"))
-            for reg in ("R2k3", "R2k10"):   # Reviewer 5: deployment-cluster granularity
-                specs.append(dict(kind="real", dataset=ds, trait=t, regime=reg, base="GBLUP", repeats=(1,), tag="granularity"))
-            if ds == "oyster":                # Reviewer 5: real families (four F2 families)
-                specs.append(dict(kind="real", dataset=ds, trait=t, regime="R2fam", base="GBLUP", repeats=(1, 2, 3, 4, 5), tag="families"))
-            for reg in ("R1", "R2"):        # Reviewer 8: group-CV+ competitors
-                specs.append(dict(kind="real", dataset=ds, trait=t, regime=reg, base="GBLUP", repeats=(1,), tag="competitor"))
-            specs.append(dict(kind="real", dataset=ds, trait=t, regime="R1", base="GBLUP", repeats=(1,), tag="explore"))
-            specs.append(dict(kind="real", dataset=ds, trait=t, regime="R2", base="GBLUP", repeats=(1,), tag="explore"))
-            specs.append(dict(kind="real", dataset=ds, trait=t, regime="R1", base="GBLUP", repeats=(1,), tag="dedup"))
-            specs.append(dict(kind="real", dataset=ds, trait=t, regime="R2", base="GBLUP", repeats=(1,), tag="dedup"))
+                specs.append(dict(R, regime="R1", base="LightGBM", repeats=(1,), tag="main"))
+                specs.append(dict(R, regime="R2g", base="LightGBM", repeats=(1,), tag="main"))
+                specs.append(dict(R, regime="R2", base="LightGBM", repeats=(1,), tag="main"))
+            for reg in ("R2k3", "R2k10"):   # granularity of deployment clusters (supplement)
+                specs.append(dict(R, regime=reg, base="GBLUP", repeats=(1,), tag="granularity"))
+            for reg in ("R1", "R2g"):
+                specs.append(dict(R, regime=reg, base="GBLUP", repeats=(1,), tag="competitor"))  # group CV+
+                specs.append(dict(R, regime=reg, base="GBLUP", repeats=(1,), tag="explore"))     # KinCP-G, Mondrian
+                specs.append(dict(R, regime=reg, base="GBLUP", repeats=(1,), tag="dedup"))       # near-duplicates
     for g in SIM_GENOS:
         for h2 in SIM_H2:
             for nq in SIM_NQTL:
                 for r in SIM_REPS:
-                    for reg in ("R1", "R2"):
+                    for reg in ("R1", "R2g"):
                         specs.append(dict(kind="sim", dataset=g, h2=h2, n_qtl=nq, rep=r, regime=reg, base="GBLUP"))
     return specs
 
@@ -123,7 +130,8 @@ def run_spec(s: dict) -> str:
                     y[~_dedup_mask(s["dataset"])] = np.nan
                     y_override = y
                 job = Job(s["dataset"], s["trait"], s["regime"], s["base"], repeats=tuple(s["repeats"]),
-                          y_override=y_override, tag=s["tag"])
+                          y_override=y_override, tag=s["tag"], bayes=bool(s.get("bayes", False)),
+                          bayes_repeats=tuple(s.get("bayes_repeats", ())))
             rec, tim = run_job(job)
         summ = summarize(rec)
         if s["kind"] == "sim":
@@ -161,7 +169,8 @@ def main():
         specs = [s for s in specs if s["dataset"] in dsel]
     # largest jobs first for better load balance
     size = {"maize": 9, "barley": 5, "pig": 4, "pine": 3}
-    specs.sort(key=lambda s: -size.get(s["dataset"], 1) * (3 if s.get("base") == "LightGBM" else 1))
+    specs.sort(key=lambda s: -size.get(s["dataset"], 1) * (3 if s.get("base") == "LightGBM" else 1)
+               * (2 if s.get("bayes") else 1))
     log.info("running %d jobs (%s) with %d workers", len(specs), a.mode, a.n_jobs)
     from joblib import Parallel, delayed
     for msg in Parallel(n_jobs=a.n_jobs, return_as="generator_unordered", verbose=0)(delayed(run_spec)(s) for s in specs):

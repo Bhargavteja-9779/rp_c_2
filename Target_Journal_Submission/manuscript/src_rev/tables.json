@@ -1,0 +1,17 @@
+[
+ {
+  "label": "Table 1",
+  "file": "Table1_datasets_groups.csv",
+  "caption": "Datasets, traits and deployment groups. Near-duplicate pairs are distinct individuals with standardised genomic relationship above 0.95. Groups: number of genomic groups *k* chosen for the dataset (eastern oyster: the four F2 families; other datasets: *k*-means on ten genomic principal components with *k* maximising the mean silhouette width), and in brackets the number of groups large enough to be held out (at least max(20, 0.02*n*) individuals; smaller groups always remain in the training set). G within and G between are the mean genomic relationships of held-out individuals with members of their own group and of the other groups; Max. rel. outside is the mean, over held-out individuals, of the largest standardised relationship to any training individual."
+ },
+ {
+  "label": "Table 2",
+  "file": "Table2_calibration_GBLUP.csv",
+  "caption": "Calibration of 90% prediction intervals with the GBLUP base predictor. Values are mean ± SD over the {{n_units}} dataset × trait units. Cond. error, the primary endpoint, is the mean over quintiles of *d* of the absolute difference between coverage and 0.90. Worst-quintile cov. is the lowest quintile coverage. Width is in phenotypic SD units; lower interval scores are better. R1, random cross-validation; R2, leave-one-group-out validation. Results for further variants and regimes are given in File S2."
+ },
+ {
+  "label": "Table 3",
+  "file": "Table3_paired_tests.csv",
+  "caption": "Paired comparison of the relatedness-conditional coverage error (CE) of KinCP with each alternative (GBLUP base predictor). Median difference is alternative minus KinCP (positive values favour KinCP), with a 95% bootstrap confidence interval. KinCP better gives the number of units in which KinCP had the lower error. *P* values are from two-sided Wilcoxon signed-rank tests, Holm-adjusted within each regime."
+ }
+]

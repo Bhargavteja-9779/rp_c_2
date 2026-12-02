@@ -41,6 +41,8 @@ class Job:
     y_override: np.ndarray | None = None   # simulation study: phenotypes supplied directly
     g_true: np.ndarray | None = None       # simulation study: true genetic values
     tag: str = ""
+    bayes: bool = False                    # revision: fully Bayesian GBLUP (BGLR) intervals
+    bayes_repeats: tuple = ()              # repeats with BGLR fits (empty = all repeats)
 
 
 def _make_base(base, geno, seed):
@@ -79,6 +81,14 @@ def _outer_folds(job: Job, geno, has_y: np.ndarray, rep: int):
         k = int(job.regime[3:])
         lab = KMeans(n_clusters=k, n_init=10, random_state=2026).fit_predict(geno["pcs"]).astype(int)
         lab[~has_y] = -1
+        return lab, SEEDS[rep - 1]
+    if job.regime == "R2g":               # revision: dataset-specific deployment groups (kincp.data.groups)
+        from ..data.groups import choose_groups
+        gr = choose_groups(job.dataset)
+        lab = gr["labels"].astype(int).copy()
+        lab[~has_y] = -1
+        small = ~np.isin(lab, gr["held_out_groups"]) & (lab >= 0)
+        lab[small] = 10_000          # always in training, never a test fold (see _run loop)
         return lab, SEEDS[rep - 1]
     if job.regime == "R2fam":             # Reviewer 5: leave-one-family-out with real families (oyster IDs)
         fam = np.array([str(i).split("_")[0] for i in geno["ids"]])
@@ -125,11 +135,13 @@ def run_job(job: Job, h_mults=(0.25, 1.0, 2.0)) -> tuple[pd.DataFrame, pd.DataFr
     has_y = np.isfinite(y_all)
     pcs = geno["pcs"]
     Gstd = G / np.sqrt(np.outer(np.diag(G), np.diag(G)))
+    from ..data.groups import choose_groups
+    grp_all = choose_groups(job.dataset)["labels"]
     rec_frames, timing_rows = [], []
     for rep in job.repeats:
         lab, seed = _outer_folds(job, geno, has_y, rep)
         rng = np.random.default_rng(seed)
-        for f in sorted(set(lab[lab >= 0].tolist())):
+        for f in sorted(set(lab[(lab >= 0) & (lab < 10_000)].tolist())):
             U = np.flatnonzero(lab == f)
             T = np.flatnonzero((lab >= 0) & (lab != f))
             if job.regime == "R3":
@@ -141,6 +153,7 @@ def run_job(job: Job, h_mults=(0.25, 1.0, 2.0)) -> tuple[pd.DataFrame, pd.DataFr
             yU = (y_all[U] - mu) / sd
             t0 = time.perf_counter()
             vc = reml(G[np.ix_(T, T)], yT)                      # GBLUP variance components (outer)
+            bayes_draws, t_bayes = None, np.nan
             gm = KernelBLUP(G, vc.delta).fit(T, yT)
             yhat_g, dU = gm.predict(U, return_d=True)
             base_obj = _make_base(job.base, geno, seed)
@@ -190,13 +203,28 @@ def run_job(job: Job, h_mults=(0.25, 1.0, 2.0)) -> tuple[pd.DataFrame, pd.DataFr
                           pools=pools, cvplus_pred=P, scp=scp)
             if job.tag == "competitor":     # Reviewer 8: group (cluster-fold) CV+ competitors
                 fd.extra["cvplus_clus"] = Pc
+            fd.extra["seed"] = seed * 1000 + int(f)
+            if job.bayes and job.base == "GBLUP" and (not job.bayes_repeats or rep in job.bayes_repeats):
+                from ..models.bayes import cached_draws, predictive_components
+                from scipy import linalg as _la
+                t0 = time.perf_counter()
+                lam, Qv = _la.eigh(G[np.ix_(T, T)], check_finite=False)
+                keep_ev = lam > 1e-8 * lam.max()
+                dr = cached_draws([np.frombuffer(job.dataset.encode(), np.uint8), T], Qv[:, keep_ev], lam[keep_ev],
+                                  yT, seed=int(f) + 1)
+                fd.extra["bayes"] = predictive_components(G, T, U, yT, dr["s2g"], dr["s2e"], eig=(lam, Qv))
+                t_bayes = time.perf_counter() - t0
+                bayes_draws = dict(s2g_mean=float(dr["s2g"].mean()), s2e_mean=float(dr["s2e"].mean()),
+                                   h2_bayes=float(np.mean(dr["s2g"] / (dr["s2g"] + dr["s2e"]))),
+                                   n_draws=int(len(dr["s2g"])))
             maxkin = Gstd[np.ix_(U, T)].max(axis=1)
             for a in job.alphas:
                 t0 = time.perf_counter()
                 ints = all_intervals(fd, a, job.base, h_mults=h_mults if a == 0.10 else ())
                 t_int = time.perf_counter() - t0
                 for meth, (lo, hi) in ints.items():
-                    fr = pd.DataFrame(dict(idx=U, y=yU, yhat=yhat, lo=lo, hi=hi, d=dU, maxkin=maxkin))
+                    fr = pd.DataFrame(dict(idx=U, y=yU, yhat=yhat, lo=lo, hi=hi, d=dU, maxkin=maxkin,
+                                           grp=grp_all[U]))
                     fr["method"] = meth
                     fr["alpha"] = a
                     fr["rep"] = rep
@@ -205,11 +233,14 @@ def run_job(job: Job, h_mults=(0.25, 1.0, 2.0)) -> tuple[pd.DataFrame, pd.DataFr
                         fr["g_true"] = (job.g_true[U] - mu) / sd
                         fr["ghat"] = yhat
                     rec_frames.append(fr)
-                timing_rows.append(dict(rep=rep, fold=f, alpha=a, t_interval_all_methods=t_int))
+                taus = fd.extra.pop("lcp_tau", [np.nan, np.nan])
+                timing_rows.append(dict(rep=rep, fold=f, alpha=a, t_interval_all_methods=t_int,
+                                        lcp_tau=taus[0], lcp_tau_fixed=taus[-1]))
             timing_rows.append(dict(rep=rep, fold=f, alpha=np.nan, n_train=len(T), n_test=len(U),
                                     t_outer_fit=t_outer, t_pool_rand=t_rand, t_pool_clus=t_clus, t_scp=t_scp,
                                     delta=vc.delta, s2g=vc.s2g, s2e=vc.s2e, h2_reml=vc.s2g / (vc.s2g + vc.s2e),
-                                    r_pred=float(np.corrcoef(yU, yhat)[0, 1])))
+                                    r_pred=float(np.corrcoef(yU, yhat)[0, 1]), t_bayes=t_bayes,
+                                    **(bayes_draws or {})))
     rec = pd.concat(rec_frames, ignore_index=True) if rec_frames else pd.DataFrame()
     tim = pd.DataFrame(timing_rows)
     for df in (rec, tim):
