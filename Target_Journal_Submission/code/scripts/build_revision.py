@@ -129,10 +129,31 @@ def tables_section() -> str:
     return "\n\n".join(out)
 
 
+def embed_copy(name: str) -> Path:
+    """200-dpi copy of a figure for embedding in the review manuscript (full-resolution files are uploaded separately)."""
+    from PIL import Image
+    src = PKG_ROOT / "figures" / f"{name}.png"
+    dst_dir = MS / "revision_figures" / "embedded_200dpi"
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    dst = dst_dir / f"{name}.png"
+    im = Image.open(src).convert("RGB")
+    scale = 200 / 600
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    im.save(dst, dpi=(200, 200), optimize=True)
+    return dst
+
+
+PAGE_BREAK = "```{=openxml}\n<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>\n```"
+
+
 def figures_section() -> str:
+    """Figures with their legends, one per page, after the tables (as in the original submission)."""
     spec = json.load(open(SRC / "figures.json"))
-    out = ["# Figure legends"]
-    for f in spec:
+    out = ["# Figures and legends"]
+    for i, f in enumerate(spec):
+        if i:
+            out.append(PAGE_BREAK)
+        out.append(f"![]({embed_copy(f['file'])}){{width=6.5in}}")
         out.append(f"**{f['label']}** {f['legend']}")
         out.append(f"*Alt text:* {f['alt']}")
     return "\n\n".join(out)

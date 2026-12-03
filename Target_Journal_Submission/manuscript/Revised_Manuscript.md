@@ -467,35 +467,79 @@ Zhao K, Tung CW, Eizenga GC, Wright MH, Ali ML, Price AH, Norton GJ, Islam MR, R
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
 ```
 
-# Figure legends
+# Figures and legends
+
+![](/home/user/rp_c_2/Target_Journal_Submission/manuscript/revision_figures/embedded_200dpi/Fig1_KinCP_schematic.png){width=6.5in}
 
 **Figure 1** Kinship-aware conformal prediction (KinCP). (A) Random and genomic-cluster cross-fitting inside the training set produce a pool of out-of-fold residuals, each with its relatedness covariate *d* (the GBLUP prediction error variance in units of the genetic variance, Equation 2), computed relative to the inner training subset. (B) Residuals are divided by the predictive standard deviation implied by *d* (Equation 3). (C) For each candidate, the conformal quantile is computed with Gaussian kernel weights in log *d* (Equations 6 and 7); the candidate's own unit weight is placed at +∞.
 
 *Alt text:* Flow diagram. Genotypes and training phenotypes feed an outer model fit. Two cross-fitting schemes, random and genomic-cluster folds, produce residuals and relatedness values, which are normalised and kernel-weighted to give an interval for each candidate.
 
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+![](/home/user/rp_c_2/Target_Journal_Submission/manuscript/revision_figures/embedded_200dpi/Fig2_validation_workflow.png){width=6.5in}
+
 **Figure 2** Validation workflow. Each dataset × trait unit is analysed under random fivefold cross-validation (R1, five repeats) and under leave-one-group-out validation (R2), in which each genomic group, defined for the dataset by the rule in the Methods, is predicted in turn from the remaining groups. Within each outer training set, the base predictor and the GBLUP model that supplies *d* and the variance components are fitted once; the calibration pools of KinCP and of the comparison methods are built by cross-fitting inside the outer training set only; intervals are then computed for the held-out candidates and scored on their observed phenotypes.
 
 *Alt text:* Flow chart from the genotype and phenotype data through the two outer validation regimes, the fits inside each outer training set, the interval methods and the evaluation metrics.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+![](/home/user/rp_c_2/Target_Journal_Submission/manuscript/revision_figures/embedded_200dpi/Fig3_data_relatedness.png){width=6.5in}
 
 **Figure 3** Datasets and relatedness of test candidates. (A) Number of genotyped individuals and polymorphic markers in each dataset. (B) Distribution of the relatedness covariate *d* (log10 scale) for test candidates under random cross-validation (R1) and leave-one-group-out validation (R2), for the first selected trait of each dataset. Boxes show the interquartile range and whiskers 1.5 times the interquartile range. Larger *d* means weaker relatedness to the training set.
 
 *Alt text:* Left: horizontal bars of sample sizes for ten species, from about 320 to 4,400 individuals. Right: paired box plots per species; candidates in held-out groups have systematically larger d than candidates in random cross-validation.
 
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+![](/home/user/rp_c_2/Target_Journal_Submission/manuscript/revision_figures/embedded_200dpi/Fig4_conditional_coverage.png){width=6.5in}
+
 **Figure 4** Coverage of 90% prediction intervals by quintile of relatedness to the training set (GBLUP base predictor). Points are means over 24 dataset × trait units with 95% bootstrap confidence intervals. Q1 contains the candidates most closely related to the training set and Q5 the least related. The dashed line marks the nominal 0.90.
 
 *Alt text:* Two panels of line plots, one for random cross-validation and one for leave-one-group-out validation, showing coverage across five relatedness quintiles for six interval methods. Relatedness-blind conformal intervals decline from the closest to the most distant quintile; the PEV-based, Bayesian and kinship-aware intervals stay closer to 0.90.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+![](/home/user/rp_c_2/Target_Journal_Submission/manuscript/revision_figures/embedded_200dpi/Fig5_unit_coverage.png){width=6.5in}
 
 **Figure 5** Marginal coverage of 90% intervals for every dataset × trait unit under random cross-validation (R1) and leave-one-group-out validation (R2), GBLUP base predictor.
 
 *Alt text:* Dot plot with one row per species and trait and one column per regime, showing the coverage of each interval method around the nominal 0.90.
 
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+![](/home/user/rp_c_2/Target_Journal_Submission/manuscript/revision_figures/embedded_200dpi/Fig6_ablation.png){width=6.5in}
+
 **Figure 6** Ablation of KinCP (GBLUP base predictor). A, relatedness-diverse calibration pool; B, PEV-normalised scores; C, localisation in log *d*. Bars show the mean relatedness-conditional coverage error over units with 95% bootstrap confidence intervals; each row keeps the components listed.
 
 *Alt text:* Horizontal bar charts for the two validation regimes comparing the full method with every subset of its three components.
 
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+![](/home/user/rp_c_2/Target_Journal_Submission/manuscript/revision_figures/embedded_200dpi/Fig7_base_predictors.png){width=6.5in}
+
 **Figure 7** Calibration with three base predictors: GBLUP, reproducing kernel Hilbert space regression (RKHS) and gradient-boosted trees (LightGBM). (A) Marginal coverage and (B) relatedness-conditional coverage error under R1 and R2. Means over units with 95% bootstrap confidence intervals. For RKHS and LightGBM, *d* and the variance components come from a separate GBLUP fit to the same training set.
 
 *Alt text:* Two panels of grouped point estimates by base predictor and regime, comparing split conformal, CV+, CalPred-style and KinCP intervals.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+![](/home/user/rp_c_2/Target_Journal_Submission/manuscript/revision_figures/embedded_200dpi/Fig8_simulation.png){width=6.5in}
 
 **Figure 8** Simulation with known genetic values on real loblolly pine, pig and maize genotypes (additive traits with 10 or 1,000 QTL and heritability 0.2, 0.5 or 0.8; five replicates). (A) Worst-quintile coverage and (B) relatedness-conditional coverage error by regime and heritability. Means with 95% bootstrap confidence intervals.
 
