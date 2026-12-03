@@ -1958,3 +1958,34 @@
 2026-12-02 23:44:11,818 INFO kincp.run: skip LightGBM__pine__rootnumbin__R1__main__1
 2026-12-02 23:44:11,828 INFO kincp.run: skip LightGBM__pine__c5c6__R2__main__1
 2026-12-02 23:44:11,828 INFO kincp.run: skip GBLUP__maize__Yield_Mg_ha__R3__main__12345
+2026-12-02 23:53:22,511 INFO kincp.run: skip LightGBM__pine__c5c6__R1__main__1
+2026-12-02 23:53:22,511 INFO kincp.run: done LightGBM__pine__c5c6__R2g__main__1 550.7s
+2026-12-02 23:53:33,509 INFO kincp.run: done LightGBM__pine__rootnumbin__R2g__main__1 561.7s
+2026-12-02 23:53:33,509 INFO kincp.run: skip LightGBM__pine__rootnumbin__R2__main__1
+2026-12-02 23:53:34,623 INFO kincp.run: done LightGBM__pine__rootnum__R2g__main__1 562.8s
+2026-12-02 23:54:14,831 INFO kincp.run: skip RKHS__maize__Yield_Mg_ha__R2__main__12
+2026-12-02 23:54:14,831 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R2k3__granularity__1 52.2s
+2026-12-02 23:57:32,172 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R1__explore__1 128.8s
+2026-12-02 23:57:32,172 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R1__dedup__1 108.7s
+2026-12-02 23:59:45,081 INFO kincp.run: done RKHS__maize__Yield_Mg_ha__R1__main__1 164.0s
+2026-12-02 23:59:45,081 INFO kincp.run: done RKHS__maize__Yield_Mg_ha__R2g__main__12 769.3s
+2026-12-02 23:59:55,078 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R2k10__granularity__1 268.5s
+2026-12-02 23:59:55,078 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R1__competitor__1 113.1s
+2026-12-03 00:03:35,933 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R2g__competitor__1 260.3s
+2026-12-03 00:03:35,933 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R2g__explore__1 300.7s
+2026-12-03 00:06:52,578 INFO kincp.run: skip RKHS__maize__Grain_Moisture__R2__main__12
+2026-12-03 00:06:52,578 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R2k3__granularity__1 54.5s
+2026-12-03 00:06:52,578 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R2k10__granularity__1 265.7s
+2026-12-03 00:06:52,578 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R1__competitor__1 107.2s
+2026-12-03 00:12:28,543 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R1__explore__1 130.1s
+2026-12-03 00:12:28,543 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R1__dedup__1 106.5s
+2026-12-03 00:12:28,543 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R2g__competitor__1 251.3s
+2026-12-03 00:12:28,543 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R2g__explore__1 265.4s
+2026-12-03 00:13:14,571 INFO kincp.run: skip RKHS__maize__Plant_Height_cm__R2__main__12
+2026-12-03 00:13:14,572 INFO kincp.run: done GBLUP__maize__Plant_Height_cm__R2k3__granularity__1 47.5s
+2026-12-03 00:13:14,572 INFO kincp.run: done GBLUP__maize__Plant_Height_cm__R2k10__granularity__1 235.9s
+2026-12-03 00:13:14,572 INFO kincp.run: done GBLUP__maize__Plant_Height_cm__R1__competitor__1 98.6s
+2026-12-03 00:18:35,762 INFO kincp.run: done GBLUP__maize__Yield_Mg_ha__R2g__dedup__1 268.0s
+2026-12-03 00:18:35,762 INFO kincp.run: done GBLUP__maize__Grain_Moisture__R3__main__12345 130.5s
+2026-12-03 00:18:35,762 INFO kincp.run: done RKHS__maize__Grain_Moisture__R1__main__1 151.9s
+2026-12-03 00:18:35,762 INFO kincp.run: done RKHS__maize__Grain_Moisture__R2g__main__12 713.1s
