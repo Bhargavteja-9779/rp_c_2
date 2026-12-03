@@ -380,3 +380,4 @@
 2026-12-03 01:46:34,388 INFO kincp.run: done sim__pig__h0.2__q10__r5__R2g 12.4s
 2026-12-03 01:46:36,262 INFO kincp.run: done sim__pig__h0.2__q10__r5__R1 17.6s
 2026-12-03 01:46:45,366 INFO kincp.run: done sim__pig__h0.2__q1000__r1__R1 16.3s
+2026-12-03 01:46:46,099 INFO kincp.run: done sim__pig__h0.2__q1000__r1__R2g 11.6s
