@@ -2050,3 +2050,120 @@
 2026-12-03 00:22:29,008 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R2k3__granularity__1
 2026-12-03 00:22:29,008 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R2k10__granularity__1
 2026-12-03 00:22:29,008 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R1__competitor__1
+2026-12-03 00:29:40,433 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R1__explore__1
+2026-12-03 00:29:40,433 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R1__dedup__1
+2026-12-03 00:29:40,433 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R2g__competitor__1
+2026-12-03 00:29:40,433 INFO kincp.run: done GBLUP__maize__Plant_Height_cm__R2g__explore__1 431.4s
+2026-12-03 00:31:33,276 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R2g__dedup__1
+2026-12-03 00:31:33,276 INFO kincp.run: skip sim__maize__h0.2__q10__r1__R1
+2026-12-03 00:31:33,276 INFO kincp.run: done sim__maize__h0.2__q10__r1__R2g 382.2s
+2026-12-03 00:31:33,276 INFO kincp.run: done sim__maize__h0.2__q10__r2__R1 162.1s
+2026-12-03 00:40:31,218 INFO kincp.run: done sim__maize__h0.2__q10__r2__R2g 383.1s
+2026-12-03 00:40:31,218 INFO kincp.run: done sim__maize__h0.2__q10__r3__R1 163.4s
+2026-12-03 00:40:31,218 INFO kincp.run: done sim__maize__h0.2__q10__r3__R2g 381.4s
+2026-12-03 00:40:31,218 INFO kincp.run: done sim__maize__h0.2__q10__r4__R1 154.3s
+2026-12-03 00:41:24,749 INFO kincp.run: skip GBLUP__maize__Grain_Moisture__R2g__dedup__1
+2026-12-03 00:41:24,749 INFO kincp.run: skip GBLUP__maize__Plant_Height_cm__R3__main__12345
+2026-12-03 00:41:24,750 INFO kincp.run: skip RKHS__maize__Plant_Height_cm__R1__main__1
+2026-12-03 00:41:24,750 INFO kincp.run: done RKHS__maize__Plant_Height_cm__R2g__main__12 1135.7s
+2026-12-03 01:05:18,486 INFO kincp.run: done sim__maize__h0.2__q10__r4__R2g 393.5s
+2026-12-03 01:05:18,487 INFO kincp.run: done sim__maize__h0.2__q10__r5__R1 155.5s
+2026-12-03 01:05:18,487 INFO kincp.run: done sim__maize__h0.2__q10__r5__R2g 365.9s
+2026-12-03 01:05:18,487 INFO kincp.run: done sim__maize__h0.2__q1000__r1__R1 156.5s
+2026-12-03 01:05:18,487 INFO kincp.run: done sim__maize__h0.2__q1000__r1__R2g 363.8s
+2026-12-03 01:05:18,488 INFO kincp.run: done sim__maize__h0.2__q1000__r2__R1 156.2s
+2026-12-03 01:05:18,488 INFO kincp.run: done sim__maize__h0.2__q1000__r2__R2g 385.9s
+2026-12-03 01:05:18,488 INFO kincp.run: done sim__maize__h0.2__q1000__r3__R1 160.4s
+2026-12-03 01:07:25,351 INFO kincp.run: done sim__maize__h0.2__q1000__r3__R2g 377.7s
+2026-12-03 01:07:25,351 INFO kincp.run: done sim__maize__h0.2__q1000__r4__R1 155.3s
+2026-12-03 01:07:25,351 INFO kincp.run: done sim__maize__h0.2__q1000__r4__R2g 372.8s
+2026-12-03 01:07:25,351 INFO kincp.run: done sim__maize__h0.2__q1000__r5__R1 155.1s
+2026-12-03 01:07:25,351 INFO kincp.run: done sim__maize__h0.2__q1000__r5__R2g 376.9s
+2026-12-03 01:07:25,351 INFO kincp.run: done sim__maize__h0.5__q10__r1__R1 157.0s
+2026-12-03 01:07:25,351 INFO kincp.run: done sim__maize__h0.5__q10__r1__R2g 389.9s
+2026-12-03 01:07:25,351 INFO kincp.run: done sim__maize__h0.5__q10__r2__R1 167.2s
+2026-12-03 01:16:52,705 INFO kincp.run: done sim__maize__h0.5__q10__r2__R2g 381.1s
+2026-12-03 01:16:52,707 INFO kincp.run: done sim__maize__h0.5__q10__r3__R1 158.1s
+2026-12-03 01:16:52,707 INFO kincp.run: done sim__maize__h0.5__q10__r3__R2g 373.3s
+2026-12-03 01:16:52,707 INFO kincp.run: done sim__maize__h0.5__q10__r4__R1 161.6s
+2026-12-03 01:16:52,708 INFO kincp.run: done sim__maize__h0.5__q10__r4__R2g 399.0s
+2026-12-03 01:16:52,708 INFO kincp.run: done sim__maize__h0.5__q10__r5__R1 166.9s
+2026-12-03 01:16:52,708 INFO kincp.run: done sim__maize__h0.5__q10__r5__R2g 384.5s
+2026-12-03 01:16:52,708 INFO kincp.run: done sim__maize__h0.5__q1000__r1__R1 156.8s
+2026-12-03 01:17:39,770 INFO kincp.run: done sim__maize__h0.5__q1000__r1__R2g 383.6s
+2026-12-03 01:17:39,770 INFO kincp.run: done sim__maize__h0.5__q1000__r2__R1 155.4s
+2026-12-03 01:17:39,770 INFO kincp.run: done sim__maize__h0.5__q1000__r2__R2g 377.5s
+2026-12-03 01:17:39,770 INFO kincp.run: done sim__maize__h0.5__q1000__r3__R1 157.1s
+2026-12-03 01:17:39,770 INFO kincp.run: done sim__maize__h0.5__q1000__r3__R2g 398.8s
+2026-12-03 01:17:39,770 INFO kincp.run: done sim__maize__h0.5__q1000__r4__R1 163.5s
+2026-12-03 01:17:39,770 INFO kincp.run: done sim__maize__h0.5__q1000__r4__R2g 377.1s
+2026-12-03 01:17:39,770 INFO kincp.run: done sim__maize__h0.5__q1000__r5__R1 161.8s
+2026-12-03 01:41:39,430 INFO kincp.run: done sim__maize__h0.5__q1000__r5__R2g 395.6s
+2026-12-03 01:41:39,430 INFO kincp.run: done sim__maize__h0.8__q10__r1__R1 151.2s
+2026-12-03 01:41:39,430 INFO kincp.run: done sim__maize__h0.8__q10__r1__R2g 392.9s
+2026-12-03 01:41:39,430 INFO kincp.run: done sim__maize__h0.8__q10__r2__R1 160.7s
+2026-12-03 01:41:39,430 INFO kincp.run: done sim__maize__h0.8__q10__r2__R2g 379.7s
+2026-12-03 01:41:39,430 INFO kincp.run: done sim__maize__h0.8__q10__r3__R1 157.4s
+2026-12-03 01:41:39,430 INFO kincp.run: done sim__maize__h0.8__q10__r3__R2g 387.9s
+2026-12-03 01:41:39,430 INFO kincp.run: done sim__maize__h0.8__q10__r4__R1 155.4s
+2026-12-03 01:42:30,238 INFO kincp.run: done sim__maize__h0.8__q10__r4__R2g 355.0s
+2026-12-03 01:42:30,238 INFO kincp.run: done sim__maize__h0.8__q10__r5__R1 149.0s
+2026-12-03 01:42:30,238 INFO kincp.run: done sim__maize__h0.8__q10__r5__R2g 376.2s
+2026-12-03 01:42:30,238 INFO kincp.run: done sim__maize__h0.8__q1000__r1__R1 171.0s
+2026-12-03 01:42:30,238 INFO kincp.run: done sim__maize__h0.8__q1000__r1__R2g 373.8s
+2026-12-03 01:42:30,238 INFO kincp.run: done sim__maize__h0.8__q1000__r2__R1 154.0s
+2026-12-03 01:42:30,238 INFO kincp.run: done sim__maize__h0.8__q1000__r2__R2g 368.2s
+2026-12-03 01:42:30,238 INFO kincp.run: done sim__maize__h0.8__q1000__r3__R1 157.6s
+2026-12-03 01:42:32,691 INFO kincp.run: done GBLUP__pine__rootnum__R1__main__12345 281.2s
+2026-12-03 01:42:32,692 INFO kincp.run: done GBLUP__pine__rootnum__R2g__main__12345 161.0s
+2026-12-03 01:42:32,692 INFO kincp.run: done GBLUP__pine__rootnum__R2__main__12345 103.7s
+2026-12-03 01:42:32,692 INFO kincp.run: done GBLUP__pine__rootnumbin__R1__main__12345 270.0s
+2026-12-03 01:42:32,692 INFO kincp.run: done GBLUP__pine__rootnumbin__R2g__main__12345 153.0s
+2026-12-03 01:42:32,692 INFO kincp.run: done GBLUP__pine__rootnumbin__R2__main__12345 106.0s
+2026-12-03 01:42:32,692 INFO kincp.run: done GBLUP__pine__c5c6__R1__main__12345 266.7s
+2026-12-03 01:42:32,692 INFO kincp.run: done GBLUP__pine__c5c6__R2g__main__12345 151.2s
+2026-12-03 01:42:44,345 INFO kincp.run: done RKHS__barley__BaMMV__R1__main__1 11.5s
+2026-12-03 01:42:47,386 INFO kincp.run: done GBLUP__barley__BaMMV__R3__main__12345 17.0s
+2026-12-03 01:42:47,457 INFO kincp.run: skip RKHS__barley__BaMMV__R2__main__12
+2026-12-03 01:42:52,262 INFO kincp.run: done GBLUP__barley__BaMMV__R2k3__granularity__1 4.8s
+2026-12-03 01:43:11,597 INFO kincp.run: done GBLUP__barley__BaMMV__R2k10__granularity__1 19.3s
+2026-12-03 01:43:16,165 INFO kincp.run: done GBLUP__pine__c5c6__R2__main__12345 96.7s
+2026-12-03 01:43:21,277 INFO kincp.run: done GBLUP__barley__BaMMV__R1__competitor__1 9.6s
+2026-12-03 01:43:26,530 INFO kincp.run: done GBLUP__barley__BaMMV__R1__explore__1 10.3s
+2026-12-03 01:43:26,605 INFO kincp.run: done GBLUP__barley__BaMMV__R1__dedup__1 5.3s
+2026-12-03 01:43:34,138 INFO kincp.run: done RKHS__barley__BaMMV__R2g__main__12 49.7s
+2026-12-03 01:43:44,284 INFO kincp.run: done GBLUP__barley__BaMMV__R2g__competitor__1 17.7s
+2026-12-03 01:43:45,037 INFO kincp.run: done GBLUP__barley__BaMMV__R2g__dedup__1 10.7s
+2026-12-03 01:43:45,955 INFO kincp.run: done GBLUP__barley__BaMMV__R2g__explore__1 19.3s
+2026-12-03 01:43:56,933 INFO kincp.run: done RKHS__barley__BaYMV__R1__main__1 11.8s
+2026-12-03 01:43:57,004 INFO kincp.run: skip RKHS__barley__BaYMV__R2__main__12
+2026-12-03 01:43:59,622 INFO kincp.run: done GBLUP__barley__BaYMV__R3__main__12345 15.3s
+2026-12-03 01:44:01,579 INFO kincp.run: done GBLUP__barley__BaYMV__R2k3__granularity__1 4.6s
+2026-12-03 01:44:10,638 INFO kincp.run: done GBLUP__barley__BaYMV__R1__competitor__1 9.0s
+2026-12-03 01:44:19,360 INFO kincp.run: done GBLUP__barley__BaYMV__R2k10__granularity__1 19.7s
+2026-12-03 01:44:20,746 INFO kincp.run: done GBLUP__barley__BaYMV__R1__explore__1 10.0s
+2026-12-03 01:44:24,880 INFO kincp.run: done GBLUP__barley__BaYMV__R1__dedup__1 5.4s
+2026-12-03 01:44:31,261 INFO kincp.run: done RKHS__barley__BaYMV__R2g__main__12 45.2s
+2026-12-03 01:44:39,291 INFO kincp.run: done GBLUP__barley__BaYMV__R2g__competitor__1 18.5s
+2026-12-03 01:44:41,804 INFO kincp.run: done GBLUP__barley__BaYMV__R2g__dedup__1 10.5s
+2026-12-03 01:44:44,600 INFO kincp.run: done GBLUP__barley__BaYMV__R2g__explore__1 19.6s
+2026-12-03 01:45:00,895 INFO kincp.run: done GBLUP__pig__PFAI__R3__main__12345 21.5s
+2026-12-03 01:45:00,960 INFO kincp.run: skip RKHS__pig__PFAI__R2__main__12
+2026-12-03 01:45:01,724 INFO kincp.run: done RKHS__pig__PFAI__R1__main__1 19.8s
+2026-12-03 01:45:08,371 INFO kincp.run: done GBLUP__pig__PFAI__R2k3__granularity__1 7.4s
+2026-12-03 01:45:14,371 INFO kincp.run: done RKHS__pig__PFAI__R2g__main__12 29.7s
+2026-12-03 01:45:24,405 INFO kincp.run: done GBLUP__pig__PFAI__R1__competitor__1 16.0s
+2026-12-03 01:45:32,506 INFO kincp.run: done GBLUP__pig__PFAI__R1__explore__1 18.1s
+2026-12-03 01:45:36,525 INFO kincp.run: done GBLUP__pig__PFAI__R2k10__granularity__1 34.7s
+2026-12-03 01:45:39,968 INFO kincp.run: done GBLUP__pig__PFAI__R1__dedup__1 15.5s
+2026-12-03 01:45:44,272 INFO kincp.run: done GBLUP__pig__PFAI__R2g__competitor__1 11.7s
+2026-12-03 01:45:48,774 INFO kincp.run: done GBLUP__pig__PFAI__R2g__explore__1 12.2s
+2026-12-03 01:45:49,395 INFO kincp.run: ERROR sim__pig__h0.2__q10__r1__R2g
+2026-12-03 01:45:50,576 INFO kincp.run: done GBLUP__pig__PFAI__R2g__dedup__1 10.5s
+2026-12-03 01:46:01,800 INFO kincp.run: done sim__pig__h0.2__q10__r2__R2g 11.2s
+2026-12-03 01:46:03,890 INFO kincp.run: done sim__pig__h0.2__q10__r1__R1 19.5s
+2026-12-03 01:46:04,569 INFO kincp.run: done sim__pig__h0.2__q10__r2__R1 15.2s
+2026-12-03 01:46:16,361 INFO kincp.run: done sim__pig__h0.2__q10__r3__R2g 12.4s
+2026-12-03 01:46:18,568 INFO kincp.run: done sim__pig__h0.2__q10__r3__R1 16.7s
+2026-12-03 01:46:21,919 INFO kincp.run: done sim__pig__h0.2__q10__r4__R1 17.3s
+2026-12-03 01:46:28,981 INFO kincp.run: done sim__pig__h0.2__q10__r4__R2g 12.5s

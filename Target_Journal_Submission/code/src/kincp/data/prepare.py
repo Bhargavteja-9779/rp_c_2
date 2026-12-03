@@ -1,6 +1,8 @@
 """Build and cache genotype-derived objects for one dataset (genotypes only; no phenotypes used)."""
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 from ..preprocessing.genomic import (gaussian_kernel_from_grm, grm_vanraden, kmeans_clusters,
@@ -56,5 +58,7 @@ def load_X(name: str) -> np.ndarray:
     if cp.exists():
         return np.load(cp, mmap_mode="r")
     _, X = read_genotypes(name)
-    np.save(cp, X)
+    tmp = cp.with_name(f"X.{os.getpid()}.tmp.npy")   # atomic: parallel workers never see a partial file
+    np.save(tmp, X)
+    os.replace(tmp, cp)
     return X
