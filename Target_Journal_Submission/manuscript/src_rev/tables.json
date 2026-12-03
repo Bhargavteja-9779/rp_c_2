@@ -12,6 +12,6 @@
  {
   "label": "Table 3",
   "file": "Table3_paired_tests.csv",
-  "caption": "Paired comparison of the relatedness-conditional coverage error (CE) of KinCP with each alternative (GBLUP base predictor). Median difference is alternative minus KinCP (positive values favour KinCP), with a 95% bootstrap confidence interval. KinCP better gives the number of units in which KinCP had the lower error. *P* values are from two-sided Wilcoxon signed-rank tests, Holm-adjusted within each regime."
+  "caption": "Paired comparison of the relatedness-conditional coverage error (CE) of KinCP with each alternative (GBLUP base predictor). Median difference is alternative minus KinCP (positive values favour KinCP), with a 95% bootstrap confidence interval. KinCP better gives the number of units in which KinCP had the lower error. *P* values are from two-sided Wilcoxon signed-rank tests, Holm-adjusted over the nine alternatives in both regimes (18 tests)."
  }
 ]

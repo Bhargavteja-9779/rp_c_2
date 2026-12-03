@@ -1,0 +1,71 @@
+{
+  "Bayes-GBLUP": {
+    "mean_sd_across_groups": 0.07953778508490812,
+    "mean_min_group_coverage": 0.7503670773897081,
+    "share_groups_below_085": 0.2670807453416149,
+    "n_groups": 161,
+    "spearman_absbias_coverage": -0.3261536979354344,
+    "p_absbias_coverage": 2.4190296858557217e-05,
+    "mean_sd_across_groups_within_tertile": 0.09977344661347749
+  },
+  "CV+": {
+    "mean_sd_across_groups": 0.09456355340898866,
+    "mean_min_group_coverage": 0.6927706421808218,
+    "share_groups_below_085": 0.43478260869565216,
+    "n_groups": 161,
+    "spearman_absbias_coverage": -0.34488053692985304,
+    "p_absbias_coverage": 7.4579965762799426e-06,
+    "mean_sd_across_groups_within_tertile": 0.11572010298419456
+  },
+  "CalPred-style": {
+    "mean_sd_across_groups": 0.07565962410341381,
+    "mean_min_group_coverage": 0.7623671265530519,
+    "share_groups_below_085": 0.2422360248447205,
+    "n_groups": 161,
+    "spearman_absbias_coverage": -0.2605055372992146,
+    "p_absbias_coverage": 0.0008453383681439104,
+    "mean_sd_across_groups_within_tertile": 0.09837421317614928
+  },
+  "Gauss-PEV": {
+    "mean_sd_across_groups": 0.08043355340505692,
+    "mean_min_group_coverage": 0.7442658451576935,
+    "share_groups_below_085": 0.2795031055900621,
+    "n_groups": 161,
+    "spearman_absbias_coverage": -0.32903636928769653,
+    "p_absbias_coverage": 2.0282834046707912e-05,
+    "mean_sd_across_groups_within_tertile": 0.1016633270243447
+  },
+  "KinCP": {
+    "mean_sd_across_groups": 0.08247740820888684,
+    "mean_min_group_coverage": 0.7451500882349741,
+    "share_groups_below_085": 0.2484472049689441,
+    "n_groups": 161,
+    "spearman_absbias_coverage": -0.2530872199550216,
+    "p_absbias_coverage": 0.0011986705729328706,
+    "mean_sd_across_groups_within_tertile": 0.10548044780567974
+  },
+  "KinCP-LCP": {
+    "mean_sd_across_groups": 0.08274600638958914,
+    "mean_min_group_coverage": 0.7444347666410595,
+    "share_groups_below_085": 0.2546583850931677,
+    "n_groups": 161,
+    "spearman_absbias_coverage": -0.2553077080540653,
+    "p_absbias_coverage": 0.0010808430232465735,
+    "mean_sd_across_groups_within_tertile": 0.10610011707989192
+  },
+  "SCP": {
+    "mean_sd_across_groups": 0.09460214892041875,
+    "mean_min_group_coverage": 0.6838170078415543,
+    "share_groups_below_085": 0.4658385093167702,
+    "n_groups": 161,
+    "spearman_absbias_coverage": -0.4044588414123837,
+    "p_absbias_coverage": 1.0310705819779937e-07,
+    "mean_sd_across_groups_within_tertile": 0.11732791982636236
+  },
+  "bias": {
+    "median_abs_bias_sd": 0.2770886577940836,
+    "max_abs_bias_sd": 1.8213207067659651,
+    "median_bias_share": 0.14337851852178574,
+    "max_bias_share": 0.35488128662109375
+  }
+}

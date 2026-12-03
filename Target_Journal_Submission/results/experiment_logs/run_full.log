@@ -2171,3 +2171,606 @@
 2026-12-03 01:46:36,262 INFO kincp.run: done sim__pig__h0.2__q10__r5__R1 17.6s
 2026-12-03 01:46:45,366 INFO kincp.run: done sim__pig__h0.2__q1000__r1__R1 16.3s
 2026-12-03 01:46:46,099 INFO kincp.run: done sim__pig__h0.2__q1000__r1__R2g 11.6s
+2026-12-03 01:46:52,476 INFO kincp.run: done sim__pig__h0.2__q1000__r2__R1 16.1s
+2026-12-03 01:46:57,470 INFO kincp.run: done sim__pig__h0.2__q1000__r2__R2g 12.0s
+2026-12-03 01:47:01,984 INFO kincp.run: done sim__pig__h0.2__q1000__r3__R1 15.8s
+2026-12-03 01:47:04,223 INFO kincp.run: done sim__pig__h0.2__q1000__r3__R2g 11.6s
+2026-12-03 01:47:13,428 INFO kincp.run: done sim__pig__h0.2__q1000__r4__R1 15.9s
+2026-12-03 01:47:13,641 INFO kincp.run: done sim__pig__h0.2__q1000__r4__R2g 11.6s
+2026-12-03 01:47:19,847 INFO kincp.run: done sim__pig__h0.2__q1000__r5__R1 15.6s
+2026-12-03 01:47:24,988 INFO kincp.run: done sim__pig__h0.2__q1000__r5__R2g 11.5s
+2026-12-03 01:47:29,039 INFO kincp.run: done sim__pig__h0.5__q10__r1__R1 15.3s
+2026-12-03 01:47:32,236 INFO kincp.run: done sim__pig__h0.5__q10__r1__R2g 12.3s
+2026-12-03 01:47:40,484 INFO kincp.run: done sim__pig__h0.5__q10__r2__R1 15.4s
+2026-12-03 01:47:41,206 INFO kincp.run: done sim__pig__h0.5__q10__r2__R2g 12.1s
+2026-12-03 01:47:49,735 INFO kincp.run: done sim__pig__h0.5__q10__r3__R1 17.4s
+2026-12-03 01:47:53,273 INFO kincp.run: done sim__pig__h0.5__q10__r3__R2g 12.7s
+2026-12-03 01:47:55,566 INFO kincp.run: done sim__pig__h0.5__q10__r4__R1 14.3s
+2026-12-03 01:48:01,100 INFO kincp.run: done sim__pig__h0.5__q10__r4__R2g 11.3s
+2026-12-03 01:48:06,792 INFO kincp.run: done sim__pig__h0.5__q10__r5__R2g 11.2s
+2026-12-03 01:48:08,533 INFO kincp.run: done sim__pig__h0.5__q10__r5__R1 15.2s
+2026-12-03 01:48:16,729 INFO kincp.run: done sim__pig__h0.5__q1000__r1__R1 15.6s
+2026-12-03 01:48:17,635 INFO kincp.run: done sim__pig__h0.5__q1000__r1__R2g 10.8s
+2026-12-03 01:48:24,082 INFO kincp.run: done sim__pig__h0.5__q1000__r2__R1 15.5s
+2026-12-03 01:48:29,214 INFO kincp.run: done sim__pig__h0.5__q1000__r2__R2g 12.4s
+2026-12-03 01:48:32,262 INFO kincp.run: done sim__pig__h0.5__q1000__r3__R1 14.6s
+2026-12-03 01:48:35,858 INFO kincp.run: done sim__pig__h0.5__q1000__r3__R2g 11.7s
+2026-12-03 01:48:44,158 INFO kincp.run: done sim__pig__h0.5__q1000__r4__R2g 11.8s
+2026-12-03 01:48:45,227 INFO kincp.run: done sim__pig__h0.5__q1000__r4__R1 15.9s
+2026-12-03 01:48:51,443 INFO kincp.run: done sim__pig__h0.5__q1000__r5__R1 15.5s
+2026-12-03 01:48:57,136 INFO kincp.run: done sim__pig__h0.5__q1000__r5__R2g 12.9s
+2026-12-03 01:49:03,981 INFO kincp.run: done sim__pig__h0.8__q10__r1__R1 18.7s
+2026-12-03 01:49:04,587 INFO kincp.run: done sim__pig__h0.8__q10__r1__R2g 13.1s
+2026-12-03 01:49:13,805 INFO kincp.run: done sim__pig__h0.8__q10__r2__R1 16.6s
+2026-12-03 01:49:17,487 INFO kincp.run: done sim__pig__h0.8__q10__r2__R2g 13.4s
+2026-12-03 01:49:21,621 INFO kincp.run: done sim__pig__h0.8__q10__r3__R1 17.0s
+2026-12-03 01:49:25,527 INFO kincp.run: done sim__pig__h0.8__q10__r3__R2g 11.6s
+2026-12-03 01:49:33,949 INFO kincp.run: done sim__pig__h0.8__q10__r4__R2g 12.2s
+2026-12-03 01:49:34,276 INFO kincp.run: done sim__pig__h0.8__q10__r4__R1 16.7s
+2026-12-03 01:49:40,203 INFO kincp.run: done sim__pig__h0.8__q10__r5__R1 14.6s
+2026-12-03 01:49:46,935 INFO kincp.run: done sim__pig__h0.8__q10__r5__R2g 12.9s
+2026-12-03 01:49:51,320 INFO kincp.run: done sim__pig__h0.8__q1000__r1__R1 16.9s
+2026-12-03 01:49:52,880 INFO kincp.run: done sim__pig__h0.8__q1000__r1__R2g 12.6s
+2026-12-03 01:50:03,400 INFO kincp.run: done sim__pig__h0.8__q1000__r2__R1 16.4s
+2026-12-03 01:50:04,650 INFO kincp.run: done sim__pig__h0.8__q1000__r2__R2g 13.3s
+2026-12-03 01:50:09,653 INFO kincp.run: done sim__pig__h0.8__q1000__r3__R1 16.7s
+2026-12-03 01:50:16,710 INFO kincp.run: done sim__pig__h0.8__q1000__r3__R2g 13.2s
+2026-12-03 01:50:21,162 INFO kincp.run: done sim__pig__h0.8__q1000__r4__R1 16.4s
+2026-12-03 01:50:21,753 INFO kincp.run: done sim__pig__h0.8__q1000__r4__R2g 12.0s
+2026-12-03 01:50:21,824 INFO kincp.run: skip LightGBM__bean__DF__R1__main__1
+2026-12-03 01:50:34,148 INFO kincp.run: done sim__pig__h0.8__q1000__r5__R1 17.4s
+2026-12-03 01:50:34,229 INFO kincp.run: skip LightGBM__bean__DF__R2__main__1
+2026-12-03 01:50:34,229 INFO kincp.run: skip LightGBM__bean__DPM__R1__main__1
+2026-12-03 01:50:34,467 INFO kincp.run: done sim__pig__h0.8__q1000__r5__R2g 13.2s
+2026-12-03 01:50:34,564 INFO kincp.run: skip LightGBM__bean__DPM__R2__main__1
+2026-12-03 01:50:34,564 INFO kincp.run: skip LightGBM__bean__PHI__R1__main__1
+2026-12-03 01:56:53,612 INFO kincp.run: done sim__maize__h0.8__q1000__r3__R2g 397.5s
+2026-12-03 01:56:53,612 INFO kincp.run: done sim__maize__h0.8__q1000__r4__R1 165.2s
+2026-12-03 01:56:53,612 INFO kincp.run: done sim__maize__h0.8__q1000__r4__R2g 377.9s
+2026-12-03 01:56:53,612 INFO kincp.run: done sim__maize__h0.8__q1000__r5__R1 159.7s
+2026-12-03 01:56:53,612 INFO kincp.run: done sim__maize__h0.8__q1000__r5__R2g 381.5s
+2026-12-03 01:56:53,612 INFO kincp.run: done GBLUP__pig__PFAI__R1__main__12345 515.0s
+2026-12-03 01:56:53,612 INFO kincp.run: done GBLUP__pig__PFAI__R2g__main__12345 204.4s
+2026-12-03 01:56:53,612 INFO kincp.run: done GBLUP__pig__PFAI__R2__main__12345 199.5s
+2026-12-03 01:56:53,673 INFO kincp.run: skip LightGBM__bean__PHI__R2__main__1
+2026-12-03 01:56:53,673 INFO kincp.run: skip LightGBM__lentil__DTF__R1__main__1
+2026-12-03 02:05:21,004 INFO kincp.run: done LightGBM__bean__DPM__R2g__main__1 886.8s
+2026-12-03 02:05:21,065 INFO kincp.run: skip LightGBM__lentil__DTF__R2__main__1
+2026-12-03 02:05:21,065 INFO kincp.run: skip LightGBM__lentil__VEG__R1__main__1
+2026-12-03 02:05:22,818 INFO kincp.run: done LightGBM__bean__DF__R2g__main__1 901.0s
+2026-12-03 02:05:22,879 INFO kincp.run: skip LightGBM__lentil__VEG__R2__main__1
+2026-12-03 02:05:22,879 INFO kincp.run: skip LightGBM__lentil__DTM__R1__main__1
+2026-12-03 02:05:35,519 INFO kincp.run: done LightGBM__bean__PHI__R2g__main__1 900.9s
+2026-12-03 02:05:35,582 INFO kincp.run: skip LightGBM__lentil__DTM__R2__main__1
+2026-12-03 02:05:43,843 INFO kincp.run: done GBLUP__pine__rootnum__R3__main__12345 8.3s
+2026-12-03 02:05:49,385 INFO kincp.run: done RKHS__pine__rootnum__R1__main__1 5.5s
+2026-12-03 02:06:05,344 INFO kincp.run: done RKHS__pine__rootnum__R2g__main__12 15.9s
+2026-12-03 02:06:05,445 INFO kincp.run: skip RKHS__pine__rootnum__R2__main__12
+2026-12-03 02:06:07,040 INFO kincp.run: done GBLUP__pine__rootnum__R2k3__granularity__1 1.6s
+2026-12-03 02:06:15,687 INFO kincp.run: done GBLUP__pine__rootnum__R2k10__granularity__1 8.5s
+2026-12-03 02:06:20,693 INFO kincp.run: done GBLUP__pine__rootnum__R1__competitor__1 4.9s
+2026-12-03 02:06:26,371 INFO kincp.run: done GBLUP__pine__rootnum__R1__explore__1 5.6s
+2026-12-03 02:06:31,066 INFO kincp.run: done GBLUP__pine__rootnum__R1__dedup__1 4.6s
+2026-12-03 02:06:38,204 INFO kincp.run: done GBLUP__pine__rootnum__R2g__competitor__1 7.1s
+2026-12-03 02:06:46,113 INFO kincp.run: done GBLUP__pine__rootnum__R2g__explore__1 7.8s
+2026-12-03 02:06:53,251 INFO kincp.run: done GBLUP__pine__rootnum__R2g__dedup__1 7.1s
+2026-12-03 02:07:01,916 INFO kincp.run: done GBLUP__pine__rootnumbin__R3__main__12345 8.6s
+2026-12-03 02:07:07,470 INFO kincp.run: done RKHS__pine__rootnumbin__R1__main__1 5.5s
+2026-12-03 02:07:24,217 INFO kincp.run: done RKHS__pine__rootnumbin__R2g__main__12 16.7s
+2026-12-03 02:07:24,279 INFO kincp.run: skip RKHS__pine__rootnumbin__R2__main__12
+2026-12-03 02:07:25,701 INFO kincp.run: done GBLUP__pine__rootnumbin__R2k3__granularity__1 1.4s
+2026-12-03 02:07:33,195 INFO kincp.run: done GBLUP__pine__rootnumbin__R2k10__granularity__1 7.4s
+2026-12-03 02:07:38,393 INFO kincp.run: done GBLUP__pine__rootnumbin__R1__competitor__1 5.1s
+2026-12-03 02:07:43,812 INFO kincp.run: done GBLUP__pine__rootnumbin__R1__explore__1 5.3s
+2026-12-03 02:07:48,803 INFO kincp.run: done GBLUP__pine__rootnumbin__R1__dedup__1 4.9s
+2026-12-03 02:07:56,033 INFO kincp.run: done GBLUP__pine__rootnumbin__R2g__competitor__1 7.2s
+2026-12-03 02:08:04,002 INFO kincp.run: done GBLUP__pine__rootnumbin__R2g__explore__1 7.9s
+2026-12-03 02:08:10,813 INFO kincp.run: done GBLUP__pine__rootnumbin__R2g__dedup__1 6.7s
+2026-12-03 02:08:19,283 INFO kincp.run: done GBLUP__pine__c5c6__R3__main__12345 8.4s
+2026-12-03 02:08:24,733 INFO kincp.run: done RKHS__pine__c5c6__R1__main__1 5.4s
+2026-12-03 02:08:40,389 INFO kincp.run: done RKHS__pine__c5c6__R2g__main__12 15.6s
+2026-12-03 02:08:40,460 INFO kincp.run: skip RKHS__pine__c5c6__R2__main__12
+2026-12-03 02:08:41,759 INFO kincp.run: done GBLUP__pine__c5c6__R2k3__granularity__1 1.3s
+2026-12-03 02:08:49,514 INFO kincp.run: done GBLUP__pine__c5c6__R2k10__granularity__1 7.7s
+2026-12-03 02:08:54,614 INFO kincp.run: done GBLUP__pine__c5c6__R1__competitor__1 5.0s
+2026-12-03 02:08:59,715 INFO kincp.run: done GBLUP__pine__c5c6__R1__explore__1 5.0s
+2026-12-03 02:09:04,052 INFO kincp.run: done GBLUP__pine__c5c6__R1__dedup__1 4.3s
+2026-12-03 02:09:10,395 INFO kincp.run: done GBLUP__pine__c5c6__R2g__competitor__1 6.3s
+2026-12-03 02:09:17,551 INFO kincp.run: done GBLUP__pine__c5c6__R2g__explore__1 7.1s
+2026-12-03 02:09:24,274 INFO kincp.run: done GBLUP__pine__c5c6__R2g__dedup__1 6.7s
+2026-12-03 02:09:24,385 INFO kincp.run: skip LightGBM__oyster__mm__R1__main__1
+2026-12-03 02:10:49,031 INFO kincp.run: done LightGBM__lentil__DTF__R2g__main__1 835.4s
+2026-12-03 02:10:49,112 INFO kincp.run: skip LightGBM__oyster__mm__R2__main__1
+2026-12-03 02:10:49,113 INFO kincp.run: skip LightGBM__rice__Plant_height__R1__main__1
+2026-12-03 02:14:20,001 INFO kincp.run: done LightGBM__rice__Plant_height__R2g__main__1 210.9s
+2026-12-03 02:14:20,072 INFO kincp.run: skip LightGBM__rice__Plant_height__R2__main__1
+2026-12-03 02:14:20,072 INFO kincp.run: skip LightGBM__rice__Culm_habit__R1__main__1
+2026-12-03 02:15:44,266 INFO kincp.run: done LightGBM__oyster__mm__R2g__main__1 379.9s
+2026-12-03 02:15:44,361 INFO kincp.run: skip LightGBM__rice__Culm_habit__R2__main__1
+2026-12-03 02:15:44,362 INFO kincp.run: skip LightGBM__rice__Flag_leaf_length__R1__main__1
+2026-12-03 02:17:44,357 INFO kincp.run: done LightGBM__rice__Culm_habit__R2g__main__1 204.3s
+2026-12-03 02:17:44,418 INFO kincp.run: skip LightGBM__rice__Flag_leaf_length__R2__main__1
+2026-12-03 02:17:44,419 INFO kincp.run: skip LightGBM__soybean__C13__R1__main__1
+2026-12-03 02:19:13,256 INFO kincp.run: done LightGBM__rice__Flag_leaf_length__R2g__main__1 208.9s
+2026-12-03 02:19:13,337 INFO kincp.run: skip LightGBM__soybean__C13__R2__main__1
+2026-12-03 02:19:13,337 INFO kincp.run: skip LightGBM__soybean__Wilt__R1__main__1
+2026-12-03 02:19:30,498 INFO kincp.run: done LightGBM__lentil__DTM__R2g__main__1 847.6s
+2026-12-03 02:19:30,559 INFO kincp.run: skip LightGBM__soybean__Wilt__R2__main__1
+2026-12-03 02:19:30,560 INFO kincp.run: skip LightGBM__wheatG__EW__R1__main__1
+2026-12-03 02:19:33,519 INFO kincp.run: done LightGBM__lentil__VEG__R2g__main__1 852.5s
+2026-12-03 02:19:33,605 INFO kincp.run: skip LightGBM__wheatG__EW__R2__main__1
+2026-12-03 02:19:33,605 INFO kincp.run: skip LightGBM__wheatG__GH__R1__main__1
+2026-12-03 02:27:57,705 INFO kincp.run: done LightGBM__soybean__C13__R2g__main__1 613.3s
+2026-12-03 02:27:57,769 INFO kincp.run: skip LightGBM__wheatG__GH__R2__main__1
+2026-12-03 02:27:57,769 INFO kincp.run: skip LightGBM__wheatG__GPE__R1__main__1
+2026-12-03 02:29:25,030 INFO kincp.run: done LightGBM__soybean__Wilt__R2g__main__1 611.7s
+2026-12-03 02:29:25,122 INFO kincp.run: skip LightGBM__wheatG__GPE__R2__main__1
+2026-12-03 02:29:32,182 INFO kincp.run: done sim__pine__h0.2__q10__r1__R1 7.0s
+2026-12-03 02:29:41,478 INFO kincp.run: done sim__pine__h0.2__q10__r1__R2g 9.2s
+2026-12-03 02:29:46,979 INFO kincp.run: done sim__pine__h0.2__q10__r2__R1 5.4s
+2026-12-03 02:29:54,762 INFO kincp.run: done sim__pine__h0.2__q10__r2__R2g 7.7s
+2026-12-03 02:29:59,767 INFO kincp.run: done sim__pine__h0.2__q10__r3__R1 4.9s
+2026-12-03 02:30:07,248 INFO kincp.run: done sim__pine__h0.2__q10__r3__R2g 7.4s
+2026-12-03 02:30:12,782 INFO kincp.run: done sim__pine__h0.2__q10__r4__R1 5.5s
+2026-12-03 02:30:20,766 INFO kincp.run: done sim__pine__h0.2__q10__r4__R2g 7.9s
+2026-12-03 02:30:26,089 INFO kincp.run: done sim__pine__h0.2__q10__r5__R1 5.2s
+2026-12-03 02:30:33,762 INFO kincp.run: done sim__pine__h0.2__q10__r5__R2g 7.6s
+2026-12-03 02:30:39,215 INFO kincp.run: done sim__pine__h0.2__q1000__r1__R1 5.4s
+2026-12-03 02:30:47,127 INFO kincp.run: done sim__pine__h0.2__q1000__r1__R2g 7.8s
+2026-12-03 02:30:52,255 INFO kincp.run: done sim__pine__h0.2__q1000__r2__R1 5.0s
+2026-12-03 02:30:59,768 INFO kincp.run: done sim__pine__h0.2__q1000__r2__R2g 7.4s
+2026-12-03 02:31:04,633 INFO kincp.run: done sim__pine__h0.2__q1000__r3__R1 4.8s
+2026-12-03 02:31:12,058 INFO kincp.run: done sim__pine__h0.2__q1000__r3__R2g 7.4s
+2026-12-03 02:31:17,579 INFO kincp.run: done sim__pine__h0.2__q1000__r4__R1 5.4s
+2026-12-03 02:31:25,753 INFO kincp.run: done sim__pine__h0.2__q1000__r4__R2g 8.1s
+2026-12-03 02:31:26,649 INFO kincp.run: done LightGBM__wheatG__GH__R2g__main__1 713.0s
+2026-12-03 02:31:30,742 INFO kincp.run: done sim__pine__h0.2__q1000__r5__R1 4.9s
+2026-12-03 02:31:33,289 INFO kincp.run: done LightGBM__wheatG__EW__R2g__main__1 722.7s
+2026-12-03 02:31:34,662 INFO kincp.run: done sim__pine__h0.2__q1000__r5__R2g 7.9s
+2026-12-03 02:31:35,579 INFO kincp.run: done sim__pine__h0.5__q10__r1__R1 4.8s
+2026-12-03 02:31:39,592 INFO kincp.run: done sim__pine__h0.5__q10__r2__R1 4.9s
+2026-12-03 02:31:40,672 INFO kincp.run: done sim__pine__h0.5__q10__r1__R2g 7.3s
+2026-12-03 02:31:42,447 INFO kincp.run: done sim__pine__h0.5__q10__r2__R2g 6.8s
+2026-12-03 02:31:44,437 INFO kincp.run: done sim__pine__h0.5__q10__r3__R1 4.8s
+2026-12-03 02:31:47,033 INFO kincp.run: done sim__pine__h0.5__q10__r4__R1 4.5s
+2026-12-03 02:31:47,430 INFO kincp.run: done sim__pine__h0.5__q10__r3__R2g 6.7s
+2026-12-03 02:31:51,462 INFO kincp.run: done sim__pine__h0.5__q10__r4__R2g 7.0s
+2026-12-03 02:31:51,503 INFO kincp.run: done sim__pine__h0.5__q10__r5__R1 4.4s
+2026-12-03 02:31:54,375 INFO kincp.run: done sim__pine__h0.5__q10__r5__R2g 6.9s
+2026-12-03 02:31:56,406 INFO kincp.run: done sim__pine__h0.5__q1000__r1__R1 4.9s
+2026-12-03 02:31:58,546 INFO kincp.run: done sim__pine__h0.5__q1000__r1__R2g 7.0s
+2026-12-03 02:31:59,431 INFO kincp.run: done sim__pine__h0.5__q1000__r2__R1 5.0s
+2026-12-03 02:32:03,428 INFO kincp.run: done sim__pine__h0.5__q1000__r3__R1 4.8s
+2026-12-03 02:32:03,568 INFO kincp.run: done sim__pine__h0.5__q1000__r2__R2g 7.1s
+2026-12-03 02:32:06,403 INFO kincp.run: done sim__pine__h0.5__q1000__r3__R2g 6.9s
+2026-12-03 02:32:08,256 INFO kincp.run: done sim__pine__h0.5__q1000__r4__R1 4.8s
+2026-12-03 02:32:10,770 INFO kincp.run: done sim__pine__h0.5__q1000__r4__R2g 7.1s
+2026-12-03 02:32:11,644 INFO kincp.run: done sim__pine__h0.5__q1000__r5__R1 5.2s
+2026-12-03 02:32:15,753 INFO kincp.run: done sim__pine__h0.8__q10__r1__R1 4.9s
+2026-12-03 02:32:16,302 INFO kincp.run: done sim__pine__h0.5__q1000__r5__R2g 8.0s
+2026-12-03 02:32:18,662 INFO kincp.run: done sim__pine__h0.8__q10__r1__R2g 6.9s
+2026-12-03 02:32:20,714 INFO kincp.run: done sim__pine__h0.8__q10__r2__R1 4.8s
+2026-12-03 02:32:23,862 INFO kincp.run: done sim__pine__h0.8__q10__r2__R2g 7.5s
+2026-12-03 02:32:23,873 INFO kincp.run: done sim__pine__h0.8__q10__r3__R1 5.1s
+2026-12-03 02:32:28,487 INFO kincp.run: done sim__pine__h0.8__q10__r4__R1 4.6s
+2026-12-03 02:32:28,528 INFO kincp.run: done sim__pine__h0.8__q10__r3__R2g 7.8s
+2026-12-03 02:32:31,700 INFO kincp.run: done sim__pine__h0.8__q10__r4__R2g 7.8s
+2026-12-03 02:32:33,458 INFO kincp.run: done sim__pine__h0.8__q10__r5__R1 4.9s
+2026-12-03 02:32:36,435 INFO kincp.run: done sim__pine__h0.8__q10__r5__R2g 7.8s
+2026-12-03 02:32:37,004 INFO kincp.run: done sim__pine__h0.8__q1000__r1__R1 5.2s
+2026-12-03 02:32:41,164 INFO kincp.run: done sim__pine__h0.8__q1000__r2__R1 4.7s
+2026-12-03 02:32:41,184 INFO kincp.run: done sim__pine__h0.8__q1000__r1__R2g 7.6s
+2026-12-03 02:32:44,537 INFO kincp.run: done sim__pine__h0.8__q1000__r2__R2g 7.5s
+2026-12-03 02:32:45,883 INFO kincp.run: done sim__pine__h0.8__q1000__r3__R1 4.6s
+2026-12-03 02:32:48,479 INFO kincp.run: done sim__pine__h0.8__q1000__r3__R2g 7.2s
+2026-12-03 02:32:49,131 INFO kincp.run: done sim__pine__h0.8__q1000__r4__R1 4.5s
+2026-12-03 02:32:53,428 INFO kincp.run: done sim__pine__h0.8__q1000__r4__R2g 7.4s
+2026-12-03 02:32:53,563 INFO kincp.run: done sim__pine__h0.8__q1000__r5__R1 5.0s
+2026-12-03 02:32:56,904 INFO kincp.run: done sim__pine__h0.8__q1000__r5__R2g 7.7s
+2026-12-03 02:33:39,721 INFO kincp.run: done GBLUP__bean__DF__R2__main__12345 42.7s
+2026-12-03 02:33:44,855 INFO kincp.run: done GBLUP__bean__DF__R2g__main__12345 51.2s
+2026-12-03 02:34:15,446 INFO kincp.run: done GBLUP__bean__DF__R1__main__12345 81.9s
+2026-12-03 02:34:33,659 INFO kincp.run: done GBLUP__bean__DPM__R2g__main__12345 48.7s
+2026-12-03 02:34:55,867 INFO kincp.run: done GBLUP__bean__DPM__R2__main__12345 40.3s
+2026-12-03 02:34:59,254 INFO kincp.run: done GBLUP__bean__DPM__R1__main__12345 79.5s
+2026-12-03 02:35:38,884 INFO kincp.run: done GBLUP__bean__PHI__R2__main__12345 39.5s
+2026-12-03 02:35:45,331 INFO kincp.run: done GBLUP__bean__PHI__R2g__main__12345 49.4s
+2026-12-03 02:35:51,850 INFO kincp.run: done GBLUP__bean__PHI__R1__main__12345 78.1s
+2026-12-03 02:36:19,384 INFO kincp.run: done GBLUP__lentil__DTF__R2__main__12345 27.4s
+2026-12-03 02:36:20,584 INFO kincp.run: done GBLUP__lentil__DTF__R2g__main__12345 35.1s
+2026-12-03 02:36:33,041 INFO kincp.run: done GBLUP__lentil__DTF__R1__main__12345 54.1s
+2026-12-03 02:36:59,044 INFO kincp.run: done GBLUP__lentil__VEG__R2g__main__12345 38.4s
+2026-12-03 02:37:01,918 INFO kincp.run: done GBLUP__lentil__VEG__R2__main__12345 28.8s
+2026-12-03 02:37:13,647 INFO kincp.run: done GBLUP__lentil__VEG__R1__main__12345 54.2s
+2026-12-03 02:37:37,527 INFO kincp.run: done GBLUP__lentil__DTM__R2g__main__12345 35.5s
+2026-12-03 02:37:40,531 INFO kincp.run: done GBLUP__lentil__DTM__R2__main__12345 26.8s
+2026-12-03 02:37:52,797 INFO kincp.run: done GBLUP__lentil__DTM__R1__main__12345 53.6s
+2026-12-03 02:38:10,281 INFO kincp.run: done GBLUP__oyster__mm__R2g__main__12345 29.7s
+2026-12-03 02:38:24,373 INFO kincp.run: done GBLUP__oyster__mm__R2__main__12345 31.5s
+2026-12-03 02:38:38,916 INFO kincp.run: done GBLUP__oyster__mm__R1__main__12345 61.3s
+2026-12-03 02:38:48,051 INFO kincp.run: done GBLUP__rice__Plant_height__R2g__main__12345 23.6s
+2026-12-03 02:39:09,315 INFO kincp.run: done GBLUP__rice__Plant_height__R1__main__12345 59.0s
+2026-12-03 02:39:09,406 INFO kincp.run: done GBLUP__rice__Plant_height__R2__main__12345 30.4s
+2026-12-03 02:39:32,263 INFO kincp.run: done GBLUP__rice__Culm_habit__R2g__main__12345 22.9s
+2026-12-03 02:39:39,665 INFO kincp.run: done GBLUP__rice__Culm_habit__R2__main__12345 30.2s
+2026-12-03 02:39:46,622 INFO kincp.run: done GBLUP__rice__Culm_habit__R1__main__12345 58.5s
+2026-12-03 02:39:59,062 INFO kincp.run: done LightGBM__wheatG__GPE__R2g__main__1 721.3s
+2026-12-03 02:40:03,958 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R2g__main__12345 24.2s
+2026-12-03 02:40:17,278 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R2__main__12345 30.6s
+2026-12-03 02:40:31,572 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R1__main__12345 59.3s
+2026-12-03 02:40:36,717 INFO kincp.run: done GBLUP__soybean__C13__R2g__main__12345 32.7s
+2026-12-03 02:40:47,580 INFO kincp.run: done GBLUP__soybean__C13__R2__main__12345 30.2s
+2026-12-03 02:40:56,161 INFO kincp.run: done GBLUP__soybean__C13__R1__main__12345 57.0s
+2026-12-03 02:41:05,754 INFO kincp.run: done GBLUP__soybean__Wilt__R2g__main__12345 29.0s
+2026-12-03 02:41:17,287 INFO kincp.run: done GBLUP__soybean__Wilt__R2__main__12345 29.6s
+2026-12-03 02:41:26,735 INFO kincp.run: done GBLUP__soybean__Wilt__R1__main__12345 55.1s
+2026-12-03 02:41:40,130 INFO kincp.run: done GBLUP__wheatG__EW__R2g__main__12345 34.3s
+2026-12-03 02:41:52,373 INFO kincp.run: done GBLUP__wheatG__EW__R2__main__12345 35.0s
+2026-12-03 02:41:58,383 INFO kincp.run: done GBLUP__wheatG__EW__R1__main__12345 62.2s
+2026-12-03 02:42:14,158 INFO kincp.run: done GBLUP__wheatG__GH__R2g__main__12345 34.0s
+2026-12-03 02:42:24,727 INFO kincp.run: done GBLUP__wheatG__GH__R2__main__12345 32.3s
+2026-12-03 02:42:33,328 INFO kincp.run: done GBLUP__wheatG__GH__R1__main__12345 66.5s
+2026-12-03 02:42:38,146 INFO kincp.run: done GBLUP__bean__DF__R3__main__12345 4.7s
+2026-12-03 02:42:39,875 INFO kincp.run: done RKHS__bean__DF__R1__main__1 1.7s
+2026-12-03 02:42:44,224 INFO kincp.run: done RKHS__bean__DF__R2g__main__12 4.3s
+2026-12-03 02:42:44,285 INFO kincp.run: skip RKHS__bean__DF__R2__main__12
+2026-12-03 02:42:45,166 INFO kincp.run: done GBLUP__bean__DF__R2k3__granularity__1 0.9s
+2026-12-03 02:42:47,574 INFO kincp.run: done GBLUP__wheatG__GPE__R2g__main__12345 33.3s
+2026-12-03 02:42:48,163 INFO kincp.run: done GBLUP__bean__DF__R2k10__granularity__1 3.0s
+2026-12-03 02:42:49,265 INFO kincp.run: done GBLUP__bean__DF__R1__competitor__1 1.6s
+2026-12-03 02:42:49,998 INFO kincp.run: done GBLUP__bean__DF__R1__explore__1 1.8s
+2026-12-03 02:42:51,003 INFO kincp.run: done GBLUP__bean__DF__R1__dedup__1 1.6s
+2026-12-03 02:42:52,228 INFO kincp.run: done GBLUP__bean__DF__R2g__competitor__1 2.2s
+2026-12-03 02:42:54,078 INFO kincp.run: done GBLUP__bean__DF__R2g__explore__1 3.0s
+2026-12-03 02:42:54,637 INFO kincp.run: done GBLUP__bean__DF__R2g__dedup__1 2.3s
+2026-12-03 02:42:56,411 INFO kincp.run: done RKHS__bean__DPM__R1__main__1 1.7s
+2026-12-03 02:42:57,175 INFO kincp.run: done GBLUP__wheatG__GPE__R2__main__12345 32.4s
+2026-12-03 02:42:57,267 INFO kincp.run: skip RKHS__bean__DPM__R2__main__12
+2026-12-03 02:42:58,223 INFO kincp.run: done GBLUP__bean__DPM__R2k3__granularity__1 1.0s
+2026-12-03 02:42:58,916 INFO kincp.run: done GBLUP__bean__DPM__R3__main__12345 4.8s
+2026-12-03 02:43:00,731 INFO kincp.run: done GBLUP__bean__DPM__R1__competitor__1 1.7s
+2026-12-03 02:43:01,302 INFO kincp.run: done GBLUP__bean__DPM__R2k10__granularity__1 3.1s
+2026-12-03 02:43:02,024 INFO kincp.run: done RKHS__bean__DPM__R2g__main__12 5.5s
+2026-12-03 02:43:02,962 INFO kincp.run: done GBLUP__bean__DPM__R1__explore__1 2.2s
+2026-12-03 02:43:03,154 INFO kincp.run: done GBLUP__bean__DPM__R1__dedup__1 1.7s
+2026-12-03 02:43:03,438 INFO kincp.run: done GBLUP__wheatG__GPE__R1__main__12345 65.0s
+2026-12-03 02:43:04,398 INFO kincp.run: done GBLUP__bean__DPM__R2g__competitor__1 2.3s
+2026-12-03 02:43:05,444 INFO kincp.run: done GBLUP__bean__DPM__R2g__dedup__1 2.2s
+2026-12-03 02:43:05,549 INFO kincp.run: done GBLUP__bean__DPM__R2g__explore__1 2.5s
+2026-12-03 02:43:05,620 INFO kincp.run: skip RKHS__bean__PHI__R2__main__12
+2026-12-03 02:43:06,087 INFO kincp.run: done RKHS__bean__PHI__R1__main__1 1.6s
+2026-12-03 02:43:06,740 INFO kincp.run: done GBLUP__bean__PHI__R2k3__granularity__1 1.1s
+2026-12-03 02:43:08,331 INFO kincp.run: done GBLUP__bean__PHI__R3__main__12345 4.8s
+2026-12-03 02:43:08,605 INFO kincp.run: done GBLUP__bean__PHI__R1__competitor__1 1.7s
+2026-12-03 02:43:09,310 INFO kincp.run: done GBLUP__bean__PHI__R2k10__granularity__1 3.2s
+2026-12-03 02:43:10,261 INFO kincp.run: done GBLUP__bean__PHI__R1__dedup__1 1.6s
+2026-12-03 02:43:10,301 INFO kincp.run: done RKHS__bean__PHI__R2g__main__12 4.8s
+2026-12-03 02:43:10,443 INFO kincp.run: done GBLUP__bean__PHI__R1__explore__1 2.0s
+2026-12-03 02:43:11,595 INFO kincp.run: done GBLUP__bean__PHI__R2g__competitor__1 2.2s
+2026-12-03 02:43:12,541 INFO kincp.run: done GBLUP__bean__PHI__R2g__dedup__1 2.2s
+2026-12-03 02:43:12,936 INFO kincp.run: done RKHS__lentil__DTF__R1__main__1 1.3s
+2026-12-03 02:43:13,007 INFO kincp.run: skip RKHS__lentil__DTF__R2__main__12
+2026-12-03 02:43:13,182 INFO kincp.run: done GBLUP__bean__PHI__R2g__explore__1 2.9s
+2026-12-03 02:43:14,153 INFO kincp.run: done GBLUP__lentil__DTF__R2k3__granularity__1 1.1s
+2026-12-03 02:43:15,625 INFO kincp.run: done GBLUP__lentil__DTF__R3__main__12345 5.1s
+2026-12-03 02:43:15,678 INFO kincp.run: done GBLUP__lentil__DTF__R2k10__granularity__1 2.4s
+2026-12-03 02:43:15,709 INFO kincp.run: done GBLUP__lentil__DTF__R1__competitor__1 1.4s
+2026-12-03 02:43:16,990 INFO kincp.run: done GBLUP__lentil__DTF__R1__dedup__1 1.2s
+2026-12-03 02:43:17,284 INFO kincp.run: done GBLUP__lentil__DTF__R1__explore__1 1.5s
+2026-12-03 02:43:17,406 INFO kincp.run: done RKHS__lentil__DTF__R2g__main__12 4.8s
+2026-12-03 02:43:17,896 INFO kincp.run: done GBLUP__lentil__DTF__R2g__competitor__1 2.1s
+2026-12-03 02:43:19,232 INFO kincp.run: done GBLUP__lentil__DTF__R2g__dedup__1 1.9s
+2026-12-03 02:43:19,316 INFO kincp.run: done GBLUP__lentil__DTF__R2g__explore__1 2.3s
+2026-12-03 02:43:19,326 INFO kincp.run: done RKHS__lentil__VEG__R1__main__1 1.4s
+2026-12-03 02:43:19,418 INFO kincp.run: skip RKHS__lentil__VEG__R2__main__12
+2026-12-03 02:43:20,294 INFO kincp.run: done GBLUP__lentil__VEG__R2k3__granularity__1 0.9s
+2026-12-03 02:43:21,650 INFO kincp.run: done GBLUP__lentil__VEG__R2k10__granularity__1 2.2s
+2026-12-03 02:43:21,691 INFO kincp.run: done GBLUP__lentil__VEG__R3__main__12345 4.2s
+2026-12-03 02:43:21,895 INFO kincp.run: done GBLUP__lentil__VEG__R1__competitor__1 1.6s
+2026-12-03 02:43:22,913 INFO kincp.run: done GBLUP__lentil__VEG__R1__dedup__1 1.1s
+2026-12-03 02:43:23,136 INFO kincp.run: done GBLUP__lentil__VEG__R1__explore__1 1.4s
+2026-12-03 02:43:23,411 INFO kincp.run: done RKHS__lentil__VEG__R2g__main__12 4.1s
+2026-12-03 02:43:23,788 INFO kincp.run: done GBLUP__lentil__VEG__R2g__competitor__1 1.8s
+2026-12-03 02:43:24,936 INFO kincp.run: done GBLUP__lentil__VEG__R2g__dedup__1 1.7s
+2026-12-03 02:43:25,088 INFO kincp.run: done RKHS__lentil__DTM__R1__main__1 1.2s
+2026-12-03 02:43:25,163 INFO kincp.run: skip RKHS__lentil__DTM__R2__main__12
+2026-12-03 02:43:25,207 INFO kincp.run: done GBLUP__lentil__VEG__R2g__explore__1 2.2s
+2026-12-03 02:43:26,043 INFO kincp.run: done GBLUP__lentil__DTM__R2k3__granularity__1 0.9s
+2026-12-03 02:43:27,498 INFO kincp.run: done GBLUP__lentil__DTM__R3__main__12345 4.0s
+2026-12-03 02:43:27,549 INFO kincp.run: done GBLUP__lentil__DTM__R2k10__granularity__1 2.3s
+2026-12-03 02:43:27,704 INFO kincp.run: done GBLUP__lentil__DTM__R1__competitor__1 1.7s
+2026-12-03 02:43:28,720 INFO kincp.run: done GBLUP__lentil__DTM__R1__dedup__1 1.1s
+2026-12-03 02:43:28,935 INFO kincp.run: done GBLUP__lentil__DTM__R1__explore__1 1.4s
+2026-12-03 02:43:29,617 INFO kincp.run: done RKHS__lentil__DTM__R2g__main__12 4.6s
+2026-12-03 02:43:29,914 INFO kincp.run: done GBLUP__lentil__DTM__R2g__competitor__1 2.1s
+2026-12-03 02:43:30,799 INFO kincp.run: done GBLUP__lentil__DTM__R2g__dedup__1 1.8s
+2026-12-03 02:43:30,993 INFO kincp.run: done GBLUP__lentil__DTM__R2g__explore__1 2.2s
+2026-12-03 02:43:31,064 INFO kincp.run: skip RKHS__oyster__mm__R2__main__12
+2026-12-03 02:43:31,493 INFO kincp.run: done RKHS__oyster__mm__R1__main__1 1.5s
+2026-12-03 02:43:31,869 INFO kincp.run: done GBLUP__oyster__mm__R2k3__granularity__1 0.8s
+2026-12-03 02:43:33,008 INFO kincp.run: done RKHS__oyster__mm__R2g__main__12 2.1s
+2026-12-03 02:43:33,134 INFO kincp.run: done GBLUP__oyster__mm__R1__competitor__1 1.3s
+2026-12-03 02:43:33,786 INFO kincp.run: done GBLUP__oyster__mm__R2k10__granularity__1 2.2s
+2026-12-03 02:43:33,847 INFO kincp.run: done GBLUP__oyster__mm__R3__main__12345 4.1s
+2026-12-03 02:43:34,357 INFO kincp.run: done GBLUP__oyster__mm__R1__dedup__1 1.2s
+2026-12-03 02:43:34,438 INFO kincp.run: done GBLUP__oyster__mm__R1__explore__1 1.4s
+2026-12-03 02:43:34,889 INFO kincp.run: done GBLUP__oyster__mm__R2g__competitor__1 1.0s
+2026-12-03 02:43:35,102 INFO kincp.run: done GBLUP__oyster__mm__R2g__explore__1 1.2s
+2026-12-03 02:43:35,410 INFO kincp.run: done GBLUP__oyster__mm__R2g__dedup__1 1.0s
+2026-12-03 02:43:35,420 INFO kincp.run: skip RKHS__rice__Plant_height__R2__main__12
+2026-12-03 02:43:36,192 INFO kincp.run: done GBLUP__rice__Plant_height__R2k3__granularity__1 0.8s
+2026-12-03 02:43:36,263 INFO kincp.run: done RKHS__rice__Plant_height__R1__main__1 1.3s
+2026-12-03 02:43:36,629 INFO kincp.run: done RKHS__rice__Plant_height__R2g__main__12 1.5s
+2026-12-03 02:43:37,596 INFO kincp.run: done GBLUP__rice__Plant_height__R1__competitor__1 1.3s
+2026-12-03 02:43:38,413 INFO kincp.run: done GBLUP__rice__Plant_height__R1__explore__1 1.7s
+2026-12-03 02:43:38,484 INFO kincp.run: done GBLUP__rice__Plant_height__R2k10__granularity__1 2.2s
+2026-12-03 02:43:38,788 INFO kincp.run: done GBLUP__rice__Plant_height__R3__main__12345 4.3s
+2026-12-03 02:43:38,903 INFO kincp.run: done GBLUP__rice__Plant_height__R1__dedup__1 1.2s
+2026-12-03 02:43:39,359 INFO kincp.run: done GBLUP__rice__Plant_height__R2g__competitor__1 0.9s
+2026-12-03 02:43:39,584 INFO kincp.run: done GBLUP__rice__Plant_height__R2g__explore__1 1.0s
+2026-12-03 02:43:39,635 INFO kincp.run: done GBLUP__rice__Plant_height__R2g__dedup__1 0.8s
+2026-12-03 02:43:39,655 INFO kincp.run: skip RKHS__rice__Culm_habit__R2__main__12
+2026-12-03 02:43:40,463 INFO kincp.run: done GBLUP__rice__Culm_habit__R2k3__granularity__1 0.8s
+2026-12-03 02:43:40,828 INFO kincp.run: done RKHS__rice__Culm_habit__R1__main__1 1.5s
+2026-12-03 02:43:41,113 INFO kincp.run: done RKHS__rice__Culm_habit__R2g__main__12 1.5s
+2026-12-03 02:43:42,335 INFO kincp.run: done GBLUP__rice__Culm_habit__R1__competitor__1 1.4s
+2026-12-03 02:43:42,643 INFO kincp.run: done GBLUP__rice__Culm_habit__R1__explore__1 1.5s
+2026-12-03 02:43:42,715 INFO kincp.run: done GBLUP__rice__Culm_habit__R2k10__granularity__1 2.3s
+2026-12-03 02:43:43,019 INFO kincp.run: done GBLUP__rice__Culm_habit__R3__main__12345 4.0s
+2026-12-03 02:43:43,549 INFO kincp.run: done GBLUP__rice__Culm_habit__R2g__competitor__1 0.8s
+2026-12-03 02:43:43,570 INFO kincp.run: done GBLUP__rice__Culm_habit__R1__dedup__1 1.2s
+2026-12-03 02:43:43,853 INFO kincp.run: done GBLUP__rice__Culm_habit__R2g__dedup__1 0.8s
+2026-12-03 02:43:43,874 INFO kincp.run: done GBLUP__rice__Culm_habit__R2g__explore__1 1.1s
+2026-12-03 02:43:43,938 INFO kincp.run: skip RKHS__rice__Flag_leaf_length__R2__main__12
+2026-12-03 02:43:44,647 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R2k3__granularity__1 0.7s
+2026-12-03 02:43:44,883 INFO kincp.run: done RKHS__rice__Flag_leaf_length__R1__main__1 1.3s
+2026-12-03 02:43:45,248 INFO kincp.run: done RKHS__rice__Flag_leaf_length__R2g__main__12 1.4s
+2026-12-03 02:43:46,266 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R1__competitor__1 1.3s
+2026-12-03 02:43:46,722 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R1__explore__1 1.4s
+2026-12-03 02:43:47,090 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R2k10__granularity__1 2.4s
+2026-12-03 02:43:47,438 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R3__main__12345 3.9s
+2026-12-03 02:43:47,475 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R1__dedup__1 1.1s
+2026-12-03 02:43:47,576 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R2g__competitor__1 0.8s
+2026-12-03 02:43:48,308 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R2g__explore__1 1.1s
+2026-12-03 02:43:48,410 INFO kincp.run: done GBLUP__rice__Flag_leaf_length__R2g__dedup__1 0.9s
+2026-12-03 02:43:48,410 INFO kincp.run: skip RKHS__soybean__C13__R2__main__12
+2026-12-03 02:43:48,869 INFO kincp.run: done RKHS__soybean__C13__R1__main__1 1.3s
+2026-12-03 02:43:49,132 INFO kincp.run: done GBLUP__soybean__C13__R2k3__granularity__1 0.7s
+2026-12-03 02:43:50,456 INFO kincp.run: done GBLUP__soybean__C13__R1__competitor__1 1.3s
+2026-12-03 02:43:51,229 INFO kincp.run: done GBLUP__soybean__C13__R2k10__granularity__1 2.3s
+2026-12-03 02:43:51,452 INFO kincp.run: done GBLUP__soybean__C13__R3__main__12345 3.9s
+2026-12-03 02:43:51,647 INFO kincp.run: done RKHS__soybean__C13__R2g__main__12 3.3s
+2026-12-03 02:43:52,022 INFO kincp.run: done GBLUP__soybean__C13__R1__explore__1 1.5s
+2026-12-03 02:43:52,451 INFO kincp.run: done GBLUP__soybean__C13__R1__dedup__1 1.1s
+2026-12-03 02:43:53,042 INFO kincp.run: done GBLUP__soybean__C13__R2g__competitor__1 1.5s
+2026-12-03 02:43:53,356 INFO kincp.run: done GBLUP__soybean__C13__R2g__dedup__1 1.3s
+2026-12-03 02:43:53,459 INFO kincp.run: done GBLUP__soybean__C13__R2g__explore__1 1.7s
+2026-12-03 02:43:53,530 INFO kincp.run: skip RKHS__soybean__Wilt__R2__main__12
+2026-12-03 02:43:54,273 INFO kincp.run: done GBLUP__soybean__Wilt__R2k3__granularity__1 0.7s
+2026-12-03 02:43:54,385 INFO kincp.run: done RKHS__soybean__Wilt__R1__main__1 1.3s
+2026-12-03 02:43:55,689 INFO kincp.run: done GBLUP__soybean__Wilt__R1__competitor__1 1.2s
+2026-12-03 02:43:56,418 INFO kincp.run: done GBLUP__soybean__Wilt__R3__main__12345 3.9s
+2026-12-03 02:43:56,418 INFO kincp.run: done RKHS__soybean__Wilt__R2g__main__12 3.0s
+2026-12-03 02:43:56,816 INFO kincp.run: done GBLUP__soybean__Wilt__R2k10__granularity__1 2.5s
+2026-12-03 02:43:57,171 INFO kincp.run: done GBLUP__soybean__Wilt__R1__explore__1 1.4s
+2026-12-03 02:43:57,468 INFO kincp.run: done GBLUP__soybean__Wilt__R1__dedup__1 1.0s
+2026-12-03 02:43:57,874 INFO kincp.run: done GBLUP__soybean__Wilt__R2g__competitor__1 1.4s
+2026-12-03 02:43:58,403 INFO kincp.run: done GBLUP__soybean__Wilt__R2g__dedup__1 1.2s
+2026-12-03 02:43:58,454 INFO kincp.run: done GBLUP__soybean__Wilt__R2g__explore__1 1.6s
+2026-12-03 02:43:58,515 INFO kincp.run: skip RKHS__wheatG__EW__R2__main__12
+2026-12-03 02:43:59,256 INFO kincp.run: done GBLUP__wheatG__EW__R2k3__granularity__1 0.7s
+2026-12-03 02:43:59,300 INFO kincp.run: done RKHS__wheatG__EW__R1__main__1 1.4s
+2026-12-03 02:44:00,786 INFO kincp.run: done GBLUP__wheatG__EW__R1__competitor__1 1.4s
+2026-12-03 02:44:01,374 INFO kincp.run: done GBLUP__wheatG__EW__R3__main__12345 3.9s
+2026-12-03 02:44:01,640 INFO kincp.run: done RKHS__wheatG__EW__R2g__main__12 3.2s
+2026-12-03 02:44:01,933 INFO kincp.run: done GBLUP__wheatG__EW__R2k10__granularity__1 2.7s
+2026-12-03 02:44:02,586 INFO kincp.run: done GBLUP__wheatG__EW__R1__explore__1 1.7s
+2026-12-03 02:44:02,823 INFO kincp.run: done GBLUP__wheatG__EW__R1__dedup__1 1.4s
+2026-12-03 02:44:03,221 INFO kincp.run: done GBLUP__wheatG__EW__R2g__competitor__1 1.5s
+2026-12-03 02:44:04,252 INFO kincp.run: done GBLUP__wheatG__EW__R2g__explore__1 2.2s
+2026-12-03 02:44:04,405 INFO kincp.run: done GBLUP__wheatG__EW__R2g__dedup__1 1.7s
+2026-12-03 02:44:04,498 INFO kincp.run: skip RKHS__wheatG__GH__R2__main__12
+2026-12-03 02:44:04,635 INFO kincp.run: done RKHS__wheatG__GH__R1__main__1 1.4s
+2026-12-03 02:44:05,650 INFO kincp.run: done GBLUP__wheatG__GH__R2k3__granularity__1 1.1s
+2026-12-03 02:44:06,715 INFO kincp.run: done GBLUP__wheatG__GH__R3__main__12345 3.8s
+2026-12-03 02:44:07,108 INFO kincp.run: done GBLUP__wheatG__GH__R2k10__granularity__1 2.4s
+2026-12-03 02:44:07,692 INFO kincp.run: done GBLUP__wheatG__GH__R1__competitor__1 1.9s
+2026-12-03 02:44:07,908 INFO kincp.run: done RKHS__wheatG__GH__R2g__main__12 3.6s
+2026-12-03 02:44:08,306 INFO kincp.run: done GBLUP__wheatG__GH__R1__explore__1 1.5s
+2026-12-03 02:44:08,449 INFO kincp.run: done GBLUP__wheatG__GH__R1__dedup__1 1.3s
+2026-12-03 02:44:09,378 INFO kincp.run: done GBLUP__wheatG__GH__R2g__competitor__1 1.6s
+2026-12-03 02:44:09,813 INFO kincp.run: done GBLUP__wheatG__GH__R2g__dedup__1 1.4s
+2026-12-03 02:44:09,854 INFO kincp.run: done GBLUP__wheatG__GH__R2g__explore__1 1.9s
+2026-12-03 02:44:09,926 INFO kincp.run: skip RKHS__wheatG__GPE__R2__main__12
+2026-12-03 02:44:10,743 INFO kincp.run: done GBLUP__wheatG__GPE__R2k3__granularity__1 0.8s
+2026-12-03 02:44:10,875 INFO kincp.run: done RKHS__wheatG__GPE__R1__main__1 1.4s
+2026-12-03 02:44:12,473 INFO kincp.run: done GBLUP__wheatG__GPE__R1__competitor__1 1.5s
+2026-12-03 02:44:12,595 INFO kincp.run: done GBLUP__wheatG__GPE__R3__main__12345 4.1s
+2026-12-03 02:44:13,058 INFO kincp.run: done RKHS__wheatG__GPE__R2g__main__12 3.2s
+2026-12-03 02:44:13,291 INFO kincp.run: done GBLUP__wheatG__GPE__R2k10__granularity__1 2.5s
+2026-12-03 02:44:13,870 INFO kincp.run: done GBLUP__wheatG__GPE__R1__dedup__1 1.2s
+2026-12-03 02:44:14,258 INFO kincp.run: done GBLUP__wheatG__GPE__R1__explore__1 1.7s
+2026-12-03 02:44:15,207 INFO kincp.run: done GBLUP__wheatG__GPE__R2g__competitor__1 2.0s
+2026-12-03 02:44:15,269 INFO kincp.run: done GBLUP__wheatG__GPE__R2g__explore__1 1.9s
+2026-12-03 02:44:15,494 INFO kincp.run: done GBLUP__wheatG__GPE__R2g__dedup__1 1.6s
+2026-12-03 02:44:40,188 INFO kincp.run: running 180 jobs (full) with 4 workers
+2026-12-03 02:44:41,678 INFO kincp.run: skip sim__maize__h0.2__q10__r1__R1
+2026-12-03 02:44:41,741 INFO kincp.run: skip sim__maize__h0.2__q10__r3__R1
+2026-12-03 02:44:41,746 INFO kincp.run: skip sim__maize__h0.2__q10__r3__R2g
+2026-12-03 02:44:41,747 INFO kincp.run: skip sim__maize__h0.2__q10__r4__R1
+2026-12-03 02:44:41,747 INFO kincp.run: skip sim__maize__h0.2__q10__r4__R2g
+2026-12-03 02:44:41,747 INFO kincp.run: skip sim__maize__h0.2__q10__r5__R1
+2026-12-03 02:44:41,747 INFO kincp.run: skip sim__maize__h0.2__q10__r5__R2g
+2026-12-03 02:44:41,747 INFO kincp.run: skip sim__maize__h0.2__q1000__r1__R1
+2026-12-03 02:44:41,747 INFO kincp.run: skip sim__maize__h0.2__q1000__r1__R2g
+2026-12-03 02:44:41,747 INFO kincp.run: skip sim__maize__h0.2__q1000__r2__R1
+2026-12-03 02:44:41,747 INFO kincp.run: skip sim__maize__h0.2__q1000__r2__R2g
+2026-12-03 02:44:41,747 INFO kincp.run: skip sim__maize__h0.2__q1000__r3__R1
+2026-12-03 02:44:41,747 INFO kincp.run: skip sim__maize__h0.2__q1000__r3__R2g
+2026-12-03 02:44:41,757 INFO kincp.run: skip sim__maize__h0.2__q1000__r4__R1
+2026-12-03 02:44:41,758 INFO kincp.run: skip sim__maize__h0.2__q1000__r4__R2g
+2026-12-03 02:44:41,758 INFO kincp.run: skip sim__maize__h0.2__q1000__r5__R1
+2026-12-03 02:44:41,758 INFO kincp.run: skip sim__maize__h0.2__q1000__r5__R2g
+2026-12-03 02:44:41,758 INFO kincp.run: skip sim__maize__h0.5__q10__r1__R1
+2026-12-03 02:44:41,758 INFO kincp.run: skip sim__maize__h0.5__q10__r1__R2g
+2026-12-03 02:44:41,758 INFO kincp.run: skip sim__maize__h0.5__q10__r2__R1
+2026-12-03 02:44:41,758 INFO kincp.run: skip sim__maize__h0.2__q10__r2__R1
+2026-12-03 02:44:41,758 INFO kincp.run: skip sim__maize__h0.5__q10__r2__R2g
+2026-12-03 02:44:41,779 INFO kincp.run: skip sim__maize__h0.5__q10__r3__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q10__r3__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q10__r4__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q10__r4__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q10__r5__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q10__r5__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q1000__r1__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q1000__r1__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q1000__r2__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q1000__r2__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q1000__r3__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q1000__r3__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.2__q10__r1__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q1000__r4__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q1000__r4__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q1000__r5__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.5__q1000__r5__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q10__r1__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q10__r1__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q10__r2__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q10__r2__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q10__r3__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q10__r3__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q10__r4__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q10__r4__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q10__r5__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q10__r5__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q1000__r1__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q1000__r1__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q1000__r2__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q1000__r2__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q1000__r3__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q1000__r3__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q1000__r4__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q1000__r4__R2g
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q1000__r5__R1
+2026-12-03 02:44:41,780 INFO kincp.run: skip sim__maize__h0.8__q1000__r5__R2g
+2026-12-03 02:44:41,827 INFO kincp.run: skip sim__pig__h0.2__q10__r3__R1
+2026-12-03 02:44:41,834 INFO kincp.run: skip sim__pig__h0.2__q10__r3__R2g
+2026-12-03 02:44:41,834 INFO kincp.run: skip sim__pig__h0.2__q10__r4__R1
+2026-12-03 02:44:41,834 INFO kincp.run: skip sim__pig__h0.2__q10__r4__R2g
+2026-12-03 02:44:41,834 INFO kincp.run: skip sim__pig__h0.2__q10__r5__R1
+2026-12-03 02:44:41,834 INFO kincp.run: skip sim__pig__h0.2__q10__r5__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.2__q1000__r1__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.2__q1000__r1__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.2__q1000__r2__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.2__q1000__r2__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.2__q1000__r3__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.2__q1000__r3__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.2__q1000__r4__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.2__q1000__r4__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.2__q1000__r5__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.2__q1000__r5__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q10__r1__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q10__r1__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q10__r2__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q10__r2__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q10__r3__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q10__r3__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q10__r4__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q10__r4__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q10__r5__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q10__r5__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q1000__r1__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q1000__r1__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q1000__r2__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q1000__r2__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q1000__r3__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q1000__r3__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q1000__r4__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q1000__r4__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q1000__r5__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.5__q1000__r5__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q10__r1__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q10__r1__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q10__r2__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q10__r2__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q10__r3__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q10__r3__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q10__r4__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q10__r4__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q10__r5__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q10__r5__R2g
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q1000__r1__R1
+2026-12-03 02:44:41,835 INFO kincp.run: skip sim__pig__h0.8__q1000__r1__R2g
+2026-12-03 02:44:41,849 INFO kincp.run: skip sim__pig__h0.8__q1000__r2__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pig__h0.8__q1000__r2__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pig__h0.8__q1000__r3__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pig__h0.8__q1000__r3__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pig__h0.8__q1000__r4__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pig__h0.8__q1000__r4__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pig__h0.8__q1000__r5__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pig__h0.8__q1000__r5__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q10__r1__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q10__r1__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q10__r2__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q10__r2__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q10__r3__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q10__r3__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q10__r4__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q10__r4__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q10__r5__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q10__r5__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q1000__r1__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q1000__r1__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q1000__r2__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q1000__r2__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q1000__r3__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q1000__r3__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q1000__r4__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q1000__r4__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q1000__r5__R1
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.2__q1000__r5__R2g
+2026-12-03 02:44:41,850 INFO kincp.run: skip sim__pine__h0.5__q10__r1__R1
+2026-12-03 02:44:41,851 INFO kincp.run: skip sim__pine__h0.5__q10__r1__R2g
+2026-12-03 02:44:41,851 INFO kincp.run: skip sim__pine__h0.5__q10__r2__R1
+2026-12-03 02:44:41,851 INFO kincp.run: skip sim__pine__h0.5__q10__r2__R2g
+2026-12-03 02:44:41,861 INFO kincp.run: skip sim__pine__h0.5__q10__r3__R1
+2026-12-03 02:44:41,862 INFO kincp.run: skip sim__pine__h0.5__q10__r3__R2g
+2026-12-03 02:44:41,862 INFO kincp.run: skip sim__pine__h0.5__q10__r4__R1
+2026-12-03 02:44:41,862 INFO kincp.run: skip sim__pine__h0.5__q10__r4__R2g
+2026-12-03 02:44:41,862 INFO kincp.run: skip sim__pine__h0.5__q10__r5__R1
+2026-12-03 02:44:41,862 INFO kincp.run: skip sim__pine__h0.5__q10__r5__R2g
+2026-12-03 02:44:41,862 INFO kincp.run: skip sim__pine__h0.5__q1000__r1__R1
+2026-12-03 02:44:41,873 INFO kincp.run: skip sim__pine__h0.5__q1000__r1__R2g
+2026-12-03 02:44:41,881 INFO kincp.run: skip sim__pine__h0.5__q1000__r2__R2g
+2026-12-03 02:44:41,885 INFO kincp.run: skip sim__pine__h0.5__q1000__r2__R1
+2026-12-03 02:44:41,885 INFO kincp.run: skip sim__pine__h0.5__q1000__r3__R1
+2026-12-03 02:44:41,885 INFO kincp.run: skip sim__pine__h0.5__q1000__r3__R2g
+2026-12-03 02:44:41,886 INFO kincp.run: skip sim__pine__h0.5__q1000__r4__R1
+2026-12-03 02:44:41,886 INFO kincp.run: skip sim__pine__h0.5__q1000__r4__R2g
+2026-12-03 02:44:41,886 INFO kincp.run: skip sim__pine__h0.5__q1000__r5__R1
+2026-12-03 02:44:41,891 INFO kincp.run: skip sim__pine__h0.5__q1000__r5__R2g
+2026-12-03 02:44:41,892 INFO kincp.run: skip sim__pine__h0.8__q10__r1__R1
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q10__r1__R2g
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q10__r2__R1
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q10__r2__R2g
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q10__r3__R1
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q10__r3__R2g
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q10__r4__R1
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__maize__h0.2__q10__r2__R2g
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q10__r4__R2g
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q10__r5__R1
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q10__r5__R2g
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q1000__r1__R1
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q1000__r1__R2g
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q1000__r2__R1
+2026-12-03 02:44:41,893 INFO kincp.run: skip sim__pine__h0.8__q1000__r2__R2g
+2026-12-03 02:44:41,908 INFO kincp.run: skip sim__pine__h0.8__q1000__r3__R1
+2026-12-03 02:44:41,908 INFO kincp.run: skip sim__pine__h0.8__q1000__r3__R2g
+2026-12-03 02:44:41,908 INFO kincp.run: skip sim__pine__h0.8__q1000__r4__R1
+2026-12-03 02:44:41,908 INFO kincp.run: skip sim__pine__h0.8__q1000__r4__R2g
+2026-12-03 02:44:41,908 INFO kincp.run: skip sim__pine__h0.8__q1000__r5__R1
+2026-12-03 02:44:41,908 INFO kincp.run: skip sim__pine__h0.8__q1000__r5__R2g
+2026-12-03 02:44:54,537 INFO kincp.run: skip sim__pig__h0.2__q10__r1__R1
+2026-12-03 02:44:54,538 INFO kincp.run: done sim__pig__h0.2__q10__r1__R2g 12.7s
+2026-12-03 02:44:54,538 INFO kincp.run: skip sim__pig__h0.2__q10__r2__R1
+2026-12-03 02:44:54,538 INFO kincp.run: skip sim__pig__h0.2__q10__r2__R2g

@@ -1,4 +1,10 @@
 {
+  "GBLUP|R1|Bayes-GBLUP": {
+    "cond_err_maxkin": 0.024001718386113282,
+    "worst_maxkin": 0.8775682258290649,
+    "cov_low_kin": 0.9168216291868564,
+    "cov_high_kin": 0.912156624885654
+  },
   "GBLUP|R1|CV+": {
     "cond_err_maxkin": 0.02598361211529289,
     "worst_maxkin": 0.8695645217429191,
@@ -41,6 +47,12 @@
     "cov_low_kin": 0.8918792815343441,
     "cov_high_kin": 0.9209266315231681
   },
+  "GBLUP|R1|KinCP-LCP": {
+    "cond_err_maxkin": 0.02183170034129264,
+    "worst_maxkin": 0.8700874161474189,
+    "cov_low_kin": 0.9110827263203651,
+    "cov_high_kin": 0.9023376492620274
+  },
   "GBLUP|R1|NormCP": {
     "cond_err_maxkin": 0.020593906169458418,
     "worst_maxkin": 0.8711196816527647,
@@ -53,55 +65,133 @@
     "cov_low_kin": 0.8943992505359147,
     "cov_high_kin": 0.91781338577899
   },
+  "GBLUP|R2|Bayes-GBLUP": {
+    "cond_err_maxkin": 0.045502702696935286,
+    "worst_maxkin": 0.8454704374248104,
+    "cov_low_kin": 0.9039517969947614,
+    "cov_high_kin": 0.8974697001371564
+  },
   "GBLUP|R2|CV+": {
+    "cond_err_maxkin": 0.05880341351136906,
+    "worst_maxkin": 0.797826528167853,
+    "cov_low_kin": 0.8608698603944566,
+    "cov_high_kin": 0.8719721915228299
+  },
+  "GBLUP|R2|CalPred-style": {
+    "cond_err_maxkin": 0.034047694540240696,
+    "worst_maxkin": 0.8581125205034316,
+    "cov_low_kin": 0.9137268232323773,
+    "cov_high_kin": 0.8967854343270396
+  },
+  "GBLUP|R2|CalPred-style(rand)": {
+    "cond_err_maxkin": 0.05698098775431231,
+    "worst_maxkin": 0.8196958002246664,
+    "cov_low_kin": 0.8767495529636381,
+    "cov_high_kin": 0.8886205917069453
+  },
+  "GBLUP|R2|Gauss-PEV": {
+    "cond_err_maxkin": 0.04559515268321691,
+    "worst_maxkin": 0.8436679989605053,
+    "cov_low_kin": 0.9006290077265692,
+    "cov_high_kin": 0.8931175895848035
+  },
+  "GBLUP|R2|Gauss-homosc": {
+    "cond_err_maxkin": 0.06477263244779913,
+    "worst_maxkin": 0.7905300281135633,
+    "cov_low_kin": 0.8514781985802645,
+    "cov_high_kin": 0.8665188355603609
+  },
+  "GBLUP|R2|KinCP": {
+    "cond_err_maxkin": 0.03381201733394394,
+    "worst_maxkin": 0.8552323108957807,
+    "cov_low_kin": 0.9186476783214528,
+    "cov_high_kin": 0.8894946659444424
+  },
+  "GBLUP|R2|KinCP-ABC": {
+    "cond_err_maxkin": 0.0635577467646475,
+    "worst_maxkin": 0.7894567748107414,
+    "cov_low_kin": 0.8519626440747502,
+    "cov_high_kin": 0.8611422235050216
+  },
+  "GBLUP|R2|KinCP-LCP": {
+    "cond_err_maxkin": 0.034236698097249434,
+    "worst_maxkin": 0.8532868610570093,
+    "cov_low_kin": 0.9179339172177373,
+    "cov_high_kin": 0.8878425002832745
+  },
+  "GBLUP|R2|NormCP": {
+    "cond_err_maxkin": 0.04632930689131016,
+    "worst_maxkin": 0.847029124383423,
+    "cov_low_kin": 0.90158057201291,
+    "cov_high_kin": 0.8874094353203691
+  },
+  "GBLUP|R2|SCP": {
+    "cond_err_maxkin": 0.06376553707431336,
+    "worst_maxkin": 0.8006652337596419,
+    "cov_low_kin": 0.8545025802461906,
+    "cov_high_kin": 0.8589780001811582
+  },
+  "GBLUP|R2k5|Bayes-GBLUP": {
+    "cond_err_maxkin": 0.04679845129082383,
+    "worst_maxkin": 0.8292203292134901,
+    "cov_low_kin": 0.888979828050721,
+    "cov_high_kin": 0.8759656466946079
+  },
+  "GBLUP|R2k5|CV+": {
     "cond_err_maxkin": 0.07593320809124644,
     "worst_maxkin": 0.7676910810657797,
     "cov_low_kin": 0.8289251729170836,
     "cov_high_kin": 0.8392379312723993
   },
-  "GBLUP|R2|CalPred-style": {
+  "GBLUP|R2k5|CalPred-style": {
     "cond_err_maxkin": 0.03667501754157049,
     "worst_maxkin": 0.8420687357192991,
     "cov_low_kin": 0.8972310159156943,
     "cov_high_kin": 0.8853140761936292
   },
-  "GBLUP|R2|CalPred-style(rand)": {
+  "GBLUP|R2k5|CalPred-style(rand)": {
     "cond_err_maxkin": 0.05824773219944581,
     "worst_maxkin": 0.8039261251354328,
     "cov_low_kin": 0.8664014574330836,
     "cov_high_kin": 0.8631158589700553
   },
-  "GBLUP|R2|Gauss-PEV": {
+  "GBLUP|R2k5|Gauss-PEV": {
     "cond_err_maxkin": 0.04977195059700273,
     "worst_maxkin": 0.8218302767897993,
     "cov_low_kin": 0.8862173818001265,
     "cov_high_kin": 0.8675686971186959
   },
-  "GBLUP|R2|Gauss-homosc": {
+  "GBLUP|R2k5|Gauss-homosc": {
     "cond_err_maxkin": 0.08596012568854978,
     "worst_maxkin": 0.7589517338190347,
     "cov_low_kin": 0.8186784917660531,
     "cov_high_kin": 0.8337445952882646
   },
-  "GBLUP|R2|KinCP": {
+  "GBLUP|R2k5|KinCP": {
     "cond_err_maxkin": 0.03228367721021109,
     "worst_maxkin": 0.8490644747022983,
     "cov_low_kin": 0.8994331921849105,
     "cov_high_kin": 0.8865704303467173
   },
-  "GBLUP|R2|KinCP-ABC": {
+  "GBLUP|R2k5|KinCP-ABC": {
     "cond_err_maxkin": 0.08327560218163803,
     "worst_maxkin": 0.7581866615195657,
     "cov_low_kin": 0.8177323019649919,
     "cov_high_kin": 0.8313502104660561
   },
-  "GBLUP|R2|NormCP": {
+  "GBLUP|R2k5|KinCP-LCP": {
+    "cond_err_maxkin": 0.03293646978131884,
+    "worst_maxkin": 0.8457377392410274,
+    "cov_low_kin": 0.8980678793199489,
+    "cov_high_kin": 0.8821544751246355
+  },
+  "GBLUP|R2k5|NormCP": {
     "cond_err_maxkin": 0.04522717707176915,
     "worst_maxkin": 0.8310424801035748,
     "cov_low_kin": 0.8901695000466346,
     "cov_high_kin": 0.8697311013451907
   },
-  "GBLUP|R2|SCP": {
+  "GBLUP|R2k5|SCP": {
     "cond_err_maxkin": 0.08180808502242058,
     "worst_maxkin": 0.7615547765186782,
     "cov_low_kin": 0.8200060679456537,
@@ -149,6 +239,12 @@
     "cov_low_kin": 0.8892687798506241,
     "cov_high_kin": 0.9294621774566963
   },
+  "GBLUP|R3|KinCP-LCP": {
+    "cond_err_maxkin": 0.017085270295843138,
+    "worst_maxkin": 0.8753378968594561,
+    "cov_low_kin": 0.902929350974688,
+    "cov_high_kin": 0.9063786125668822
+  },
   "GBLUP|R3|NormCP": {
     "cond_err_maxkin": 0.020126799420093922,
     "worst_maxkin": 0.8915054219059989,
@@ -161,101 +257,59 @@
     "cov_low_kin": 0.8989895805372248,
     "cov_high_kin": 0.9313348875878721
   },
-  "LightGBM|R1|CV+": {
-    "cond_err_maxkin": 0.03383313501427194,
-    "worst_maxkin": 0.8789633294238167,
-    "cov_low_kin": 0.9100092880235667,
-    "cov_high_kin": 0.9362607015595353
-  },
-  "LightGBM|R1|CalPred-style": {
-    "cond_err_maxkin": 0.029207301512121364,
-    "worst_maxkin": 0.8628454575363579,
-    "cov_low_kin": 0.9211362579729018,
-    "cov_high_kin": 0.8859302263102931
-  },
-  "LightGBM|R1|CalPred-style(rand)": {
-    "cond_err_maxkin": 0.027431348923339406,
-    "worst_maxkin": 0.8589160773436697,
-    "cov_low_kin": 0.9166412767341628,
-    "cov_high_kin": 0.8861738099104082
-  },
-  "LightGBM|R1|Gauss-homosc": {
-    "cond_err_maxkin": 0.03199597532306799,
-    "worst_maxkin": 0.8636859145163456,
-    "cov_low_kin": 0.9014089286218161,
-    "cov_high_kin": 0.9191343196940158
-  },
-  "LightGBM|R1|KinCP": {
-    "cond_err_maxkin": 0.027503804196482726,
-    "worst_maxkin": 0.8662400542776856,
-    "cov_low_kin": 0.9176978787569917,
-    "cov_high_kin": 0.8956188600421178
-  },
-  "LightGBM|R1|KinCP-ABC": {
-    "cond_err_maxkin": 0.030510835122830277,
-    "worst_maxkin": 0.8604903264796961,
-    "cov_low_kin": 0.8963048613720175,
-    "cov_high_kin": 0.9148694064764319
-  },
-  "LightGBM|R1|NormCP": {
-    "cond_err_maxkin": 0.029699267914317096,
-    "worst_maxkin": 0.8531636617350923,
-    "cov_low_kin": 0.908476805343133,
-    "cov_high_kin": 0.8935299554289962
-  },
-  "LightGBM|R1|SCP": {
-    "cond_err_maxkin": 0.03407116281899712,
-    "worst_maxkin": 0.8476690829446392,
-    "cov_low_kin": 0.884775650805171,
-    "cov_high_kin": 0.908293035584957
-  },
   "LightGBM|R2|CV+": {
-    "cond_err_maxkin": 0.07818647031473722,
-    "worst_maxkin": 0.7775167540908877,
-    "cov_low_kin": 0.8315814631762017,
-    "cov_high_kin": 0.8538779432616063
+    "cond_err_maxkin": 0.060166313203689134,
+    "worst_maxkin": 0.8145806751368444,
+    "cov_low_kin": 0.8551702834909631,
+    "cov_high_kin": 0.8699631611536203
   },
   "LightGBM|R2|CalPred-style": {
-    "cond_err_maxkin": 0.038177875128049515,
-    "worst_maxkin": 0.8376153845967778,
-    "cov_low_kin": 0.898997983443694,
-    "cov_high_kin": 0.8894732584049235
+    "cond_err_maxkin": 0.034655393125744345,
+    "worst_maxkin": 0.8604518529719397,
+    "cov_low_kin": 0.9044846818325887,
+    "cov_high_kin": 0.8843543138243314
   },
   "LightGBM|R2|CalPred-style(rand)": {
-    "cond_err_maxkin": 0.06516802439339638,
-    "worst_maxkin": 0.7826896843225933,
-    "cov_low_kin": 0.8596661422413011,
-    "cov_high_kin": 0.8697838155760393
+    "cond_err_maxkin": 0.057347869192160665,
+    "worst_maxkin": 0.8233196664950936,
+    "cov_low_kin": 0.8658495418344329,
+    "cov_high_kin": 0.8733297763615697
   },
   "LightGBM|R2|Gauss-homosc": {
-    "cond_err_maxkin": 0.09321760457359556,
-    "worst_maxkin": 0.7459907707471326,
-    "cov_low_kin": 0.802753020398371,
-    "cov_high_kin": 0.8283568037166178
+    "cond_err_maxkin": 0.07022718135218463,
+    "worst_maxkin": 0.7982577402475141,
+    "cov_low_kin": 0.8340221452212081,
+    "cov_high_kin": 0.8541811024853526
   },
   "LightGBM|R2|KinCP": {
-    "cond_err_maxkin": 0.03489678506382025,
-    "worst_maxkin": 0.8441595088409435,
-    "cov_low_kin": 0.9022614016663004,
-    "cov_high_kin": 0.8905543233585126
+    "cond_err_maxkin": 0.03729666563959656,
+    "worst_maxkin": 0.8555422576536507,
+    "cov_low_kin": 0.9098979684446592,
+    "cov_high_kin": 0.8855732810602067
   },
   "LightGBM|R2|KinCP-ABC": {
-    "cond_err_maxkin": 0.09007872371039635,
-    "worst_maxkin": 0.7467757000849365,
-    "cov_low_kin": 0.8077115024504634,
-    "cov_high_kin": 0.831435625198092
+    "cond_err_maxkin": 0.06977187942942195,
+    "worst_maxkin": 0.7946373483403646,
+    "cov_low_kin": 0.8286229841516614,
+    "cov_high_kin": 0.8534429148093287
+  },
+  "LightGBM|R2|KinCP-LCP": {
+    "cond_err_maxkin": 0.03822112829667746,
+    "worst_maxkin": 0.8516554335095714,
+    "cov_low_kin": 0.9081029390087847,
+    "cov_high_kin": 0.8808112137930377
   },
   "LightGBM|R2|NormCP": {
-    "cond_err_maxkin": 0.06014288337508397,
-    "worst_maxkin": 0.8115031656903743,
-    "cov_low_kin": 0.8791712758266592,
-    "cov_high_kin": 0.8712583872104925
+    "cond_err_maxkin": 0.05639272784291384,
+    "worst_maxkin": 0.8367667777413439,
+    "cov_low_kin": 0.8883544459527848,
+    "cov_high_kin": 0.8784806964248781
   },
   "LightGBM|R2|SCP": {
-    "cond_err_maxkin": 0.0912768293463204,
-    "worst_maxkin": 0.7509009956555055,
-    "cov_low_kin": 0.8191373442281498,
-    "cov_high_kin": 0.8306211935191311
+    "cond_err_maxkin": 0.08165895578685327,
+    "worst_maxkin": 0.7800512137201908,
+    "cov_low_kin": 0.8396834975158515,
+    "cov_high_kin": 0.847634994264625
   },
   "RKHS|R1|CV+": {
     "cond_err_maxkin": 0.027558198647416196,
@@ -293,6 +347,12 @@
     "cov_low_kin": 0.8986258875577344,
     "cov_high_kin": 0.9189249678485658
   },
+  "RKHS|R1|KinCP-LCP": {
+    "cond_err_maxkin": 0.02552415102420592,
+    "worst_maxkin": 0.8620084929756183,
+    "cov_low_kin": 0.9139506467869492,
+    "cov_high_kin": 0.8950052184284129
+  },
   "RKHS|R1|NormCP": {
     "cond_err_maxkin": 0.02436686358155966,
     "worst_maxkin": 0.8644686572702258,
@@ -306,51 +366,57 @@
     "cov_high_kin": 0.9157524740219046
   },
   "RKHS|R2|CV+": {
-    "cond_err_maxkin": 0.08645497192907842,
-    "worst_maxkin": 0.7586738693318349,
-    "cov_low_kin": 0.8251843148927723,
-    "cov_high_kin": 0.8282573472173861
+    "cond_err_maxkin": 0.06393780693203575,
+    "worst_maxkin": 0.7922832797078566,
+    "cov_low_kin": 0.8543320191120154,
+    "cov_high_kin": 0.8647970982917842
   },
   "RKHS|R2|CalPred-style": {
-    "cond_err_maxkin": 0.03654511967130835,
-    "worst_maxkin": 0.8434358556863922,
-    "cov_low_kin": 0.9042969299611653,
-    "cov_high_kin": 0.8856413289657364
+    "cond_err_maxkin": 0.03330581085768681,
+    "worst_maxkin": 0.8629455162546348,
+    "cov_low_kin": 0.9154284771315374,
+    "cov_high_kin": 0.8987398043195186
   },
   "RKHS|R2|CalPred-style(rand)": {
-    "cond_err_maxkin": 0.06386413228839427,
-    "worst_maxkin": 0.7931561936393833,
-    "cov_low_kin": 0.8675221229263214,
-    "cov_high_kin": 0.8537310354456946
+    "cond_err_maxkin": 0.05719576088539078,
+    "worst_maxkin": 0.8165889602917575,
+    "cov_low_kin": 0.8770857537443719,
+    "cov_high_kin": 0.8885380073363108
   },
   "RKHS|R2|Gauss-homosc": {
-    "cond_err_maxkin": 0.09153741250584825,
-    "worst_maxkin": 0.7543038384651801,
-    "cov_low_kin": 0.8215857118430921,
-    "cov_high_kin": 0.8275632108461495
+    "cond_err_maxkin": 0.0678174895079633,
+    "worst_maxkin": 0.791382216143362,
+    "cov_low_kin": 0.8551546346520765,
+    "cov_high_kin": 0.8627214225073695
   },
   "RKHS|R2|KinCP": {
-    "cond_err_maxkin": 0.034652819575326836,
-    "worst_maxkin": 0.8409765377050179,
-    "cov_low_kin": 0.8995553092437868,
-    "cov_high_kin": 0.875569437197086
+    "cond_err_maxkin": 0.034102077654403505,
+    "worst_maxkin": 0.8525856925828004,
+    "cov_low_kin": 0.9173470687661899,
+    "cov_high_kin": 0.8888321302231154
   },
   "RKHS|R2|KinCP-ABC": {
-    "cond_err_maxkin": 0.09068899099097759,
-    "worst_maxkin": 0.7511548901799503,
-    "cov_low_kin": 0.8198611218746313,
-    "cov_high_kin": 0.823619388216807
+    "cond_err_maxkin": 0.06593196744823672,
+    "worst_maxkin": 0.7897782535011039,
+    "cov_low_kin": 0.8547988038931201,
+    "cov_high_kin": 0.8593135010086064
+  },
+  "RKHS|R2|KinCP-LCP": {
+    "cond_err_maxkin": 0.034507459534500406,
+    "worst_maxkin": 0.8505777684701831,
+    "cov_low_kin": 0.916387516019057,
+    "cov_high_kin": 0.8880617244221498
   },
   "RKHS|R2|NormCP": {
-    "cond_err_maxkin": 0.054285644147333244,
-    "worst_maxkin": 0.8197359386948676,
-    "cov_low_kin": 0.8873763784847842,
-    "cov_high_kin": 0.8679795449119357
+    "cond_err_maxkin": 0.0476141267661355,
+    "worst_maxkin": 0.8418203540277692,
+    "cov_low_kin": 0.8928838354706895,
+    "cov_high_kin": 0.8881086157461069
   },
   "RKHS|R2|SCP": {
-    "cond_err_maxkin": 0.08648210966042476,
-    "worst_maxkin": 0.7532334098678266,
-    "cov_low_kin": 0.8274894691669715,
-    "cov_high_kin": 0.8311150975375238
+    "cond_err_maxkin": 0.06869902938807922,
+    "worst_maxkin": 0.7859661497089306,
+    "cov_low_kin": 0.8477394973863115,
+    "cov_high_kin": 0.8597088919706676
   }
 }

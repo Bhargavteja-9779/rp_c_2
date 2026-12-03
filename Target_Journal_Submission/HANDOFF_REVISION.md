@@ -17,39 +17,27 @@ Branch: `claude/serene-allen-xw9uqp`. Status on 2026-12-02 21:31 UTC.
   tables.json, figures.json, text_tokens.json (abstract, article summary), response.md, cover_letter.md.
   Supplement sources: `supplementary/S_revision_supplement.md` and `supplementary/S9_deviations.md` (D8 added).
 
-## Not done
-The full experiment run (603 jobs) was interrupted at the start. No new results exist yet.
-
-## Steps to finish (run from `Target_Journal_Submission/code`)
-1. Install the environment.
-   - `pip install markdown`
-   - `apt-get install -y libreoffice-math`, needed so LibreOffice renders the equations.
-   - R needs BGLR from cran.r-project.org.
-   - pandoc, soffice and pdftotext are required.
-2. Prepare the data and run the experiments.
-   - `PYTHONPATH=src python3 scripts/prepare_data.py`. It downloads from Zenodo.
-   - `PYTHONPATH=src nohup python3 experiments/run_experiments.py --mode full --n-jobs 4 &`. This takes about 3-4 h. Jobs whose results already exist are skipped.
-3. Build the results.
-   - `PYTHONPATH=src python3 scripts/aggregate.py full`
-   - `secondary_analyses.py`
-   - `make_figures.py`
-   - `make_tables.py`
-   - `key_numbers_rev.py`
-4. Check the wording of `04_results.md` and `05_discussion.md` against `results/key_numbers_rev.json`. Several sentences were written from expected directions. Check in particular:
-   - the R2k5 conclusions;
-   - the pine small clusters;
-   - the group heterogeneity;
-   - that KinCP has the lowest conditional error;
-   - the comparison against the Bayesian intervals.
-
-   Then check that the abstract is at most 250 words.
-5. Build the documents.
-   - `python3 scripts/build_revision.py`
-   - `python3 scripts/build_letters.py`
-   - `python3 scripts/package_supplement.py`
-
-   Then inspect the DOCX and PDF renders.
-6. Copy Fig1–Fig8 (PDF/PNG) as separate figure files, then commit and push.
+## Completed 2026-12-03 (revision run and documents)
+- Full run: 603/603 jobs, no errors (BGLR 1.1.4; network: zenodo.org, cran.r-project.org). One simulation job hit a
+  race on the genotype cache (X.npy); `load_X` now writes atomically and the job was re-run.
+- Results rebuilt (aggregate, secondary analyses, figures, tables, `results/key_numbers_rev.json`).
+- Text checked against the numbers. Changes made where the results did not support the draft wording:
+  * paired tests vs CV+/SCP under R2 are not significant after Holm (P = 0.082 / 0.104): Results, Abstract and
+    response (R1 point 5) now say the mean difference is large but varies between traits;
+  * CalPred-style on pool A ties KinCP under R2 (0.037): "lowest error" claims qualified;
+  * KinCP is ~nominal in the least-related quintile on average (0.898); only the per-unit worst quintile is below
+    nominal: Results, Discussion and Limitations corrected;
+  * ablation: removing normalisation slightly lowered the R2 error; text now says B and C are partly
+    interchangeable once pool A is present;
+  * CalPred-style random pool not significantly worse (P = 0.220); LightGBM vs CV+ not significant (P = 0.651);
+  * pine small clusters reported from the data (1, 2 and 14 trees); group contrast described per dataset;
+  * BGLR timing taken from R1 (no cached draws); n_bayes_fits = distinct training sets fitted (782);
+  * Table 3 caption: Holm adjustment is over 9 alternatives x 2 regimes (18 tests).
+  * Abstract 249 words.
+- Built: `manuscript/Revised_Manuscript_clean.docx` (+ PDF render), `Revised_Manuscript_marked.docx`,
+  `Response_to_Reviewers.docx/.md` (35 line references), `Cover_Letter_Revision.docx/.md`,
+  `supplementary/File_S1.pdf`, `File_S2_supplementary_tables.xlsx`, `File_S3_code.zip`,
+  `manuscript/revision_figures/Figure1-8 (PDF, PNG)`.
 
 ## Authors must check
 - DOIs of the 7 new references (`supplementary/citations/manual_refs.json`).

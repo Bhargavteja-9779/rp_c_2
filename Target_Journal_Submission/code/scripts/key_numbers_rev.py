@@ -46,6 +46,9 @@ def revision_numbers(s, g, tim, st, audit):
         K[f"grp_size_max_{r['dataset']}"] = str(max(x["size"] for x in held))
         K[f"grp_gw_{r['dataset']}"] = f2(np.mean([x["mean_G_within"] for x in held]))
         K[f"grp_gb_{r['dataset']}"] = f2(np.mean([x["mean_G_between"] for x in held]))
+        small = sorted(x["size"] for x in gr["groups"] if x["group"] not in gr["held_out_groups"])
+        K[f"grp_small_{r['dataset']}"] = ", ".join(map(str, small[:-1])) + (" and " if len(small) > 1 else "") + (str(small[-1]) if small else "none")
+        K[f"grp_nsmall_{r['dataset']}"] = str(len(small))
         K[f"grp_mr_{r['dataset']}"] = f2(np.mean([x["mean_max_std_rel_outside"] for x in held]))
     kk = [ks[d]["k"] for d in ks if d != "oyster"]
     K["grp_k_min"], K["grp_k_max"] = str(min(kk)), str(max(kk))
@@ -60,11 +63,14 @@ def revision_numbers(s, g, tim, st, audit):
         K["h2_bayes_reml_r"] = f2(np.corrcoef(u.h2_bayes, u.h2_reml)[0, 1])
         K["h2_bayes_minus_reml_med"] = f3(float(np.median(u.h2_bayes - u.h2_reml)))
         K["h2_bayes_minus_reml_maxabs"] = f3(float(np.max(np.abs(u.h2_bayes - u.h2_reml))))
-        tb = tim[tim.alpha.isna() & (tim.tag == "main") & (tim.base == "GBLUP")].dropna(subset=["t_bayes"])
+        # timing from R1 only: R2 seeds share outer training sets, so their BGLR draws come from the cache
+        tb = tim[tim.alpha.isna() & (tim.tag == "main") & (tim.base == "GBLUP") & (tim.regime == "R1")].dropna(subset=["t_bayes"])
         K["rt_bayes_med"] = f"{tb.t_bayes.median():.1f}"
         K["rt_bayes_max"] = f"{tb.t_bayes.max():.0f}"
         K["rt_bayes_over_reml"] = f"{(tb.t_bayes / tb.t_outer_fit).median():.0f}"
-        K["n_bayes_fits"] = f"{len(tb):,}"
+        tall = tim[tim.alpha.isna() & (tim.tag == "main") & (tim.base == "GBLUP")].dropna(subset=["t_bayes"])
+        K["rt_bayes_max"] = f"{tall.t_bayes.max():.0f}"     # largest training sets are in R2 (maize)
+        K["n_bayes_fits"] = f"{len(list((RESULTS_DIR / 'bglr_cache').glob('*.npz'))):,}"   # distinct training sets
     # calibrated-level (Guan 2023) tau
     for reg in ["R1", "R2"]:
         t2 = tim[tim.alpha.notna() & (tim.alpha == 0.10) & (tim.tag == "main") & (tim.base == "GBLUP") & (tim.regime == reg)]
