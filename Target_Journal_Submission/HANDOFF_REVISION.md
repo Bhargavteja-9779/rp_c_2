@@ -39,6 +39,15 @@ Branch: `claude/serene-allen-xw9uqp`. Status on 2026-12-02 21:31 UTC.
   `supplementary/File_S1.pdf`, `File_S2_supplementary_tables.xlsx`, `File_S3_code.zip`,
   `manuscript/revision_figures/Figure1-8 (PDF, PNG)`.
 
+## Pre-submission pass (2026-12-03, after independent review)
+- Interval-score, KinCP-LCP guarantee (now "approximate"), comparator list, mass-floor, ablation (why B is kept),
+  Bayes-vs-PEV P-value, simulation by QTL, k = 10 boundary in 5 datasets, inner k = 5 rationale, pre-specification
+  wording, group CV+ P and over-coverage, LightGBM units, abstract ranges/regime: all revised in the text.
+- Supplementary figures renumbered S1-S7 in order of first citation; main figures/tables cited in order.
+- References: page ranges, LNCS volume, Ahlinder volume, Sun et al. empty author, "Pinus taeda L.", "Genetics".
+- 7 new DOIs verified on Crossref. Response: timing sentence removed; signatures as in the original cover letter.
+- build_letters: bare page numbers no longer break anchor matching (33 anchors).
+
 ## Authors must check
 - DOIs of the 7 new references (`supplementary/citations/manual_refs.json`).
 - Author details, the funding statement and the AI disclosure.

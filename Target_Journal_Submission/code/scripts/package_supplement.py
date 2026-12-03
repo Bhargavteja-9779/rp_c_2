@@ -25,32 +25,33 @@ MB = 2 ** 20
 
 
 SUPP_FIGS = [
-    ("Figure S1", "FigS1_group_coverage",
+    ("Figure S2", "FigS1_group_coverage",
      "Coverage of 90% intervals within held-out groups under leave-one-group-out validation (R2; GBLUP). Each point is "
      "one held-out group of one dataset × trait unit, plotted against the group's mean residual (systematic "
      "prediction bias, in phenotypic SD). Groups with larger absolute bias have lower coverage under every method."),
-    ("Figure S2", "FigS2_runtime",
+    ("Figure S5", "FigS2_runtime",
      "Computational cost of KinCP against training-set size (maize genotypes, simulated trait, one CPU thread, three "
      "replicates; mean ± SD). (A) Wall time of one REML-based GBLUP fit, of the two calibration pools and of computing "
      "KinCP intervals for 300 candidates. (B) Peak memory."),
-    ("Figure S3", "FigS3_sensitivity",
+    ("Figure S4", "FigS3_sensitivity",
      "Sensitivity analyses (GBLUP). (A) Relatedness-conditional coverage error of KinCP for bandwidth multipliers "
      "0.25–2, without the mass floor and with floors n_min = 25 and 100. (B) Coverage minus nominal coverage at "
      "1 − α = 0.80, 0.90 and 0.95."),
-    ("Figure S4", "FigS4_error_analysis",
+    ("Figure S6", "FigS4_error_analysis",
      "Error analysis under leave-one-group-out validation (GBLUP): marginal coverage of each unit against (A) the excess "
      "kurtosis of the phenotype and (B) the predictive ability of GBLUP."),
-    ("Figure S5", "FigS5_statistics_forest",
+    ("Figure S1", "FigS5_statistics_forest",
      "Paired comparison of the relatedness-conditional coverage error, alternative minus KinCP (GBLUP; positive values "
      "favour KinCP), under R1, R2 and the pre-specified k = 5 cluster-out regime (R2k5). Median paired differences with "
      "95% bootstrap confidence intervals; asterisks mark Holm-adjusted P < 0.05."),
-    ("Figure S6", "FigS6_selection",
+    ("Figure S7", "FigS6_selection",
      "Interval validity among the top 10% of candidates selected by predicted value (GBLUP): (A) coverage and (B) share "
      "of selected candidates below the lower bound."),
-    ("Figure S7", "FigS7_conditional_coverage_supp",
+    ("Figure S3", "FigS7_conditional_coverage_supp",
      "Coverage by quintile of relatedness under the supplementary regimes: random cross-validation with the training set "
      "halved (R3) and the pre-specified cluster-out regime with k = 5 clusters in every dataset (R2k5), GBLUP."),
 ]
+SUPP_FIGS.sort(key=lambda f: int(f[0].split("S")[1]))   # numbered in order of first citation in the main text
 
 
 def file_s1():

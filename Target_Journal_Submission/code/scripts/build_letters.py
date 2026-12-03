@@ -116,6 +116,8 @@ def resolve(phrase: str, lines: list[tuple[int, str]]) -> int:
     # join consecutive lines so that phrases spanning a line break are found
     flat, starts = "", []
     for no, t in lines:
+        if not t.strip():          # bare page number or empty margin number: no text to match
+            continue
         starts.append((len(flat), no))
         flat += norm(t) + " "
     pos = flat.find(target)

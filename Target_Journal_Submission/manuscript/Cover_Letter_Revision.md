@@ -35,6 +35,6 @@ We hope that the revised manuscript is now suitable for publication in GENETICS.
 
 Sincerely,
 
-| Divya Meena S (corresponding author), on behalf of P N Bhargav Teja and Divya Meena S
-| School of Computer Science and Engineering, Vellore Institute of Technology, Vellore 632014, Tamil Nadu, India
+| Dr Divya Meena Sundaram (Divya Meena S; corresponding author), on behalf of both authors
+| Associate Professor, School of Computer Science and Engineering, Vellore Institute of Technology, Vellore 632014, Tamil Nadu, India
 | E-mail: divyameena.s@vit.ac.in

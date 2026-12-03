@@ -108,6 +108,25 @@ def revision_numbers(s, g, tim, st, audit):
             for key, val in dct.items():
                 tk = f"gs_{tokm.get(m, m)}_{short.get(key, key)}"
                 K[tk] = pfmt(val) if key.startswith("p_") else (str(val) if key == "n_groups" else f3(val))
+    # datasets whose silhouette maximum is at the upper end of the search range (k = 10)
+    names = {"barley": "barley", "bean": "common bean", "lentil": "lentil", "pine": "loblolly pine", "maize": "maize",
+             "pig": "pig", "rice": "rice", "soybean": "soybean", "wheatG": "wheat"}
+    kmax = [names[d] for d in ks if d != "oyster" and ks[d]["k"] == 10]
+    K["grp_n_kmax"] = str(len(kmax))
+    K["grp_kmax_list"] = ", ".join(kmax[:-1]) + " and " + kmax[-1] if len(kmax) > 1 else "".join(kmax)
+    if gs.exists():
+        rhos = [v["spearman_absbias_coverage"] for k, v in gj.items() if k != "bias"]
+        K["gs_rho_min"], K["gs_rho_max"] = f2(min(rhos)), f2(max(rhos))
+        K["gs_n_methods"] = str(len(rhos))
+    # simulation by number of QTL
+    sim = s[(s.tag == "sim") & (s.alpha == 0.10)]
+    for reg in ["R1", "R2"]:
+        for nq in [10, 1000]:
+            for m, tok in [("Gauss-PEV", "pev"), ("KinCP", "kincp")]:
+                v = sim[(sim.regime == reg) & (sim.method == m) & (sim.n_qtl == nq)]
+                if len(v):
+                    K[f"sim_{tok}_{reg}_q{nq}_cov"] = f3(v.coverage.mean())
+                    K[f"sim_{tok}_{reg}_q{nq}_cond"] = f3(v.cond_err.mean())
     K["n_sel_units"] = str(g[["dataset", "trait"]].drop_duplicates().shape[0])
 
 
@@ -204,6 +223,7 @@ def main():
                 K[f"dd_{tok}_{reg}_cond"] = f3(v.cond_err.mean())
     K["dup_pairs_barley"] = f"{next(r for r in audit if r['dataset'] == 'barley')['near_dup_pairs_gt095']:,}"
     K["dup_pairs_soybean"] = f"{next(r for r in audit if r['dataset'] == 'soybean')['near_dup_pairs_gt095']:,}"
+    K["dup_pairs_maize"] = f"{next(r for r in audit if r['dataset'] == 'maize')['near_dup_pairs_gt095']:,}"
     K["dup_pairs_lentil"] = f"{next(r for r in audit if r['dataset'] == 'lentil')['near_dup_pairs_gt095']:,}"
     # sensitivity
     for reg in ["R1", "R2"]:
@@ -227,6 +247,7 @@ def main():
             K[f"rt_{bt}_pool_max"] = f"{(tb.t_pool_rand + tb.t_pool_clus).max():.1f}"
     ti = tim[tim.alpha.notna() & (tim.alpha == 0.10) & (tim.tag == "main")]
     K["rt_interval_max"] = f"{ti.t_interval_all_methods.max():.2f}"
+    K["rt_interval_max_r"] = f"{ti.t_interval_all_methods.max():.0f}"
     tm = t[(t.base == "GBLUP") & (t.dataset == "maize")]
     if len(tm):
         K["rt_maize_fit"] = f"{tm.t_outer_fit.mean():.1f}"

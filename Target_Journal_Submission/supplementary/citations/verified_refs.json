@@ -90,7 +90,7 @@
   "journal": "Biometrics",
   "volume": "31",
   "issue": "2",
-  "pages": "423",
+  "pages": "423-447",
   "type": "journal-article"
  },
  "kang2008": {
@@ -186,7 +186,7 @@
  "quesada2025": {
   "status": "OK",
   "doi": "10.1186/s12864-025-12129-0",
-  "title": "EasyGeSe \u2013 a resource for benchmarking genomic prediction methods",
+  "title": "EasyGeSe – a resource for benchmarking genomic prediction methods",
   "authors": [
    "Quesada-Traver C",
    "Ariza-Suarez D",
@@ -203,10 +203,10 @@
  "resende2012": {
   "status": "OK",
   "doi": "10.1534/genetics.111.137026",
-  "title": "Accuracy of Genomic Selection Methods in a Standard Data Set of Loblolly Pine (<i>Pinus taeda</i>L.)",
+  "title": "Accuracy of Genomic Selection Methods in a Standard Data Set of Loblolly Pine (<i>Pinus taeda</i> L.)",
   "authors": [
    "Resende MFR",
-   "Mu\u00f1oz P",
+   "Muñoz P",
    "Resende MDV",
    "Garrick DJ",
    "Fernando RL",
@@ -245,14 +245,14 @@
   "title": "Genomic Selection in Plant Breeding: Methods, Models, and Perspectives",
   "authors": [
    "Crossa J",
-   "P\u00e9rez-Rodr\u00edguez P",
+   "Pérez-Rodríguez P",
    "Cuevas J",
-   "Montesinos-L\u00f3pez O",
-   "Jarqu\u00edn D",
+   "Montesinos-López O",
+   "Jarquín D",
    "de los Campos G",
-   "Burgue\u00f1o J",
-   "Gonz\u00e1lez-Camacho JM",
-   "P\u00e9rez-Elizalde S",
+   "Burgueño J",
+   "González-Camacho JM",
+   "Pérez-Elizalde S",
    "Beyene Y",
    "Dreisigacker S",
    "Singh R",
@@ -314,8 +314,8 @@
    "Pimplaskar A",
    "Petter E",
    "Boulier K",
-   "Priv\u00e9 F",
-   "Vilhj\u00e1lmsson BJ",
+   "Privé F",
+   "Vilhjálmsson BJ",
    "Olde Loohuis LM",
    "Pasaniuc B"
   ],
@@ -372,9 +372,9 @@
    "Waldmann P"
   ],
   "year": 2026,
-  "journal": "GENETICS",
-  "volume": null,
-  "issue": null,
+  "journal": "Genetics",
+  "volume": "234",
+  "issue": "2",
   "pages": "iyag205",
   "type": "journal-article"
  },
@@ -388,7 +388,7 @@
    "Fournier-Level A"
   ],
   "year": 2025,
-  "journal": "GENETICS",
+  "journal": "Genetics",
   "volume": "229",
   "issue": "3",
   "pages": "iyaf003",
@@ -416,7 +416,7 @@
   "title": "Distribution-Free Predictive Inference for Regression",
   "authors": [
    "Lei J",
-   "G\u2019Sell M",
+   "G’Sell M",
    "Rinaldo A",
    "Tibshirani RJ",
    "Wasserman L"
@@ -434,7 +434,7 @@
   "title": "Predictive inference with the jackknife+",
   "authors": [
    "Barber RF",
-   "Cand\u00e8s EJ",
+   "Candès EJ",
    "Ramdas A",
    "Tibshirani RJ"
   ],
@@ -442,7 +442,7 @@
   "journal": "The Annals of Statistics",
   "volume": "49",
   "issue": "1",
-  "pages": null,
+  "pages": "486-507",
   "type": "journal-article"
  },
  "barber2023": {
@@ -451,7 +451,7 @@
   "title": "Conformal prediction beyond exchangeability",
   "authors": [
    "Barber RF",
-   "Cand\u00e8s EJ",
+   "Candès EJ",
    "Ramdas A",
    "Tibshirani RJ"
   ],
@@ -459,7 +459,7 @@
   "journal": "The Annals of Statistics",
   "volume": "51",
   "issue": "2",
-  "pages": null,
+  "pages": "816-845",
   "type": "journal-article"
  },
  "guan2023": {
@@ -488,7 +488,7 @@
   ],
   "year": 2002,
   "journal": "Lecture Notes in Computer Science",
-  "volume": null,
+  "volume": "2430",
   "issue": null,
   "pages": "345-356",
   "type": "book-chapter"
@@ -500,7 +500,7 @@
   "authors": [
    "Gibbs I",
    "Cherian JJ",
-   "Cand\u00e8s EJ"
+   "Candès EJ"
   ],
   "year": 2025,
   "journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
@@ -565,7 +565,7 @@
   "journal": "Biometrics Bulletin",
   "volume": "1",
   "issue": "6",
-  "pages": "80",
+  "pages": "80-83",
   "type": "journal-article"
  },
  "isidro2015": {
@@ -592,10 +592,10 @@
   "doi": "10.1186/s12864-020-07319-x",
   "title": "A review of deep learning applications for genomic selection",
   "authors": [
-   "Montesinos-L\u00f3pez OA",
-   "Montesinos-L\u00f3pez A",
-   "P\u00e9rez-Rodr\u00edguez P",
-   "Barr\u00f3n-L\u00f3pez JA",
+   "Montesinos-López OA",
+   "Montesinos-López A",
+   "Pérez-Rodríguez P",
+   "Barrón-López JA",
    "Martini JWR",
    "Fajardo-Flores SB",
    "Gaytan-Lugo LS",
@@ -618,7 +618,7 @@
    "Bates S"
   ],
   "year": 2023,
-  "journal": "Foundations and Trends\u00ae in Machine Learning",
+  "journal": "Foundations and Trends® in Machine Learning",
   "volume": "16",
   "issue": "4",
   "pages": "494-591",
@@ -649,7 +649,7 @@
   "journal": "The Annals of Statistics",
   "volume": "7",
   "issue": "1",
-  "pages": null,
+  "pages": "1-26",
   "type": "journal-article"
  },
  "bhattacharyya2024": {
@@ -664,7 +664,7 @@
   "journal": "Electronic Journal of Statistics",
   "volume": "20",
   "issue": "1",
-  "pages": null,
+  "pages": "1171-1199",
   "type": "journal-article"
  },
  "hayes2009": {
@@ -784,7 +784,7 @@
    "Vanrenterghem T",
    "Quesada-Traver C",
    "Yates S",
-   "Ariza-Su\u00e1rez D",
+   "Ariza-Suárez D",
    "Ulrich A",
    "Wyler M",
    "Kick DR",
@@ -798,7 +798,7 @@
    "Kumar R",
    "Timon AJ",
    "Venkatesh R",
-   "Segura Ab\u00e1 K",
+   "Segura Abá K",
    "Chen H",
    "Ranaweera T",
    "Shiu SH",
@@ -817,7 +817,7 @@
    "de Leon N"
   ],
   "year": 2025,
-  "journal": "GENETICS",
+  "journal": "Genetics",
   "volume": "229",
   "issue": "2",
   "pages": "iyae195",
@@ -852,7 +852,7 @@
  "kaler2017": {
   "status": "OK",
   "doi": "10.2135/cropsci2017.03.0160",
-  "title": "Genome\u2010Wide Association Mapping of Carbon Isotope and Oxygen Isotope Ratios in Diverse Soybean Genotypes",
+  "title": "Genome‐Wide Association Mapping of Carbon Isotope and Oxygen Isotope Ratios in Diverse Soybean Genotypes",
   "authors": [
    "Kaler AS",
    "Dhanapal AP",
@@ -875,7 +875,7 @@
   "authors": [
    "Gogna A",
    "Schulthess AW",
-   "R\u00f6der MS",
+   "Röder MS",
    "Ganal MW",
    "Reif JC"
   ],
@@ -894,18 +894,17 @@
    "Sun J",
    "Wang Y",
    "Folkersen L",
-   "Born\u00e9 Y",
+   "Borné Y",
    "Amlien I",
    "Buil A",
    "Orho-Melander M",
-   "B\u00f8rglum AD",
+   "Børglum AD",
    "Hougaard DM",
-   "",
    "Lotta LA",
    "Jones M",
    "Baras A",
    "Melander O",
-   "Engstr\u00f6m G",
+   "Engström G",
    "Werge T",
    "Lage K"
   ],
