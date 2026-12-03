@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kincp.data.easygese import COMMON  # noqa: E402
 from kincp.utils import FIG_DIR, RESULTS_DIR  # noqa: E402
 
-# validated categorical palette (dataviz reference instance, light mode); fixed method -> colour mapping
+# validated categorical palette (dataviz reference instance, light mode); fixed method -> color mapping
 COL = {"KinCP": "#2a78d6", "Gauss-PEV": "#eb6834", "Bayes-GBLUP": "#7a4fa8", "KinCP-LCP": "#0e3f7a", "CalPred-style": "#1baf7a", "CV+": "#eda100",
        "SCP": "#e87ba4", "NormCP": "#008300", "Gauss-homosc": "#4a3aa7", "CalPred-style(rand)": "#e34948",
        "KinCP-ABC": "#e34948"}
@@ -81,12 +81,12 @@ def fig1():
         ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=8, color=INK2, lw=0.8))
 
     box(0, 30, 19, 12, "Genotypes of training\nset T and candidates U\n(GRM, VanRaden)")
-    box(0, 12, 19, 12, "Phenotypes of T\n(standardised with\ntraining statistics)")
+    box(0, 12, 19, 12, "Phenotypes of T\n(standardized with\ntraining statistics)")
     box(23, 21, 17, 12, "Outer fit on T\nREML: $\\sigma^2_g,\\sigma^2_e$\nbase predictor $\\hat y$")
     box(45, 33, 22, 10, "(A) random 5-fold\ncross-fitting in T", fc="#e6effa")
     box(45, 21, 22, 10, "(A) genomic-cluster\n5-fold cross-fitting in T", fc="#e6effa")
     box(45, 6, 22, 11, "Relatedness covariate\n$d_j$ = GBLUP PEV$/\\sigma^2_g$\nw.r.t. training subset", fc="#fdf0e9")
-    box(72, 27, 26, 15, "(B) normalised scores\n$s_i = |r_i| / \\sqrt{\\sigma^2_g d_i+\\sigma^2_e}$\n(C) kernel weights in $\\log d$\n$w_i(j)=\\exp(-\\Delta^2/2h^2)$", fc="#e6effa")
+    box(72, 27, 26, 15, "(B) normalized scores\n$s_i = |r_i| / \\sqrt{\\sigma^2_g d_i+\\sigma^2_e}$\n(C) kernel weights in $\\log d$\n$w_i(j)=\\exp(-\\Delta^2/2h^2)$", fc="#e6effa")
     box(72, 6, 26, 15, "Interval for candidate j:\n$\\hat{y}_j \\pm \\hat{q}_{1-\\alpha}(d_j)\\,\\sqrt{\\sigma^2_g d_j+\\sigma^2_e}$\nweighted conformal quantile\n(test mass at $+\\infty$)", fc="#dfeee5", bold=False)
     arrow(18, 36, 23, 30)
     arrow(18, 18, 23, 24)
@@ -168,7 +168,7 @@ def fig3(s, regs=("R1", "R2"), name="Fig4_conditional_coverage"):
                         ms=4, capsize=1.5, lw=1.4, elinewidth=0.8, label=lab(m))
         ax.axhline(0.9, color=INK2, lw=0.8, ls="--")
         ax.set_xticks(range(1, 6), ["Q1\nclose", "Q2", "Q3", "Q4", "Q5\ndistant"])
-        ax.set_title(REG[reg], fontsize=8, color=INK, loc="left")
+        ax.set_title(f"{chr(97 + list(axes).index(ax))}  {REG[reg]}", fontsize=8, color=INK, loc="left")
         ax.set_xlabel("Quintile of relatedness covariate d")
     axes[0].set_ylabel("Empirical coverage (target 0.90)")
     lo_ = min(0.76, float(np.nanmin([g[f"cov_b{b}"].groupby([g.regime, g.method]).mean().min() for b in range(1, 6)])) - 0.02)
@@ -193,7 +193,7 @@ def fig4(s):
             ax.scatter(mm.coverage, np.arange(len(units)) + (meths.index(m) - 2.5) * 0.11, s=10, color=COL[m],
                        marker=MRK[m], label=lab(m), zorder=3, edgecolors="white", linewidths=0.3)
         ax.axvline(0.9, color=INK2, lw=0.8, ls="--")
-        ax.set_title(REG[reg], fontsize=8, loc="left", color=INK)
+        ax.set_title(f"{chr(97 + list(axes).index(ax))}  {REG[reg]}", fontsize=8, loc="left", color=INK)
         ax.set_xlabel("Marginal coverage")
     axes[0].set_yticks(range(len(units)), units, fontsize=6)
     axes[0].invert_yaxis()
@@ -217,7 +217,7 @@ def fig5(s):
         ax.barh(y, mu, color=[COL["KinCP"] if m == "KinCP" else "#9fbfe6" for m in ab], height=0.62)
         ax.errorbar(mu, y, xerr=[np.array(mu) - ci[:, 0], ci[:, 1] - np.array(mu)], fmt="none", ecolor=INK2, elinewidth=0.8, capsize=1.5)
         ax.set_yticks(y, names)
-        ax.set_title(REG[reg], fontsize=8, loc="left", color=INK)
+        ax.set_title(f"{chr(97 + list(axes).index(ax))}  {REG[reg]}", fontsize=8, loc="left", color=INK)
         ax.set_xlabel("Conditional coverage error (mean over units)")
     axes[0].invert_yaxis()
     fig.tight_layout()
@@ -321,7 +321,7 @@ def fig9(s):
         axes[0].plot(range(len(var)), mu, marker="os"[ri], color=[COL["KinCP"], COL["Gauss-PEV"]][ri], label=REG[reg])
     axes[0].set_xticks(range(len(var)), names, rotation=35, ha="right", fontsize=6.5)
     axes[0].set_ylabel("Conditional coverage error")
-    axes[0].set_title("a  Localisation bandwidth and floor", fontsize=8, loc="left", color=INK)
+    axes[0].set_title("a  Localization bandwidth and floor", fontsize=8, loc="left", color=INK)
     axes[0].legend(fontsize=6.5)
     for m in ["SCP", "CV+", "Gauss-PEV", "CalPred-style", "KinCP"]:
         for ri, reg in enumerate(["R1", "R2"]):
@@ -406,7 +406,7 @@ def fig12():
             if np.isfinite(r.p_holm) and r.p_holm < 0.05:
                 ax.annotate("*", xy=(r.ci_high, yi), xytext=(3, -2), textcoords="offset points", fontsize=9, color=INK)
         ax.axvline(0, color=INK2, lw=0.8, ls="--")
-        ax.set_title(REG[reg], fontsize=8, loc="left", color=INK)
+        ax.set_title(f"{chr(97 + list(axes).index(ax))}  {REG[reg]}", fontsize=8, loc="left", color=INK)
         ax.margins(x=0.12)
     axes[0].set_yticks(range(len(comps)), [lab(c) for c in comps], fontsize=6.5)
     axes[0].invert_yaxis()

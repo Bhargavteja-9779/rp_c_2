@@ -16,7 +16,7 @@ BASELINES = ["Gauss-PEV", "Bayes-GBLUP", "Gauss-homosc", "SCP", "NormCP", "CV+",
              "CalPred-style", "KinCP", "KinCP-LCP"]
 MNAME = {"Bayes-GBLUP": "Bayesian GBLUP", "KinCP-ABC": "OOF-quantile", "CalPred-style(rand)": "CalPred-style, random pool",
          "CalPred-style": "CalPred-style, pool A", "KinCP-LCP": "KinCP-LCP (calibrated level)",
-         "KinCP-LCP(fixed-h)": "KinCP-LCP, fixed bandwidth", "KinCP-RLCP": "KinCP-RLCP (randomised)"}
+         "KinCP-LCP(fixed-h)": "KinCP-LCP, fixed bandwidth", "KinCP-RLCP": "KinCP-RLCP (randomized)"}
 ABL = ["KinCP", "KinCP-A", "KinCP-B", "KinCP-C", "KinCP-AB", "KinCP-AC", "KinCP-BC", "KinCP-ABC"]
 ABL_NAME = {"KinCP": "A+B+C (KinCP)", "KinCP-A": "B+C", "KinCP-B": "A+C", "KinCP-C": "A+B", "KinCP-AB": "C",
             "KinCP-AC": "B", "KinCP-BC": "A", "KinCP-ABC": "none"}

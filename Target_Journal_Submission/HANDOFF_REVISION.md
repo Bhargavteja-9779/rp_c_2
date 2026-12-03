@@ -48,6 +48,15 @@ Branch: `claude/serene-allen-xw9uqp`. Status on 2026-12-02 21:31 UTC.
 - 7 new DOIs verified on Crossref. Response: timing sentence removed; signatures as in the original cover letter.
 - build_letters: bare page numbers no longer break anchor matching (33 anchors).
 
+## GENETICS style pass (2026-12-03, against the author instructions supplied by the authors)
+- US spelling; numerals for numbers (title now "across 10 plant and animal species"); abbreviations defined at
+  first use (GBLUP, RKHS, CV+, SD, CI, QTL, CE, IS, LR, BGLR); article summary 103 words, third person, no acronyms;
+  affiliation with postal code; panel labels a/b on all multi-panel figures and lower-case panel references in
+  legends; alt text under every legend; Discussion no longer repeats Results numbers; LLM use described in
+  Materials and methods (model name/version placeholder for the authors); journal name "GENETICS" in references.
+- Figures embedded (200 dpi) after the tables; separate 600-dpi PDF/PNG files in manuscript/revision_figures.
+
 ## Authors must check
+- Replace "[AUTHORS: INSERT MODEL NAME AND VERSION]" in Materials and methods (Use of a large language model).
 - DOIs of the 7 new references (`supplementary/citations/manual_refs.json`).
 - Author details, the funding statement and the AI disclosure.

@@ -4,7 +4,7 @@ All genotype and phenotype data are publicly available from EasyGeSe [@quesada20
 
 # Acknowledgments
 
-We thank the data generators and the EasyGeSe curators for making the benchmark data openly available, and two anonymous reviewers and the Associate Editor for comments that substantially improved the manuscript. In accordance with the GENETICS policy on artificial intelligence, we disclose that a generative AI assistant was used to help write analysis code and to edit the text. All analyses, results and text were checked by the authors, who take full responsibility for the content.
+We thank the data generators and the EasyGeSe curators for making the benchmark data openly available, and 2 anonymous reviewers and the Associate Editor for comments that substantially improved the manuscript. The use of a large language model for code and editing is described in Materials and methods.
 
 # Funding
 

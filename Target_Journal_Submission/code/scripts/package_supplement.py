@@ -31,21 +31,21 @@ SUPP_FIGS = [
      "prediction bias, in phenotypic SD). Groups with larger absolute bias have lower coverage under every method."),
     ("Figure S5", "FigS2_runtime",
      "Computational cost of KinCP against training-set size (maize genotypes, simulated trait, one CPU thread, three "
-     "replicates; mean ± SD). (A) Wall time of one REML-based GBLUP fit, of the two calibration pools and of computing "
-     "KinCP intervals for 300 candidates. (B) Peak memory."),
+     "replicates; mean ± SD). (a) Wall time of one REML-based GBLUP fit, of the two calibration pools and of computing "
+     "KinCP intervals for 300 candidates. (b) Peak memory."),
     ("Figure S4", "FigS3_sensitivity",
-     "Sensitivity analyses (GBLUP). (A) Relatedness-conditional coverage error of KinCP for bandwidth multipliers "
-     "0.25–2, without the mass floor and with floors n_min = 25 and 100. (B) Coverage minus nominal coverage at "
+     "Sensitivity analyses (GBLUP). (a) Relatedness-conditional coverage error of KinCP for bandwidth multipliers "
+     "0.25–2, without the mass floor and with floors n_min = 25 and 100. (b) Coverage minus nominal coverage at "
      "1 − α = 0.80, 0.90 and 0.95."),
     ("Figure S6", "FigS4_error_analysis",
-     "Error analysis under leave-one-group-out validation (GBLUP): marginal coverage of each unit against (A) the excess "
-     "kurtosis of the phenotype and (B) the predictive ability of GBLUP."),
+     "Error analysis under leave-one-group-out validation (GBLUP): marginal coverage of each unit against (a) the excess "
+     "kurtosis of the phenotype and (b) the predictive ability of GBLUP."),
     ("Figure S1", "FigS5_statistics_forest",
      "Paired comparison of the relatedness-conditional coverage error, alternative minus KinCP (GBLUP; positive values "
-     "favour KinCP), under R1, R2 and the pre-specified k = 5 cluster-out regime (R2k5). Median paired differences with "
+     "favor KinCP), under R1, R2 and the pre-specified k = 5 cluster-out regime (R2k5). Median paired differences with "
      "95% bootstrap confidence intervals; asterisks mark Holm-adjusted P < 0.05."),
     ("Figure S7", "FigS6_selection",
-     "Interval validity among the top 10% of candidates selected by predicted value (GBLUP): (A) coverage and (B) share "
+     "Interval validity among the top 10% of candidates selected by predicted value (GBLUP): (a) coverage and (b) share "
      "of selected candidates below the lower bound."),
     ("Figure S3", "FigS7_conditional_coverage_supp",
      "Coverage by quintile of relatedness under the supplementary regimes: random cross-validation with the training set "

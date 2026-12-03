@@ -8,7 +8,7 @@
 
 Dear Dr. Sillanpää and Dr. Zhao,
 
-Thank you for the opportunity to submit a revised version of our manuscript "Relatedness-aware calibration of genomic prediction intervals: kinship-aware conformal prediction across ten plant and animal species". We are grateful to you and to both reviewers for their careful and constructive comments.
+Thank you for the opportunity to submit a revised version of our manuscript "Relatedness-aware calibration of genomic prediction intervals: kinship-aware conformal prediction across 10 plant and animal species". We are grateful to you and to both reviewers for their careful and constructive comments.
 
 We have revised the manuscript substantially and re-ran the complete analysis. The main changes are as follows:
 
@@ -24,12 +24,12 @@ We have revised the manuscript substantially and re-ran the complete analysis. T
    - a validation workflow figure;
    - R3 and other robustness analyses moved to the supplement;
    - the selection section removed;
-   - three main tables and eight main figures, with each result shown in one format only;
+   - 3 main tables and 8 main figures, with each result shown in one format only;
    - prose throughout.
 
 As requested, we provide a clean manuscript, a marked manuscript in which revised text is highlighted, and a point-by-point response that cites line numbers in the clean manuscript. The supplementary files were updated (File S1, supplementary methods, figures and deviation log; File S2, supplementary tables; File S3, code). The manuscript follows the GENETICS formatting instructions.
 
-The manuscript is original, has not been published and is not under consideration elsewhere, and both authors approved the revision. The work uses only public, de-identified plant and animal data. The authors declare no competing interests. The use of a generative AI assistant for analysis code and editing is disclosed in the Acknowledgments, and the authors take full responsibility for the content.
+The manuscript is original, has not been published and is not under consideration elsewhere, and both authors approved the revision. The work uses only public, de-identified plant and animal data. The authors declare no competing interests. The use of a large language model for analysis code and editing is described, with its specifications, in Materials and methods, and the authors take full responsibility for the content.
 
 We hope that the revised manuscript is now suitable for publication in GENETICS.
 

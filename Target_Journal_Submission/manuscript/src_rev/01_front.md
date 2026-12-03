@@ -1,5 +1,5 @@
 ::: {custom-style="Title"}
-Relatedness-aware calibration of genomic prediction intervals: kinship-aware conformal prediction across ten plant and animal species
+Relatedness-aware calibration of genomic prediction intervals: kinship-aware conformal prediction across 10 plant and animal species
 :::
 
 ::: {custom-style="Authors"}
@@ -7,7 +7,7 @@ P N Bhargav Teja^1^ and Divya Meena S^1,\*^
 :::
 
 ::: {custom-style="Affiliation"}
-^1^School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, Tamil Nadu, India
+^1^School of Computer Science and Engineering, Vellore Institute of Technology, Vellore 632014, Tamil Nadu, India
 :::
 
 **Running title:** Relatedness-aware genomic prediction intervals

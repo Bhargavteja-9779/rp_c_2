@@ -1,10 +1,10 @@
 {
   "sizes_mb": {
-    "File_S1.pdf": 0.93,
+    "File_S1.pdf": 0.931,
     "File_S2_supplementary_tables.xlsx": 0.93,
-    "File_S3_code.zip": 0.099
+    "File_S3_code.zip": 0.1
   },
-  "total_mb": 1.959,
+  "total_mb": 1.961,
   "each_le_2mb": true,
   "total_le_10mb": true
 }
