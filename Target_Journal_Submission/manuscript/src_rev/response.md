@@ -18,7 +18,7 @@ Thank you for the opportunity to revise our manuscript, and thank you and both r
 
 Because the main cluster-out regime changed, all results were regenerated; every number in the text is inserted automatically from the result files. The conclusions are unchanged in direction, but their framing is more conservative. All analyses added in this revision are listed as deviation D8 in File S1.
 
-Below, reviewer comments are in italics and our responses follow. Line numbers refer to the clean revised manuscript. A marked version, in which revised text is highlighted, is also provided. We expect the revised manuscript to be ready for resubmission immediately.
+Below, reviewer comments are in italics and our responses follow. Line numbers refer to the clean revised manuscript. A marked version, in which revised text is highlighted, is also provided.
 
 # Reviewer 1
 
@@ -127,4 +127,4 @@ We thank the editor and reviewers again for comments that substantially improved
 
 Sincerely,
 
-Divya Meena S (corresponding author), on behalf of both authors
+Dr Divya Meena Sundaram (Divya Meena S; corresponding author), on behalf of both authors
